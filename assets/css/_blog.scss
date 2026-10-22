@@ -71,6 +71,12 @@ header.desktop { box-shadow: none; border-bottom: 1px solid var(--global-border-
 .single .content .highlight { margin: 1.5rem 0; border: 1px solid var(--global-border-color); border-radius: .5rem; }
 .single .content img { max-width: 100%; height: auto; }
 footer { margin-top: 3rem; color: var(--global-font-secondary-color); font-size: .8rem; }
+.note-entry { margin: 1.75rem 0; padding: 1.5rem; border: 1px solid var(--global-border-color); border-radius: .65rem; background: var(--blog-soft); }
+.note-entry > strong { font-size: 1.15rem; }
+.note-entry > p { margin: .5rem 0 1rem; color: var(--global-font-secondary-color); font-size: .85rem; }
+.note-entry-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.5rem; }
+.note-entry-actions a { font-size: .9rem; }
+.note-entry-actions a:first-child { padding: .55rem .9rem; border: 1px solid var(--blog-accent); border-radius: 2rem; }
 .reading-tools { display: none; }
 #reading-toc-restore { display: none; }
 .reading-tools button, #reading-toc-restore, .toc-dialog-close {

@@ -1,0 +1,9 @@
+{{- $url := .Get "path" | relURL -}}
+<div class="note-entry">
+    <strong>{{ .Get "title" }}</strong>
+    <p>章节地图 · 动态演示 · 主动回忆 · 离线阅读</p>
+    <div class="note-entry-actions">
+        <a href="{{ $url }}" target="_blank" rel="noopener">打开交互手册 <span aria-hidden="true">↗</span></a>
+        <a href="{{ $url }}" download="ddia-review-public.html">下载离线 HTML</a>
+    </div>
+</div>

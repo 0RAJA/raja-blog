@@ -85,6 +85,12 @@ title = "categories"
 #   title = ""
 [[menu.main]]
 weight = 5
+identifier = "ddia"
+name = "DDIA"
+url = "/ddia-review/"
+title = "DDIA 交互复盘手册"
+[[menu.main]]
+weight = 6
 identifier = "abort"
 pre = ""
 post = ""

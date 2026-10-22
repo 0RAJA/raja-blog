@@ -130,6 +130,10 @@ node scripts/hugo.mjs new content posts/<slug>.md
 
 ## 部署
 
+DDIA 公开版保存在 `static/notes/ddia/index.html`，以独立静态页提供完整交互。
+`content/posts/ddia-review.md` 是博客文章入口，负责首页、分类和搜索收录。
+更新手册时只替换公开版 HTML；个人笔记和自评由读者在浏览器中通过 JSON 单独备份。
+
 推送到 `master` 后触发 GitHub Actions：
 
 1. 拉取仓库和子模块
