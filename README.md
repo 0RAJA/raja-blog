@@ -9,8 +9,9 @@
 
 ## 技术栈
 
-- Hugo Extended `0.163.3`
+- Hugo Extended `0.168.0`
 - DoIt theme `v1.0.2`
+- Dart Sass `1.106.1`（随 npm 依赖安装）
 - GitHub Actions 自动构建部署
 - Algolia DocSearch 索引上传
 
@@ -30,13 +31,14 @@
 
 ```bash
 git submodule update --init --recursive
+npm ci
 hugo version
 ```
 
 期望 Hugo 版本：
 
 ```text
-hugo v0.163.3+extended
+hugo v0.168.0+extended
 ```
 
 如果使用 Homebrew，可固定本机版本：
@@ -48,34 +50,48 @@ brew pin hugo
 ## 本地开发
 
 ```bash
-make server
+npm run dev
 ```
 
 访问：
 
 ```text
-http://localhost:1313/
+http://localhost:13131/
 ```
 
 生产环境模拟：
 
 ```bash
-make serve-prod
+npm run preview
 ```
 
 构建验证：
 
 ```bash
-make build
-make check
+npm run build
+npm run check
 ```
+
+也可以使用 `make server`、`make serve-prod`、`make build` 和 `make check`。
+这些命令统一调用 `scripts/hugo.mjs`，自动使用当前平台的 Dart Sass。
+Windows 本地可将 Hugo 放在 `.tools/hugo-0.168.0/hugo.exe`，其他环境从 PATH 查找，
+也可以通过 `HUGO` 环境变量指定程序路径。
+
+开发环境自动使用 Fuse 站内搜索，无需配置密钥；生产环境保留 Algolia。
+本地预览不会启用评论和 PWA，完整验证时使用 `npm run preview` 并注入公开查询配置。
+
+站点通过 `assets/css/site.scss` 加载上游主题与 `assets/css/_blog.scss` 自定义样式，Dart Sass 仅忽略上游依赖的
+弃用提示；本项目的构建警告仍由 `npm run check` / `make check` 阻止发布。
+
+文章页支持收起右侧目录，收起后正文自动加宽；可通过文首按钮或浮动按钮恢复。
+目录偏好保存在当前浏览器，不影响手机端的折叠目录和目录抽屉。
 
 ## 内容约定
 
 新增文章建议使用：
 
 ```bash
-hugo new posts/<slug>.md
+node scripts/hugo.mjs new content posts/<slug>.md
 ```
 
 文章 front matter 建议补齐：
@@ -117,9 +133,9 @@ hugo new posts/<slug>.md
 推送到 `master` 后触发 GitHub Actions：
 
 1. 拉取仓库和子模块
-2. 安装 Hugo Extended `0.163.3`
+2. 安装 Hugo Extended `0.168.0`
 3. 安装固定版本的 Netlify CLI
-4. 执行 `hugo`
+4. 执行 `make check`，通过后生成 `public/`
 5. 部署 `public/` 到 Netlify
 6. 上传 `public/index.json` 到 Algolia 索引 `raja-blog`
 

@@ -13,18 +13,12 @@ categories:
   - 技术
 keywords: csrf,安全,cookie,同源,跨站
 description: >-
-  该文章聚焦Web安全核心架构，围绕CSRF与状态管理展开。CSRF本质是利用浏览器自动携带Cookie的机制发起“写”攻击，其防御与同源策略（SOP防读）无关，CORS配置不能替代CSRF防御。防御矩阵包括：SameSite
-  Cookie（Strict/Lax/None）作为现代基线；CSRF
-  Token（会话级绑定，最坚固）；双重Cookie验证（无状态但有子域XSS风险）；降级方案中推荐使用Origin白名单而非Referer。状态管理方面，Cookie安全三剑客——HttpOnly（防XSS窃取）、Secure（强制HTTPS）、SameSite（防CSRF）是关键；JWT的安全性取决于存储载体而非格式本身。文章强调工程实践：GET请求必须幂等，避免使用GET修改状态。
+  梳理 CSRF、同源策略、CORS 与 Cookie/JWT 状态管理的边界，比较常见防御机制及其工程取舍。
 toc: true
 isCJKLanguage: true
 ---
 
 
-
-# Web 安全核心架构：CSRF 与状态管理
-
-# Web 安全核心架构：CSRF 与状态管理
 
 ## 一、 核心概念与本质区别
 

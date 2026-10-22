@@ -1,0 +1,40 @@
+{{- define "title" -}}
+    {{- with .Scratch.Get "paginatorPager" -}}
+        {{- if gt .PageNumber 1 }}第 {{ .PageNumber }} 页 - {{ end -}}
+    {{- end -}}
+    {{- .Site.Title -}}
+{{- end -}}
+
+{{- define "content" -}}
+    {{- $params := .Scratch.Get "params" -}}
+    {{- $posts := .Site.Params.home.posts -}}
+    <div class="page home"{{ if ne $posts.enable false | or .Content }} data-posts{{ end }}>
+        {{- if ne .Site.Params.home.profile.enable false -}}
+            <div class="home-intro">
+                <p class="site-eyebrow">RAJA / PERSONAL NOTES</p>
+                {{- partial "home/profile.html" . -}}
+            </div>
+        {{- end -}}
+        <nav class="home-topics" aria-label="按主题浏览">
+            <a class="topic-all" href="{{ "posts/" | relLangURL }}">全部文章 <span>{{ len (where .Site.RegularPages "Section" "posts") }}</span></a>
+            {{- range first 5 .Site.Taxonomies.categories.ByCount -}}
+                <a href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <span>{{ .Count }}</span></a>
+            {{- end -}}
+        </nav>
+        {{- with .Content -}}
+            <div class="single"><div class="content" id="content">
+                {{- dict "Content" . "Ruby" $params.ruby "Fraction" $params.fraction "Fontawesome" $params.fontawesome | partial "function/content.html" | safeHTML -}}
+            </div></div>
+        {{- end -}}
+        {{- if ne $posts.enable false | and .Site.RegularPages -}}
+            <div class="stream-heading">
+                <h2>最近的记录</h2>
+                <a href="{{ "posts/" | relLangURL }}">按时间浏览 <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="post-stream">
+                {{- range .Paginator.Pages -}}{{- .Render "summary" -}}{{- end -}}
+            </div>
+            {{- partial "paginator.html" . -}}
+        {{- end -}}
+    </div>
+{{- end -}}

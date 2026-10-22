@@ -1,0 +1,40 @@
+{{- if strings.HasPrefix .Source "<link" -}}
+    {{- safeHTML .Source -}}
+{{- else -}}
+    {{- $href := .Source -}}
+    {{- if eq $href "css/style.scss" -}}
+        {{- $href = "css/site.scss" -}}
+    {{- end -}}
+    {{- $integrity := .Integrity -}}
+    {{- $resource := 0 -}}
+    {{- if $href | and (not (urls.Parse $href).Host) -}}
+        {{- $resource = resources.Get $href -}}
+    {{- end -}}
+    {{- with .Content -}}
+        {{- $resource = resources.FromString $.Path . -}}
+    {{- end -}}
+    {{- if $resource -}}
+        {{- with .Template -}}
+            {{- $resource = $resource | resources.ExecuteAsTemplate . $.Context -}}
+        {{- end -}}
+        {{- with .ToCSS -}}
+            {{- /* Compile upstream SCSS with Dart Sass without changing the submodule. */ -}}
+            {{- $options := . | merge (dict "outputStyle" "compressed" "transpiler" "dartsass" "includePaths" (slice "themes/DoIt/assets/css") "silenceDependencyDeprecations" true) -}}
+            {{- $resource = $resource | css.Sass $options -}}
+        {{- end -}}
+        {{- if .Minify -}}
+            {{- $resource = $resource | minify -}}
+        {{- end -}}
+        {{- with .Fingerprint -}}
+            {{- $resource = $resource | fingerprint . -}}
+            {{- $integrity = $resource.Data.Integrity -}}
+        {{- end -}}
+        {{- $href = $resource.RelPermalink -}}
+    {{- end -}}
+    {{- if .Defer -}}
+        <link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" href="{{ $href }}"{{ if .Crossorigin }} crossorigin="anonymous"{{ end }}{{ with $integrity }} integrity="{{ . }}"{{ end }}{{ with .Attr }} {{ . | safeHTMLAttr }}{{ end }}>
+        <noscript><link rel="stylesheet" href="{{ $href }}"{{ if .Crossorigin }} crossorigin="anonymous"{{ end }}{{ with $integrity }} integrity="{{ . }}"{{ end }}{{ with .Attr }} {{ . | safeHTMLAttr }}{{ end }}></noscript>
+    {{- else -}}
+        <link rel="stylesheet" href="{{ $href }}"{{ if .Crossorigin }} crossorigin="anonymous"{{ end }}{{ with $integrity }} integrity="{{ . }}"{{ end }}{{ with .Attr }} {{ . | safeHTMLAttr }}{{ end }}>
+    {{- end -}}
+{{- end -}}

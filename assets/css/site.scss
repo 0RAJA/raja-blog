@@ -1,0 +1,4 @@
+// Upstream is loaded through a Sass load path, keeping its legacy warnings scoped
+// to the dependency. Site styles use the modern module system.
+@use "style";
+@use "blog";

@@ -7,3 +7,4 @@ resources/
 node_modules/
 .serena/
 debug/
+.tools/

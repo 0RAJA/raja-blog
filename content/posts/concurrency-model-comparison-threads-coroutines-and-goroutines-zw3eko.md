@@ -15,34 +15,12 @@ categories:
   - 线程
 keywords: 并发,线程,协程,gmp,io模型
 description: >-
-  本文对比了进程、线程、协程与 goroutine 等并发模型的差异，并分析了 Python asyncio 和 Go GMP
-  的设计哲学。首先梳理了同步/异步（编程模型层面）与阻塞/非阻塞（内核层面）的区别，指出“异步一定是非阻塞的，但非阻塞不一定是异步的”。接着详细解析了 I/O
-  的两个阶段（数据准备和数据拷贝）及五种 Linux I/O 模型，明确 Python asyncio 底层使用 I/O 多路复用（epoll）而非
-  POSIX 异步 I/O——它对协程非阻塞，但 epoll_wait 和 recv 会阻塞线程，属于“编程模型异步”+“内核 I/O
-  同步”。随后，从层次结构说明进程、线程、协程的关系，强调协程切换不涉及内核，开销极低。通过 Python asyncio 线上故障案例（CPU
-  密集型任务阻塞事件循环导致超时）引出问题：Python asyncio 本质是单线程并发，无法利用多核，CPU 密集型任务会阻塞所有协程。对此分析 Go
-  goroutine 和 GMP 模型：每个 goroutine 由逻辑处理器 P 绑定到系统线程 M 执行，遇到阻塞时 M 可绑定其他
-  G，实现并行与阻塞解耦。最终总结：Python asyncio 适合高 I/O 密集型场景，编程简单但无法利用多核；Go goroutine
-  适合高并发场景，通过 GMP 模型实现高效并行，能自动调度和切换。选择方案需根据业务是 I/O 密集还是 CPU 密集。
-
-  本文深入对比了进程、线程、协程与 Go goroutine 等并发模型的差异，并分析了 Python asyncio 与 Go GMP
-  的设计哲学。首先澄清了同步/异步（编程模型层面）与阻塞/非阻塞（内核层面）的区别，指出“异步一定是非阻塞的，但非阻塞不一定是异步的”。接着详细解析了 I/O
-  的两个阶段（数据准备和数据拷贝）及五种 Linux I/O 模型，明确 Python asyncio 底层使用 I/O 多路复用（epoll）而非
-  POSIX 异步 I/O——它对协程非阻塞，但 epoll_wait 和 recv 会阻塞线程，属于“编程模型异步”+“内核 I/O
-  同步”。随后，从层次结构说明进程、线程、协程的关系，强调协程切换不涉及内核，开销极低。通过 Python asyncio 线上故障案例（CPU
-  密集型任务阻塞事件循环导致超时）引出问题：Python asyncio 本质是单线程并发，无法利用多核，CPU 密集型任务会阻塞所有协程。对此分析 Go
-  goroutine 和 GMP 模型：每个 goroutine 由逻辑处理器 P 绑定到系统线程 M 执行，遇到阻塞时 M 可绑定其他
-  G，实现并行与阻塞解耦。最终总结：Python asyncio 适合高 I/O 密集型场景，编程简单但无法利用多核；Go goroutine
-  适合高并发场景，通过 GMP 模型实现高效并行，能自动调度和切换。选择方案需根据业务是 I/O 密集还是 CPU 密集。
+  对比进程、线程、协程和 goroutine，结合 Python asyncio 与 Go GMP 分析 I/O 模型、调度机制及适用场景。
 toc: true
 isCJKLanguage: true
 ---
 
 
-
-# 并发模型对比：线程、协程与 goroutine
-
-# 并发模型对比：线程、协程与 goroutine
 
 > 从一次 Python asyncio 线上故障出发，梳理进程、线程、协程三种并发原语的本质区别，  
 > 以及 Python asyncio 与 Go GMP 模型的设计哲学差异。

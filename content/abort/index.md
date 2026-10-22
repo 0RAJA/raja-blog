@@ -1,6 +1,6 @@
 ---
-title: "Abort" # 标题
-subtitle: "Abort" # 副标题
+title: "关于" # 标题
+subtitle: "" # 副标题
 description: "" # 文章内容描述
 date: 2022-11-20T21:09:38+08:00 # 时间
 lastmod: 2022-11-20T21:09:38+08:00 # 上次修改时间

@@ -266,7 +266,7 @@ type = "algolia"
 # 文章内容最长索引长度
 contentLength = 4000
 # 搜索框的占位提示语
-placeholder = ""
+placeholder = "搜索笔记、技术与生活…"
 # LoveIt 新增 | 0.2.1 最大结果数目
 maxResultLength = 10
 # LoveIt 新增 | 0.2.3 结果内容片段长度
@@ -299,7 +299,7 @@ title = "Raja's Blog"
 # 主页显示的网站副标题 (允许 HTML 格式)
 subtitle = "喧闹任其喧闹，自由我自为之，我自风情万种，与世无争。​"
 # 是否为副标题显示打字机动画
-typeit = true
+typeit = false
 # 是否显示社交账号
 social = true
 # 免责声明 (支持 HTML 格式)
@@ -532,6 +532,7 @@ dataLoading = "lazy"
 # 或者
 # someCSS = "https://cdn.example.com/some.css"
 [params.page.library.js]
+reading = "js/reading.js"
 # someJavascript = "some.js"
 # 位于 "assets/"
 # 或者
@@ -581,7 +582,7 @@ enable = false
 
 # DoIt 新增 | 0.2.7 Cookie 许可配置
 [params.cookieconsent]
-enable = true
+enable = false
 # 用于 Cookie 许可横幅的文本字符串
 [params.cookieconsent.content]
 message = ""
@@ -593,3 +594,7 @@ link = ""
 polyfill = false
 # 是否使用 object-fit-images 来兼容旧式浏览器
 objectFit = false
+
+[build]
+# Keep the tracked editor config unchanged across operating systems.
+noJSConfigInAssets = true

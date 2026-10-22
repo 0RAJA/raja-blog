@@ -18,7 +18,7 @@ jobs:
       - name: setup hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: '0.163.3'
+          hugo-version: '0.168.0'
           extended: true
 
       - name: setup node
@@ -34,7 +34,7 @@ jobs:
         env:
           HUGO_PARAMS_SEARCH_ALGOLIA_APPID: ${{ secrets.ALGOLIA_APPLICATION_ID || secrets.APPLICATION_ID }}
           HUGO_PARAMS_SEARCH_ALGOLIA_SEARCHKEY: ${{ secrets.ALGOLIA_SEARCH_API_KEY }}
-        run: hugo
+        run: make check
 
       - name: deploy site
         run: npx netlify deploy --prod --dir=public --no-build

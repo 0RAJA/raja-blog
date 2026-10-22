@@ -1,5 +1,17 @@
 {
+  "name": "raja-blog",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "node scripts/hugo.mjs server --bind 127.0.0.1 --port 13131 --baseURL http://localhost:13131/",
+    "preview": "node scripts/hugo.mjs server --bind 127.0.0.1 --port 13131 --baseURL http://localhost:13131/ --environment production --disableFastRender",
+    "build": "node scripts/hugo.mjs",
+    "check": "node scripts/hugo.mjs --panicOnWarning"
+  },
   "devDependencies": {
-    "netlify-cli": "26.1.0"
+    "netlify-cli": "27.14.1",
+    "sass-embedded": "1.106.1"
   }
 }
