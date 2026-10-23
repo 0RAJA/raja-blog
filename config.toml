@@ -558,6 +558,11 @@ navigation = "js/navigation.js"
 # 位于 "assets/"
 # 或者
 # someJavascript = "https://cdn.example.com/some.js"
+# Search must be ready before the deferred theme initializes autocomplete.
+[params.page.library.js.searchEngine]
+src = "lib/algoliasearch/algoliasearch-lite.umd.min.js"
+defer = true
+attr = 'id="algolia-script"'
 # LoveIt 更改 | 0.2.10 页面 SEO 配置
 [params.page.seo]
 # 图片 URL
