@@ -21,8 +21,9 @@
 
 - `content/`：博客正文与页面内容
 - `static/`：静态资源，原样发布
-- `assets/`：站点级样式覆盖
+- `assets/`：站点级样式与交互脚本
 - `layouts/`：站点级模板覆盖
+- `docs/`：站点设计与维护规范
 - `themes/DoIt/`：DoIt 主题子模块，不直接修改
 - `config.toml`：站点、主题、搜索、导航等配置
 - `.github/workflows/deploy.yml`：生产部署流程
@@ -83,9 +84,6 @@ Windows 本地可将 Hugo 放在 `.tools/hugo-0.168.0/hugo.exe`，其他环境�
 站点通过 `assets/css/site.scss` 加载上游主题与 `assets/css/_blog.scss` 自定义样式，Dart Sass 仅忽略上游依赖的
 弃用提示；本项目的构建警告仍由 `npm run check` / `make check` 阻止发布。
 
-文章页支持收起右侧目录，收起后正文自动加宽；可通过文首按钮或浮动按钮恢复。
-目录偏好保存在当前浏览器，不影响手机端的折叠目录和目录抽屉。
-
 ## 内容约定
 
 新增文章建议使用：
@@ -107,6 +105,9 @@ node scripts/hugo.mjs new content posts/<slug>.md
 首页摘要优先使用 `description`。如果没有 `description`，会兜底使用正文摘要并截断。
 
 ## 维护约定
+
+[站点维护规范](docs/maintenance.md) 说明首页定位、导航分组、专题接入、排版变量、交互行为和发布验收要求。
+新增图书专题、外部站点或修改页面样式时，先阅读该文档。
 
 - 不直接修改 `themes/DoIt/` 内的上游主题文件，站点定制放在 `assets/` 或 `layouts/`
 - `public/`、`resources/` 为构建产物，默认不提交
@@ -130,15 +131,6 @@ node scripts/hugo.mjs new content posts/<slug>.md
 
 ## 部署
 
-右上角“图书专题”收纳 DDIA 等图书笔记，“站点”链接到独立的 [LeetCode 题解导航](https://0raja.github.io/leetcode/)。
-入口统一维护在 `config.toml` 的 `menu.main`：新增图书专题时设置 `parent = "books"`，新增站点时设置 `parent = "sites"`。
-菜单按 `weight` 排序，`title` 用于下拉项简介；外站在新窗口打开。首页正文保留笔记列表。
-题解内容和复习功能在 [LeetCode 仓库](https://github.com/0RAJA/leetcode) 维护。
-
-DDIA 公开版保存在 `static/notes/ddia/index.html`，以独立静态页提供完整交互。
-`content/posts/ddia-review.md` 是博客文章入口，负责首页、分类和搜索收录。
-更新手册时只替换公开版 HTML；个人笔记和自评由读者在浏览器中通过 JSON 单独备份。
-
 推送到 `master` 后触发 GitHub Actions：
 
 1. 拉取仓库和子模块
@@ -156,10 +148,10 @@ DDIA 公开版保存在 `static/notes/ddia/index.html`，以独立静态页提�
 - `NETLIFY_SITE_ID`
 - `NETLIFY_AUTH_TOKEN`
 
-本地如需验证 Algolia 搜索配置，可在运行 Hugo 前注入公开查询配置：
+本地如需验证 Algolia 搜索，可注入公开查询配置并使用生产环境预览：
 
 ```bash
 export HUGO_PARAMS_SEARCH_ALGOLIA_APPID="your-application-id"
 export HUGO_PARAMS_SEARCH_ALGOLIA_SEARCHKEY="your-search-api-key"
-make server
+make serve-prod
 ```
