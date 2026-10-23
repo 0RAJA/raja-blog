@@ -85,18 +85,32 @@ title = "categories"
 #   title = ""
 [[menu.main]]
 weight = 5
-identifier = "ddia"
-name = "DDIA"
-url = "/ddia-review/"
-title = "DDIA 交互复盘手册"
+identifier = "abort"
+name = "关于"
+url = "/abort/"
+title = "关于 Raja"
 [[menu.main]]
 weight = 6
-identifier = "abort"
-pre = ""
-post = ""
-name = "简介"
-url = "/abort/"
-title = "abort"
+identifier = "books"
+name = "图书专题"
+[[menu.main]]
+weight = 1
+identifier = "ddia"
+parent = "books"
+name = "DDIA"
+url = "/ddia-review/"
+title = "数据密集型应用系统设计 · 交互复盘"
+[[menu.main]]
+weight = 7
+identifier = "sites"
+name = "站点"
+[[menu.main]]
+weight = 1
+identifier = "algorithms"
+parent = "sites"
+name = "算法手记"
+url = "https://0raja.github.io/leetcode/"
+title = "按题型回顾 Go 题解与解法差异"
 # Hugo 解析文档的配置
 [markup]
 # 语法高亮设置 (https://gohugo.io/content-management/syntax-highlighting)
@@ -539,6 +553,7 @@ dataLoading = "lazy"
 # someCSS = "https://cdn.example.com/some.css"
 [params.page.library.js]
 reading = "js/reading.js"
+navigation = "js/navigation.js"
 # someJavascript = "some.js"
 # 位于 "assets/"
 # 或者

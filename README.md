@@ -130,6 +130,11 @@ node scripts/hugo.mjs new content posts/<slug>.md
 
 ## 部署
 
+右上角“图书专题”收纳 DDIA 等图书笔记，“站点”链接到独立的 [LeetCode 题解导航](https://0raja.github.io/leetcode/)。
+入口统一维护在 `config.toml` 的 `menu.main`：新增图书专题时设置 `parent = "books"`，新增站点时设置 `parent = "sites"`。
+菜单按 `weight` 排序，`title` 用于下拉项简介；外站在新窗口打开。首页正文保留笔记列表。
+题解内容和复习功能在 [LeetCode 仓库](https://github.com/0RAJA/leetcode) 维护。
+
 DDIA 公开版保存在 `static/notes/ddia/index.html`，以独立静态页提供完整交互。
 `content/posts/ddia-review.md` 是博客文章入口，负责首页、分类和搜索收录。
 更新手册时只替换公开版 HTML；个人笔记和自评由读者在浏览器中通过 JSON 单独备份。

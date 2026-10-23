@@ -1,0 +1,26 @@
+{{- $page := .Page -}}
+{{- $mode := .Mode -}}
+{{- range $page.Site.Menus.main -}}
+    {{- if .HasChildren -}}
+        <details class="menu-item nav-group" id="nav-{{ .Identifier }}-{{ $mode }}">
+            <summary aria-controls="nav-panel-{{ .Identifier }}-{{ $mode }}">
+                {{ .Name }} <span class="nav-chevron" aria-hidden="true"></span>
+            </summary>
+            <nav class="nav-panel" id="nav-panel-{{ .Identifier }}-{{ $mode }}" aria-label="{{ .Name }}">
+                {{- range .Children -}}
+                    {{- $url := .URL | relLangURL -}}
+                    {{- with .Page -}}{{- $url = .RelPermalink -}}{{- end -}}
+                    {{- $external := (urls.Parse $url).Host -}}
+                    <a class="nav-entry" href="{{ $url }}"{{ if $external }} target="_blank" rel="noopener noreferrer"{{ end }}>
+                        <span class="nav-entry-title">{{ .Name }}{{ if $external }} <span class="nav-external" aria-label="新窗口打开">↗</span>{{ end }}</span>
+                        {{- with .Title -}}<span class="nav-entry-description">{{ . }}</span>{{- end -}}
+                    </a>
+                {{- end -}}
+            </nav>
+        </details>
+    {{- else -}}
+        {{- $url := .URL | relLangURL -}}
+        {{- with .Page -}}{{- $url = .RelPermalink -}}{{- end -}}
+        <a class="menu-item{{ if $page.IsMenuCurrent `main` . | or ($page.HasMenuCurrent `main` .) | or (eq $page.RelPermalink $url) }} active{{ end }}" href="{{ $url }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if (urls.Parse $url).Host }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .Name }}</a>
+    {{- end -}}
+{{- end -}}
