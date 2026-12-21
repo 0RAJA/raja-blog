@@ -99,8 +99,7 @@ DDIA 的文件对应关系为：
 
 | 文件 | 职责 |
 | --- | --- |
-| [`config.toml`](../config.toml) | 菜单、生产搜索和站点公共配置 |
-| [`config/development/params.toml`](../config/development/params.toml) | 本地搜索配置 |
+| [`config.toml`](../config.toml) | 菜单、搜索和站点公共配置 |
 | [`layouts/home.html`](../layouts/home.html) | 首页与笔记列表布局 |
 | [`layouts/summary.html`](../layouts/summary.html) | 列表摘要与文章元信息 |
 | [`layouts/_partials/header.html`](../layouts/_partials/header.html) | 站点页头及搜索、主题切换工具 |
@@ -116,9 +115,9 @@ DDIA 的文件对应关系为：
 
 ## 搜索与依赖
 
-开发环境使用 Fuse，生产环境使用 Algolia。生产查询配置通过环境变量注入，管理密钥与部署凭据保存在 GitHub Secrets，不写入仓库。
+开发和生产共用 DoIt 内置的 Fuse.js。Hugo 生成 `public/index.json`，索引随站点一起发布；浏览器读取本站索引并在本地检索，无需搜索密钥或外部索引上传。
 
-搜索引擎脚本必须在主题初始化前加载。维护 `page.library.js.searchEngine` 时保留 `defer = true`，并让脚本 ID 与实际引擎对应：生产使用 `algolia-script`，开发使用 `fuse-script`，避免主题再次动态加载同一依赖。
+搜索引擎脚本必须在主题初始化前加载。维护 `page.library.js.searchEngine` 时保留 `defer = true`，并使用 `fuse-script` 作为脚本 ID，避免主题再次动态加载同一依赖。
 
 Hugo、主题和 npm 依赖按仓库锁定版本维护。升级时同步检查子模块引用、`package.json`、`package-lock.json` 与部署工作流，使用 `npm ci` 和 `scripts/hugo.mjs` 验证构建。
 

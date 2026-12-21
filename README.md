@@ -13,7 +13,7 @@
 - DoIt theme `v1.0.2`
 - Dart Sass `1.106.1`（随 npm 依赖安装）
 - GitHub Actions 自动构建部署
-- Algolia DocSearch 索引上传
+- DoIt 内置 Fuse.js 站内搜索
 
 本机 Hugo 建议固定版本，避免主题或 Hugo 上游更新导致构建结果不一致。
 
@@ -78,8 +78,8 @@ npm run check
 Windows 本地可将 Hugo 放在 `.tools/hugo-0.168.0/hugo.exe`，其他环境从 PATH 查找，
 也可以通过 `HUGO` 环境变量指定程序路径。
 
-开发环境自动使用 Fuse 站内搜索，无需配置密钥；生产环境保留 Algolia。
-本地预览不会启用评论和 PWA，完整验证时使用 `npm run preview` 并注入公开查询配置。
+开发和生产环境共用 Fuse.js 站内搜索，无需搜索密钥。首次搜索按需加载本站生成的 `index.json`。
+验证生产配置时使用 `npm run preview`。
 
 站点通过 `assets/css/site.scss` 加载上游主题与 `assets/css/_blog.scss` 自定义样式，Dart Sass 仅忽略上游依赖的
 弃用提示；本项目的构建警告仍由 `npm run check` / `make check` 阻止发布。
@@ -114,7 +114,7 @@ node scripts/hugo.mjs new content posts/<slug>.md
 - 配置集中维护在 `config.toml`，导航、搜索、主题参数调整建议一次性提交
 - 图片和附件文件名建议使用小写加连字符，并确保 Markdown 引用路径大小写一致
 - 涉及布局、样式、配置的改动，提交前至少执行 `make check`
-- API Key、Algolia 凭据等敏感信息只通过环境变量或 GitHub Secrets 注入
+- API Key、部署凭据等敏感信息只通过环境变量或 GitHub Secrets 注入
 - Commit 信息遵循 Conventional Commits，例如 `feat:`、`fix:`、`chore:`
 
 ## 友情链接
@@ -138,20 +138,10 @@ node scripts/hugo.mjs new content posts/<slug>.md
 3. 安装固定版本的 Netlify CLI
 4. 执行 `make check`，通过后生成 `public/`
 5. 部署 `public/` 到 Netlify
-6. 上传 `public/index.json` 到 Algolia 索引 `raja-blog`
+
+搜索索引 `public/index.json` 随站点一起发布，不需要单独上传。
 
 部署相关密钥通过 GitHub Secrets 注入：
 
-- `ALGOLIA_APPLICATION_ID`
-- `ALGOLIA_SEARCH_API_KEY`
-- `ALGOLIA_ADMIN_API_KEY`
 - `NETLIFY_SITE_ID`
 - `NETLIFY_AUTH_TOKEN`
-
-本地如需验证 Algolia 搜索，可注入公开查询配置并使用生产环境预览：
-
-```bash
-export HUGO_PARAMS_SEARCH_ALGOLIA_APPID="your-application-id"
-export HUGO_PARAMS_SEARCH_ALGOLIA_SEARCHKEY="your-search-api-key"
-make serve-prod
-```
