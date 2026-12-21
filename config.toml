@@ -165,6 +165,15 @@ isPlainText = true
 isHTML = false
 
 # 用于 Hugo 输出文档的设置
+# 由 scripts/hugo.mjs 从锁定的 DoIt 主题生成，仅修正搜索结果链接。
+[[module.mounts]]
+source = ".tools/doit/theme.ts"
+target = "assets/js/theme.ts"
+
+[[module.mounts]]
+source = "assets"
+target = "assets"
+
 [outputs]
 # DoIt 更改 | 0.2.0
 home = ["HTML", "RSS", "JSON"]
@@ -281,8 +290,8 @@ tileColor = "#da532c"
 #  搜索配置
 [params.search]
 enable = true
-# 搜索引擎的类型 ["lunr", "algolia"]
-type = "algolia"
+# 使用主题内置 Fuse.js 进行站内搜索
+type = "fuse"
 # 文章内容最长索引长度
 contentLength = 4000
 # 搜索框的占位提示语
@@ -295,13 +304,12 @@ snippetLength = 50
 highlightTag = "em"
 # LoveIt 新增 | 0.2.4 是否在搜索索引中使用基于 baseURL 的绝对路径
 absoluteURL = false
-[params.search.algolia]
-index = "raja-blog"
-# 通过环境变量注入：
-# HUGO_PARAMS_SEARCH_ALGOLIA_APPID
-# HUGO_PARAMS_SEARCH_ALGOLIA_SEARCHKEY
-appID = ""
-searchKey = ""
+[params.search.fuse]
+isCaseSensitive = false
+minMatchCharLength = 2
+findAllMatches = false
+threshold = 0.3
+ignoreLocation = true
 
 # 主页配置
 [params.home]
@@ -560,9 +568,9 @@ navigation = "js/navigation.js"
 # someJavascript = "https://cdn.example.com/some.js"
 # Search must be ready before the deferred theme initializes autocomplete.
 [params.page.library.js.searchEngine]
-src = "lib/algoliasearch/algoliasearch-lite.umd.min.js"
+src = "lib/fuse/fuse.min.js"
 defer = true
-attr = 'id="algolia-script"'
+attr = 'id="fuse-script"'
 # LoveIt 更改 | 0.2.10 页面 SEO 配置
 [params.page.seo]
 # 图片 URL
