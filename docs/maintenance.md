@@ -119,6 +119,8 @@ DDIA 的文件对应关系为：
 
 搜索引擎脚本必须在主题初始化前加载。维护 `page.library.js.searchEngine` 时保留 `defer = true`，并使用 `fuse-script` 作为脚本 ID，避免主题再次动态加载同一依赖。
 
+DoIt 的搜索结果模板需要为链接属性加引号，否则自动补全会误读带尾斜杠的地址。构建入口从锁定主题生成一个仅修正该属性的覆盖文件，不修改子模块；主题升级后若上游已修复，移除此覆盖与对应挂载。
+
 Hugo、主题和 npm 依赖按仓库锁定版本维护。升级时同步检查子模块引用、`package.json`、`package-lock.json` 与部署工作流，使用 `npm ci` 和 `scripts/hugo.mjs` 验证构建。
 
 ## 验收与发布
