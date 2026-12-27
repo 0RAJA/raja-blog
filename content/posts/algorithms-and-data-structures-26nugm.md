@@ -35,7 +35,7 @@ isCJKLanguage: true
 
 ## 算法的时间与空间复杂度
 
-> 参考[知乎原文](https://zhuanlan.zhihu.com/p/50479555)（可能需要登录）和[《Hello 算法》第 2 章「复杂度分析」](https://www.hello-algo.com/chapter_computational_complexity/)。
+> 参考[知乎原文](https://zhuanlan.zhihu.com/p/50479555)（可能需要登录），也可直接阅读《Hello 算法》的[时间复杂度](https://github.com/krahets/hello-algo/blob/main/docs/chapter_computational_complexity/time_complexity.md)和[空间复杂度](https://github.com/krahets/hello-algo/blob/main/docs/chapter_computational_complexity/space_complexity.md)两节。
 
 算法（Algorithm）是指用来操作数据、解决程序问题的一组方法。对于同一个问题，使用不同的算法，也许最终得到的结果是一样的，但在过程中消耗的资源和时间却会有很大的区别。
 
