@@ -6,7 +6,7 @@ date: 2023-04-20T01:22:16+08:00 # 时间
 lastmod: 2023-04-20T01:22:16+08:00 # 上次修改时间
 tags: ["Elasticsearch","总结"] # 标签
 categories: ["Elasticsearch"] # 分类
-featuredImagePreview: "https://raw.githubusercontent.com/0RAJA/img/main/20230420012456-285-1024px-Elasticsearch_logo.svg.png" # 封面链接
+featuredImagePreview: "/images/elasticsearch/cover.png" # 封面链接
 draft: false # 是否为草稿
 hiddenFromHomePage: false # 私人
 ---
@@ -77,7 +77,7 @@ GET _analyze
 }
 ```
 
-![image-20230406212436450](https://raw.githubusercontent.com/0RAJA/img/main/20230420012033-324-image-20230406212436450-20230411101225-w1d7yvs.png)
+![image-20230406212436450](/images/elasticsearch/figure-01.png)
 
 ## Elasticsearch 目录结构
 
@@ -105,10 +105,10 @@ GET _analyze
 1. 天生支持分布式的搜索,聚合分析和存储引擎
 2. OLAP 系统
 
-   ![img](https://raw.githubusercontent.com/0RAJA/img/main/20230420015049-914-d8ced3196edd57413caa2d6e5d5dfbb1.png)
+   ![img](/images/elasticsearch/figure-02.png)
 3. 特点
 
-   ![image-20230410205931932](https://raw.githubusercontent.com/0RAJA/img/main/20230420012033-324-image-20230410205931932-20230411101227-7afjwai.png)
+   ![image-20230410205931932](/images/elasticsearch/figure-03.png)
 4. 常见指标速记
 
    1. ES 支持的搜索类型
@@ -313,7 +313,7 @@ ES 是自动发现的，即零配置，开箱即用，无需任何网络配置�
 
 > **新手误区：对不同健康状态下的可用性描述，集群不可用指的是集群状态为红色，无法提供完整读写服务，而不代表无法通过客户端远程连接和调用服务。**
 
-![image](https://raw.githubusercontent.com/0RAJA/img/main/20230420012033-325-image-20230411131731-gs9hqmi.png)​
+![image](/images/elasticsearch/figure-04.png)​
 
 #### 健康值检查
 
@@ -323,14 +323,14 @@ ES 是自动发现的，即零配置，开箱即用，无需任何网络配置�
 
    返回结果
 
-   ![image](https://raw.githubusercontent.com/0RAJA/img/main/20230420012033-325-image-20230411132411-1ihk48o.png)​​
+   ![image](/images/elasticsearch/figure-05.png)​​
 2. `_cluster API`​
 
    `GET _cluster/health`​
 
    返回结果
 
-   ![image](https://raw.githubusercontent.com/0RAJA/img/main/20230420012033-325-image-20230411132726-n9aj3sn.png)​
+   ![image](/images/elasticsearch/figure-06.png)​
 
 ### 集群的故障诊断
 
@@ -829,7 +829,7 @@ POST /<index>/_update/<_id>
 
    类似关系型数据库中 `表结构` ​的概念,在 `Mapping` ​里包含了一些属性，比如**字段名称**、**类型**、**字段使用的分词器**、**是否评分**、**是否创建索引等属性**，并且在 ES 中**一个字段可以有对个类型。**
 
-   ![image](https://raw.githubusercontent.com/0RAJA/img/main/20230420012033-325-image-20230413204350-e5ea3mi.png)​
+   ![image](/images/elasticsearch/figure-07.png)​
 2. ### 查看索引映射
 
    1. 查看完整映射
@@ -843,7 +843,7 @@ POST /<index>/_update/<_id>
 
       `GET test_create/_mapping/field/content`​
 
-      ![image](https://raw.githubusercontent.com/0RAJA/img/main/20230420012033-325-image-20230413204922-f5tjnxu.png)​
+      ![image](/images/elasticsearch/figure-08.png)​
 
 ## 自动映射 dynamic mapping
 
@@ -853,7 +853,7 @@ POST /<index>/_update/<_id>
 
 **自动映射器会尽可能的把字段映射为宽字段类型。**
 
-![image](https://raw.githubusercontent.com/0RAJA/img/main/20230420012033-325-image-20230413205510-j2968vk.png)​
+![image](/images/elasticsearch/figure-09.png)​
 
 ### mapping 的使用禁忌
 
@@ -997,7 +997,7 @@ POST /<index>/_update/<_id>
 #### 基本数据类型
 
 * **Numbers**：数字类型，包含很多具体的基本数据类型
-  ​![在这里插入图片描述](https://raw.githubusercontent.com/0RAJA/img/main/20230420013736-396-25b608a44a154723adf9260fa5c2fa6d.jpeg)​
+  ​![在这里插入图片描述](/images/elasticsearch/figure-10.jpg)​
 * **binary**：编码为 Base64 字符串的二进制值。
 * **boolean**：即布尔类型，接受 true 和 false。
 * **alias**：字段别名。
@@ -1053,18 +1053,18 @@ POST /<index>/_update/<_id>
 |**参数名称**|**释义**|
 | ----------------------| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 |**analyzer** ★|**指定分析器，只有 text 类型字段支持。**|
-|coerce|是否允许强制类型转换，支持对字段段度 设置或者对整个索引设置。<br />true： “1” => 1<br />false： “1” =< 1<br />索引级设置<br />![image](https://raw.githubusercontent.com/0RAJA/img/main/20230420012033-325-image-20230417202425-9djxgwi.png)<br />字段级设置<br />![image](https://raw.githubusercontent.com/0RAJA/img/main/20230420012033-325-image-20230417202210-g2ujfjs.png)<br />|
+|coerce|是否允许强制类型转换，支持对字段段度 设置或者对整个索引设置。<br />true： “1” => 1<br />false： “1” =< 1<br />索引级设置<br />![image](/images/elasticsearch/figure-11.png)<br />字段级设置<br />![image](/images/elasticsearch/figure-12.png)<br />|
 |||
 |copy_to|该参数允许将多个字段的值复制到组字段中，然后可以将其作为单个字段进行查询<br /><br />|
 |**doc_values** ★|为了提升排序和聚合效率，默认 true，如果确定不需要对字段进行排序或聚合，也不需要通过脚本访问字段值，则可以禁用 doc 值以节省磁盘空间（不支持 text 和 annotated_text）在 `开源社区 ES 8.x:进阶篇 - 深入聚合原理` ​章节中会深入讲解|
 |dynamic ★|控制是否可以动态添加新字段<br />支持以下四个选项：<br />**true**：（默认）允许动态映射<br />**false**：忽略新字段。这些字段不会被索引或搜索，但仍会出现在_source 返回的命中字段中。这些字段不会添加到映射中，必须显式添加新字段。<br />**runtime**：新字段作为运行时字段添加到索引中，这些字段没有索引，是_source 在查询时加载的。<br />**strict**：如果检测到新字段，则会抛出异常并拒绝文档。必须将新字段显式添加到映射中。<br />|
-|eager_global_ordinals|(ES8)用于聚合的字段上，优化聚合性能。例如：<br /><img src="https://img-blog.csdnimg.cn/f1ba4244066048759a9293b461ec3fc0.jpeg" alt="为 tags 字段开启 eager_global_ordinals" loading="lazy" referrerpolicy="no-referrer"><br />|
+|eager_global_ordinals|(ES8)用于聚合的字段上，优化聚合性能。例如：<br />![为 tags 字段开启 eager_global_ordinals](/images/elasticsearch/figure-13.jpg)<br />|
 ||<br />|
-|enabled|是否创建倒排索引，可以对字段操作，也可以对索引操作，如果不创建索引，让然可以检索并在_source 元数据中展示，谨慎使用，该状态无法修改。<br /><img src="https://img-blog.csdnimg.cn/dc4f2cf9631d41458fe5f2548597c4de.jpeg" alt="设置 enabled 为 false 的索引映射" loading="lazy" referrerpolicy="no-referrer"><br />如果是对某个字段指定,则字段类型必须为 object<br />![image](https://raw.githubusercontent.com/0RAJA/img/main/20230420012033-325-image-20230417203619-inkcebg.png)<br />|
+|enabled|是否创建倒排索引，可以对字段操作，也可以对索引操作，如果不创建索引，让然可以检索并在_source 元数据中展示，谨慎使用，该状态无法修改。<br />![设置 enabled 为 false 的索引映射](/images/elasticsearch/figure-14.jpg)<br />如果是对某个字段指定,则字段类型必须为 object<br />![image](/images/elasticsearch/figure-15.png)<br />|
 |**fielddata** ★|**查询时内存数据结构，在首次用当前字段聚合、排序或者在脚本中使用时，需要字段为 fielddata 数据结构，并且创建倒排索引保存到堆中**|
 |**fields** ★|**给 field 创建多字段，用于不同目的（全文检索或者聚合分析排序）**|
-|**format** ★|用于格式化代码，日期类型,时间类型<br /><img src="https://img-blog.csdnimg.cn/804ce8c65e0547248551068579b6d803.jpeg" alt="使用 yyyy-MM-dd 指定日期格式" loading="lazy" referrerpolicy="no-referrer"><br />|
-|**ignore_above** ★|超过长度将被忽略,不存储<br />![image](https://raw.githubusercontent.com/0RAJA/img/main/20230420012033-325-image-20230417210521-og0grvr.png) <br />|
+|**format** ★|用于格式化代码，日期类型,时间类型<br />![使用 yyyy-MM-dd 指定日期格式](/images/elasticsearch/figure-16.jpg)<br />|
+|**ignore_above** ★|超过长度将被忽略,不存储<br />![image](/images/elasticsearch/figure-17.png) <br />|
 |ignore_malformed|忽略类型错误|
 |index_options|控制将哪些信息添加到反向索引中以进行搜索和突出显示。仅用于 text 字段|
 |index_phrases|提升 exact_value 查询速度，但是要消耗更多磁盘空间|

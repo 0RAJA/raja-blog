@@ -6,8 +6,8 @@ date: 2023-01-13T23:08:33+08:00 # 时间
 lastmod: 2023-01-13T23:08:33+08:00 # 上次修改时间
 tags: ["python","总结"] # 标签
 categories: ["python"] # 分类
-featuredImage: "https://raw.githubusercontent.com/0RAJA/img/main/20230113231053-230-image-20230113231052492.png"
-featuredImagePreview: "https://raw.githubusercontent.com/0RAJA/img/main/20230113231053-230-image-20230113231052492.png" # 封面链接
+featuredImage: "/images/python/cover.png"
+featuredImagePreview: "/images/python/cover.png" # 封面链接
 draft: false # 是否为草稿
 hiddenFromHomePage: false # 私人
 ---
@@ -16,17 +16,17 @@ hiddenFromHomePage: false # 私人
 
 ## 数据类型与控制流
 
-![image-20230113225221455](https://raw.githubusercontent.com/0RAJA/img/main/20230113225222-282-image-20230113225221455.png)
+![image-20230113225221455](/images/python/figure-01.png)
 
 注意:不可变数据类型在修改时会创建一个新对象
 
 特点:
 
-![image-20230113225835807](https://raw.githubusercontent.com/0RAJA/img/main/20230113225836-725-image-20230113225835807.png)
+![image-20230113225835807](/images/python/figure-02.png)
 
 ### 字符串-格式化
 
-![image-20230113230230290](https://raw.githubusercontent.com/0RAJA/img/main/20230113230231-009-image-20230113230230290.png)
+![image-20230113230230290](/images/python/figure-03.png)
 
 ```python
 print("%s,%s,%s" % ('t1', '2', '3')) # 格式化
@@ -157,7 +157,7 @@ with open('data.csv', newline='', mode='r') as in_csv:
 
 ## json
 
-![image-20230110225442699](https://raw.githubusercontent.com/0RAJA/img/main/image-20230110225442699.png)
+![image-20230110225442699](/images/python/figure-04.png)
 
 ```python
 import json
@@ -209,7 +209,7 @@ print(type(json.loads(json_user, object_hook=decode_user)))
 
 ## 函数
 
-![image-20230110234244336](https://raw.githubusercontent.com/0RAJA/img/main/image-20230110234244336.png)
+![image-20230110234244336](/images/python/figure-05.png)
 
 ```python
 # 函数
@@ -249,19 +249,19 @@ print(filter_result, map_result, reduce_result)
 
 ## 内置模块
 
-![image-20230111204835525](https://raw.githubusercontent.com/0RAJA/img/main/image-20230111204835525.png)
+![image-20230111204835525](/images/python/figure-06.png)
 
-![image-20230111205004344](https://raw.githubusercontent.com/0RAJA/img/main/image-20230111205004344.png)
+![image-20230111205004344](/images/python/figure-07.png)
 
-![image-20230111205522216](https://raw.githubusercontent.com/0RAJA/img/main/image-20230111205522216.png)
+![image-20230111205522216](/images/python/figure-08.png)
 
-![image-20230111205623548](https://raw.githubusercontent.com/0RAJA/img/main/image-20230111205623548.png)
+![image-20230111205623548](/images/python/figure-09.png)
 
-![image-20230111205739845](https://raw.githubusercontent.com/0RAJA/img/main/image-20230111205739845.png)
+![image-20230111205739845](/images/python/figure-10.png)
 
-![image-20230111210017186](https://raw.githubusercontent.com/0RAJA/img/main/image-20230111210017186.png)
+![image-20230111210017186](/images/python/figure-11.png)
 
-![image-20230111214742003](https://raw.githubusercontent.com/0RAJA/img/main/image-20230111214742003.png)
+![image-20230111214742003](/images/python/figure-12.png)
 
 ```python
 from collections import *
@@ -292,7 +292,7 @@ dd['k1'] = 'red'
 print(dd['k1'], dd['k2'], dd.get('k2', None))
 ```
 
-![image-20230111221152363](https://raw.githubusercontent.com/0RAJA/img/main/image-20230111221152363.png)
+![image-20230111221152363](/images/python/figure-13.png)
 
 ```python
 # 迭代器
@@ -307,7 +307,7 @@ for i in itertools.repeat('a', 5):  # 可以循环指定元素（可以指定个
     print(i)
 ```
 
-![image-20230111221931858](https://raw.githubusercontent.com/0RAJA/img/main/image-20230111221931858.png)
+![image-20230111221931858](/images/python/figure-14.png)
 
 ```python
 # 有限迭代器
@@ -331,9 +331,9 @@ for i in itertools.accumulate([1, 2, 5, 3, 2], max):
 print()
 ```
 
-![image-20230111225018210](https://raw.githubusercontent.com/0RAJA/img/main/image-20230111225018210.png)
+![image-20230111225018210](/images/python/figure-15.png)
 
-![image-20230111225500333](https://raw.githubusercontent.com/0RAJA/img/main/image-20230111225500333.png)
+![image-20230111225500333](/images/python/figure-16.png)
 
 ```python
 # 组合迭代器
@@ -367,7 +367,7 @@ print()
 
    `pip install django==2.2.1`
 
-![image-20230111225908888](https://raw.githubusercontent.com/0RAJA/img/main/image-20230111225908888.png)
+![image-20230111225908888](/images/python/figure-17.png)
 
 ## 面向对象
 
@@ -410,7 +410,7 @@ print(p1.__dict__)
 
 ### 继承
 
-![image-20230112170603860](https://raw.githubusercontent.com/0RAJA/img/main/image-20230112170603860.png)
+![image-20230112170603860](/images/python/figure-18.png)
 
 ```python
 # 继承
@@ -482,7 +482,7 @@ func(p1, p2)
 
 ### 类的私有属性和方法
 
-![image-20230113145858647](https://raw.githubusercontent.com/0RAJA/img/main/image-20230113145858647.png)
+![image-20230113145858647](/images/python/figure-19.png)
 
 ```python
 # 类的私有属性和方法(非严格意义)
@@ -509,7 +509,7 @@ private._Private__speak()
 
 ### 类的静态方法和类方法
 
-![image-20230113151325488](https://raw.githubusercontent.com/0RAJA/img/main/20230113165208-565-image-20230113151325488.png)
+![image-20230113151325488](/images/python/figure-20.png)
 
 ```python
 # 类的静态方法和实例方法
@@ -540,9 +540,9 @@ StaticClass.class_method()
 
 ### 类的内置属性和方法
 
-![image-20230113165317154](https://raw.githubusercontent.com/0RAJA/img/main/20230113165318-047-image-20230113165317154.png)
+![image-20230113165317154](/images/python/figure-21.png)
 
-![image-20230113170233854](https://raw.githubusercontent.com/0RAJA/img/main/20230113170234-669-image-20230113170233854.png)
+![image-20230113170233854](/images/python/figure-22.png)
 
 ```python
 # 类的内置属性和方法
@@ -586,7 +586,7 @@ dict: {'__module__': '__main__', '__doc__': '定义了向量及其加法', '__in
 
 ### 装饰器函数
 
-![image-20230113174504725](https://raw.githubusercontent.com/0RAJA/img/main/20230113174505-407-image-20230113174504725.png)
+![image-20230113174504725](/images/python/figure-23.png)
 
 #### 函数参数传递
 
@@ -633,13 +633,13 @@ doing2
 """
 ```
 
-![image-20230113200252549](https://raw.githubusercontent.com/0RAJA/img/main/20230113200253-251-image-20230113200252549.png)
+![image-20230113200252549](/images/python/figure-24.png)
 
 解决函数名称被更改的问题
 
 #### 装饰器函数
 
-![image-20230113201944294](https://raw.githubusercontent.com/0RAJA/img/main/20230113201945-008-image-20230113201944294.png)
+![image-20230113201944294](/images/python/figure-25.png)
 
 ```python
 # 装饰器可以带参数(完整版)
@@ -668,7 +668,7 @@ hello(1, 2, 3)
 
 ### 装饰器类
 
-![image-20230113203937982](https://raw.githubusercontent.com/0RAJA/img/main/20230113203938-812-image-20230113203937982.png)
+![image-20230113203937982](/images/python/figure-26.png)
 
 ```python
 # 装饰器类
@@ -704,42 +704,42 @@ func
 
 ### 异常处理
 
-![image-20230113211807020](https://raw.githubusercontent.com/0RAJA/img/main/20230113211807-728-image-20230113211807020.png)
+![image-20230113211807020](/images/python/figure-27.png)
 
-![image-20230113211901465](https://raw.githubusercontent.com/0RAJA/img/main/20230113211902-341-image-20230113211901465.png)
+![image-20230113211901465](/images/python/figure-28.png)
 
-![image-20230113212037598](https://raw.githubusercontent.com/0RAJA/img/main/20230113212038-609-image-20230113212037598.png)
+![image-20230113212037598](/images/python/figure-29.png)
 
-![image-20230113213023961](https://raw.githubusercontent.com/0RAJA/img/main/20230113213024-774-image-20230113213023961.png)
+![image-20230113213023961](/images/python/figure-30.png)
 
 ## python的实用工具
 
-![image-20230113220700288](https://raw.githubusercontent.com/0RAJA/img/main/20230113220701-543-image-20230113220700288.png)
+![image-20230113220700288](/images/python/figure-31.png)
 
 ### pep8规范
 
-![image-20230113221643793](https://raw.githubusercontent.com/0RAJA/img/main/20230113221645-036-image-20230113221643793.png)
+![image-20230113221643793](/images/python/figure-32.png)
 
-![image-20230113221739256](https://raw.githubusercontent.com/0RAJA/img/main/20230113221740-591-image-20230113221739256.png)
+![image-20230113221739256](/images/python/figure-33.png)
 
 ### requests
 
-![image-20230113223207616](https://raw.githubusercontent.com/0RAJA/img/main/20230113223208-252-image-20230113223207616.png)
+![image-20230113223207616](/images/python/figure-34.png)
 
 ### xlrd,xlwt
 
-![image-20230113223510976](https://raw.githubusercontent.com/0RAJA/img/main/20230113223511-867-image-20230113223510976.png)
+![image-20230113223510976](/images/python/figure-35.png)
 
 ### zipfile
 
 创建和读取压缩包
 
-![image-20230113223609906](https://raw.githubusercontent.com/0RAJA/img/main/20230113223610-621-image-20230113223609906.png)
+![image-20230113223609906](/images/python/figure-36.png)
 
 ### shutil
 
 文件,文件夹,压缩包处理模块
 
-![image-20230113223718164](https://raw.githubusercontent.com/0RAJA/img/main/20230113223719-055-image-20230113223718164.png)
+![image-20230113223718164](/images/python/figure-37.png)
 
 > [完整代码](https://github.com/0RAJA/python-learn/blob/master/demo1.py)

@@ -30,7 +30,7 @@ hiddenFromHomePage: false # 私人
 
 # 存储引擎对比
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230924134659-809-boxcnsVmGCz82ioc0lTxXkU6dfb-20230913234912-owqc346.png)
+![](/images/mysql/figure-01.png)
 
 # 语句执行流程
 
@@ -53,7 +53,7 @@ hiddenFromHomePage: false # 私人
   主要包括**连接器**，**查询缓存**、**解析器**、**预处理器**、**优化器**、**执行器**等。另外，所有的内置函数（如日期、时间、数学和加密函数等）和所有跨存储引擎的功能（如存储过程、触发器、视图等。）都在 Server 层实现。
 - 存储引擎层负责数据的存储和提取。
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230924134659-810-boxcnsHfsMt2PaN6pBvSITmPggc-20230913234912-wk7ek5n.png)
+![](/images/mysql/figure-02.png)
 
 ## 第一步：连接器
 
@@ -158,7 +158,7 @@ UPDATE t_user SET name = 'xiaolin' WHERE id = 1;
 
 # 索引
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230924134659-810-boxcnTVm3DCsseD5ktf6dCmd1ib-20230913234912-vyxo9s1.png)
+![](/images/mysql/figure-03.png)
 
 ## 索引的分类
 
@@ -169,7 +169,7 @@ UPDATE t_user SET name = 'xiaolin' WHERE id = 1;
 
 ### 按数据结构分类
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230924134659-810-boxcnrlVLNVfVR098Dg3WYia7Th-20230913234912-p82x4mn.png)
+![](/images/mysql/figure-04.png)
 
 在创建表时，`InnoDB` 存储引擎会根据不同的场景选择不同的列作为聚簇索引的索引键：（优先级从高到低）。
 
@@ -378,7 +378,7 @@ select * from order where status = 1 order by create_time asc
 
 ## 从页角度看待 B+ 树索引
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230924134659-810-boxcnkLnyC2Bo5xlalUUIvKadCh-20230913234912-3t1p3hr.png)
+![](/images/mysql/figure-05.png)
 
 InnoDB 的数据是按「数据页」为单位来读写的，默认数据页大小为 16 KB。**每个数据页之间通过双向链表的形式组织起来**，物理上不连续，但是逻辑上连续。
 
@@ -436,7 +436,7 @@ B 树的每一个节点最多可以包括 M 个子节点，M 称为 B 树的阶�
 
 B+ 树就是对 B 树做了一个升级
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230924134659-810-boxcnl6GwT4r1WSkTMfGZdD8a5g-20230913234912-n7mqtmw.png)
+![](/images/mysql/figure-06.png)
 
 B+ 树与 B 树差异的点，主要是以下这几点：
 
@@ -461,7 +461,7 @@ count（*） 和 count（1） 有什么区别？哪个性能最好？
 
 ## count（*） 和 count（1）？
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230924134659-810-boxcnGhA9tA622UzqJo3f8g13Ae-20230913234912-5sbksxk.png)
+![](/images/mysql/figure-07.png)
 
 1. `count(1)`
    InnoDB 循环遍历聚簇索引（主键索引），将读取到的记录返回给 server 层，但是不会读取记录中的任何字段的值。
@@ -513,7 +513,7 @@ count（*） 和 count（1） 有什么区别？哪个性能最好？
 4. **读重复** 则在执行每一条语句开始时计算一遍 **ReadView**
 5. 如果该记录看不见则通过**undolog**进行计算之前的可见值。
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230924134659-810-boxcnU3vVeBUheh9q48QwFo1hGe-20230913234912-uiztfes.png)
+![](/images/mysql/figure-08.png)
 
 Read View 有四个重要的字段：
 
@@ -522,7 +522,7 @@ Read View 有四个重要的字段：
 - `max_trx_id` ：下一个应该分配的事务 ID
 - `creator_trx_id` ：当前事务 ID
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230924134659-810-boxcnbu64EyckLj8HNI7o9E7Ugd-20230913234912-t87on25.jpg)
+![](/images/mysql/figure-09.jpg)
 
 ## 幻读被解决了吗？
 
@@ -547,7 +547,7 @@ MySQL 里除了**普通查询是快照读**，**其他都是当前读，比如 u
 
 # 锁
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230924134659-810-boxcn2nc4OKtCjqoEEQrkQPzW7e-20230913234912-tnyqopw.png)
+![](/images/mysql/figure-10.png)
 
 ## 全局锁
 
@@ -596,7 +596,7 @@ select ... for update;
 
 ## 如何加锁
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230924134659-810-boxcnapP3JPCJEY809E9MVKDWze-20230913234912-zup9z1x.png)
+![](/images/mysql/figure-11.png)
 
 ### 唯一索引等值查询
 
@@ -672,7 +672,7 @@ select ... for update;
 
 `Buffer Pool` 除了缓存「索引页」和「数据页」，还包括了 `Undo` 页，插入缓存、自适应哈希索引、锁信息等等。
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230924134659-810-boxcnYef9TDOWRsCXhhyha3B6if-20230913234912-wogsf37.png)
+![](/images/mysql/figure-12.png)
 
 1. **undolog 会记录进入缓存页。**
 2. 查询一个记录时会读入一整个页的数据，然后通过页目录定位。
@@ -687,7 +687,7 @@ InnoDB 为每一个缓存页都创建了一个控制块，控制块信息包括
 
 为了能够快速 找到空闲的缓存页，可以使用链表结构，将**空闲缓存页的控制块**作为链表的节点，**这个链表称为 Free 链表（空闲链表）**。
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230924134659-810-boxcn8H54LzSEH6syv4xGhVSXRf-20230913234912-ekds20a.png)
+![](/images/mysql/figure-13.png)
 
 有了 Free 链表后，每当需要从磁盘中加载一个页到 Buffer Pool 中时，就从 Free 链表中取一个空闲的缓存页，并且把该缓存页对应的控制块的信息填上，然后把该缓存页对应的控制块从 Free 链表中移除。
 
@@ -763,13 +763,13 @@ InnoDB 为每一个缓存页都创建了一个控制块，控制块信息包括
 
 虽然每个线程有自己 `binlog cache`，但是最终都写到同一个 `binlog` 文件
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230924134659-810-boxcnkyH18VnnxAmNpVcjBQp0nd-20230913234912-8bgdyg1.png)
+![](/images/mysql/figure-14.png)
 
 ### 主从复制
 
 通过二进制 `binlog` 进行**异步主从复制**。
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230924134659-810-boxcnRa0HHaiJ8q2atKMugr66wb-20230913234912-eerb90y.png)
+![](/images/mysql/figure-15.png)
 
 MySQL 集群的主从复制过程梳理成 3 个阶段：
 
@@ -912,7 +912,7 @@ MySQL 集群的主从复制过程梳理成 3 个阶段：
 
 可以使用 show processlist 命令查看当前 MySQL 在进行的线程，包括线程的状态、是否 锁表等，可以实时地查看 SQL 的执行情况，同时对一些锁表操作进行优化。
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230924134659-810-boxcnPov0yMcwrqKXZcLsTcIvvf-20230913234912-znedkmp.png)
+![](/images/mysql/figure-16.png)
 
 1. id 列，用户登录 mysql 时，系统分配的"connection_id"，可以使用函数 connection_id（）查看
 2. `user` 列，显示当前用户。如果不是 root，这个命令就只显示用户权限范围的 sql 语句

@@ -40,7 +40,13 @@ function inspect(file, node) {
       home = new URL(attrs.href);
     }
     for (const key of ['src', 'href', 'poster', 'data-src']) {
-      if (key in attrs) add(attrs[key], tag === 'a' && key === 'href' ? 'link' : key);
+      if (!(key in attrs)) continue;
+      const isImage = tag === 'img' || tag === 'image' || key === 'poster' ||
+        (tag === 'input' && attrs.type === 'image') ||
+        (tag === 'source' && node.parentNode?.tagName === 'picture') ||
+        (tag === 'link' && (attrs.as === 'image' || /\b(icon|image_src)\b/.test(attrs.rel)));
+      if (isImage) add(attrs[key], 'image');
+      else add(attrs[key], tag === 'a' && key === 'href' ? 'link' : key);
     }
     if (tag === 'object' && attrs.data) add(attrs.data, 'data');
     // A URL (including a data URI) may contain commas. Descriptors end at the next comma.
@@ -66,7 +72,9 @@ function inspect(file, node) {
       if (worker) add(worker[1], 'serviceWorker');
       const config = script.match(/^window\.config=(\{.*\});$/s);
       if (config) {
-        for (const [name, url] of Object.entries(JSON.parse(config[1]))) {
+        const settings = JSON.parse(config[1]);
+        if (settings.search?.type === 'fuse') add(settings.search.fuseIndexURL, 'fuseIndexURL');
+        for (const [name, url] of Object.entries(settings)) {
           if (name.endsWith('.js') && typeof url === 'string') add(url, name);
         }
       }
@@ -83,6 +91,11 @@ function check(file, raw, kind) {
   if (!['http:', 'https:'].includes(url.protocol)) return;
   if (/^(?:127\.|0\.0\.0\.0$|\[::1?\]$)|(?:^|\.)localhost\.?$/.test(url.hostname)) return '本机地址';
   if (url.protocol === 'http:' && kind !== 'link') return '非 HTTPS 资源';
+  // Readers should fetch images from this deployment. Ordinary outbound links stay valid.
+  if (url.origin !== home.origin && (['image', 'srcset', 'icon'].includes(kind) ||
+      (kind === 'url' && /\.(?:avif|webp|png|jpe?g|gif|svg|ico)$/i.test(url.pathname)))) {
+    return '图片须存入博客仓库并使用本站地址';
+  }
   if (url.hostname !== home.hostname) return;
   const name = decodeURIComponent(url.pathname).slice(1).normalize('NFC');
   const target = files.has(name) ? name : path.posix.join(name, 'index.html');

@@ -115,7 +115,7 @@ node scripts/hugo.mjs new content posts/<slug>.md
 - `public/`、`resources/` 为构建产物，默认不提交
 - 配置集中维护在 `config.toml`，导航、搜索、主题参数调整建议一次性提交
 - 图片和附件文件名建议使用小写加连字符，并确保 Markdown 引用路径大小写一致
-- 从思源等工具导出后，按[图片与附件约定](docs/maintenance.md#图片与附件)转存需要公开的附件。运行 `make check` 检查发布目录中的资源和站内链接
+- 正文配图和封面随仓库发布。从思源或外部图床转存时遵循[图片与附件约定](docs/maintenance.md#图片与附件)，保留[原图出处](assets/images/sources.json)。运行 `make check` 检查发布目录中的资源和站内链接
 - 涉及布局、样式、配置的改动，提交前至少执行 `make check`
 - API Key、部署凭据等敏感信息只通过环境变量或 GitHub Secrets 注入
 - Commit 信息遵循 Conventional Commits，例如 `feat:`、`fix:`、`chore:`

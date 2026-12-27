@@ -13,7 +13,7 @@
         <div class="featured-image-preview">
             <a href="{{ $.RelPermalink }}" aria-label="{{ $.Title }}">
                 {{- $optim := slice (dict "Process" "fill 800x240 Center webp q75" "descriptor" "800w") (dict "Process" "fill 1200x360 Center webp q75" "descriptor" "1200w") -}}
-                {{- dict "Src" . "Title" $.Title "Resources" $.Resources "Loading" "lazy" "Width" "800" "Height" "240" "Sizes" "(max-width: 680px) 100vw, 960px" "OptimConfig" $optim "Alt" $.Title | partial "plugin/image.html" -}}
+                {{- dict "Src" . "Title" $.Title "Resources" $.Resources "Loading" "lazy" "Width" "800" "Height" "240" "Sizes" "(max-width: 680px) 100vw, 960px" "Optimise" true "OptimConfig" $optim "Alt" $.Title | partial "plugin/image.html" -}}
             </a>
         </div>
     {{- end -}}

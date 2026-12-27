@@ -21,12 +21,26 @@ test('中文路径、编码锚点、外链、内嵌图片和教学代码不误�
   const result = check(t, `
     <a href="https://blog.example/笔记/?q=test#%E6%A0%87%E9%A2%98">标题</a>
     <a href="http://example.org/">历史资料</a>
-    <img src="https://example.invalid/remote.png">
+    <a href="https://example.invalid/source.png">原图出处</a>
+    <img src="https://blog.example/A%20B.png">
     <picture><source srcset="data:image/png;base64,AAAA 1x, /A%20B.png 2x"><img src="/A%20B.png"></picture>
     <code>http://127.0.0.1:10000/debug/pprof/</code>
     <pre>&lt;img src="file:///example"&gt;</pre>
     <style>p { background: url('A B.png?v=1') }</style>`);
   assert.equal(result.status, 0, result.stderr);
+});
+
+test('页面图片、响应式图片、分享图和 CSS 配图须由本站提供', t => {
+  const result = check(t, `
+    <img src="https://example.invalid/remote.png">
+    <picture><source srcset="/A%20B.png 1x, //example.invalid/b.webp 2x"></picture>
+    <meta property="og:image" content="https://example.invalid/social">
+    <style>p { background: url(https://example.invalid/bg.jpg?v=2) }</style>
+    <script>window.config={"search":{"type":"fuse","fuseIndexURL":"/missing.json"}};</script>`);
+  assert.equal(result.status, 1);
+  for (const address of ['remote.png', 'b.webp', '/social', 'bg.jpg', 'missing.json']) {
+    assert.ok(result.stderr.includes(address), result.stderr);
+  }
 });
 
 test('站点清单、外部样式表和搜索索引按各自所在目录解析', t => {

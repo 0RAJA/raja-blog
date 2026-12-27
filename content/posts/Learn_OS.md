@@ -6,7 +6,7 @@ date: 2023-04-26T00:12:34+08:00 # 时间
 lastmod: 2023-04-26T00:12:34+08:00 # 上次修改时间
 tags: ["操作系统","总结"] # 标签
 categories: ["操作系统"] # 分类
-featuredImagePreview: "https://raw.githubusercontent.com/0RAJA/img/main/20230426001352-757-%E5%AD%98%E5%82%A8%E5%99%A8%E7%9A%84%E5%B1%82%E6%AC%A1%E5%85%B3%E7%B3%BB%E5%9B%BE.png" # 封面链接
+featuredImagePreview: "/images/operating-systems/figure-06.png" # 封面链接
 draft: false # 是否为草稿
 hiddenFromHomePage: false # 私人
 ---
@@ -20,7 +20,7 @@ hiddenFromHomePage: false # 私人
 
 ### 存储器结构
 
-![image-20221003141501328](https://raw.githubusercontent.com/0RAJA/img/main/20230426001351-528-image-20221003141501328.png)
+![image-20221003141501328](/images/operating-systems/figure-01.png)
 
 - 寄存器；
 - CPU Cache；
@@ -45,7 +45,7 @@ CPU Cache 用的是一种叫 **SRAM（\*Static Random-Access\* Memory，静态�
 
 CPU 的高速缓存，通常可以分为 L1、L2、L3 这样的三层高速缓存，也称为一级缓存、二级缓存、三级缓存。
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426002345-025-CPU-Cache-20230426002344227.png)
+![img](/images/operating-systems/figure-02.png)
 
 1. L1 高速缓存
 
@@ -74,7 +74,7 @@ CPU 的高速缓存，通常可以分为 L1、L2、L3 这样的三层高速缓�
 
 `CPU Cache`由很多`Cache Line`（缓存块）组成，Cache Line 是 CPU 从内存读取数据的基本单位，而 Cache Line 是由各种标志（Tag）+ 数据块（Data Block）组成：
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426001351-800-Cache%E7%9A%84%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84.png)
+![img](/images/operating-systems/figure-03.png)
 
 CPU每次优先从Cache读，没有就从内存读一个缓存块到Cache，然后再从Cache读。
 
@@ -100,13 +100,13 @@ CPU每次优先从Cache读，没有就从内存读一个缓存块到Cache，然�
 
 保持内存与 Cache 一致性最简单的方式是，**把数据同时写入内存和 Cache 中**，这种方法称为**写直达（\*Write Through\*）**。问题就是每次都会写入内存，性能会有影响。
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426002335-382-%E5%86%99%E7%9B%B4%E8%BE%BE-20230426002334725.png)
+![img](/images/operating-systems/figure-04.png)
 
 ###### 写回
 
 在写回机制中，**当发生写操作时，新的数据仅仅被写入 Cache Block 里，只有当修改过的 Cache Block「被替换」时才需要写到内存中**，减少了数据写回内存的频率，这样便可以提高系统的性能。
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426002331-173-%E5%86%99%E5%9B%9E1-20230426002330514.png)
+![img](/images/operating-systems/figure-05.png)
 
 1. 写时，如果数据在cache中就更新cache，标记block为dirty（数据不一致）
 2. 如果cache没有去找block，查看是不是dirty
@@ -139,7 +139,7 @@ MESI 协议，是已修改、独占、共享、已失效这四个状态的英文
 
 内存使用的是一种叫作 **DRAM （\*Dynamic Random Access Memory\*，动态随机存取存储器）** 的芯片。
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426001352-757-%E5%AD%98%E5%82%A8%E5%99%A8%E7%9A%84%E5%B1%82%E6%AC%A1%E5%85%B3%E7%B3%BB%E5%9B%BE.png)
+![img](/images/operating-systems/figure-06.png)
 
 **每个存储器只和相邻的一层存储器设备打交道，并且存储设备为了追求更快的速度，所需的材料成本必然也是更高，也正因为成本太高，所以 CPU 内部的寄存器、L1\L2\L3 Cache 只好用较小的容量，相反内存、硬盘则可用更大的容量，这就我们今天所说的存储器层次结构**
 
@@ -161,7 +161,7 @@ MESI 协议，是已修改、独占、共享、已失效这四个状态的英文
 
 > 存储小数
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426001353-679-IEEE%E6%A0%87%E5%87%86.png)
+![img](/images/operating-systems/figure-07.png)
 
 - *符号位*：表示数字是正数还是负数，为 0 表示正数，为 1 表示负数；
 - *指数位*：指定了小数点在数据中的位置，指数可以是负数，也可以是正数，**指数位的长度越长则数值的表达范围就越大**；
@@ -206,7 +206,7 @@ MESI 协议，是已修改、独占、共享、已失效这四个状态的英文
 
 操作系统引入了虚拟内存，进程持有的虚拟地址会通过 CPU 芯片中的内存管理单元（MMU）的映射关系，来转换变成物理地址，然后再通过物理地址访问内存，如下图所示
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426001354-202-72ab76ba697e470b8ceb14d5fc5688d9.png)
+![img](/images/operating-systems/figure-08.png)
 
 虚拟内存的作用
 
@@ -225,7 +225,7 @@ MESI 协议，是已修改、独占、共享、已失效这四个状态的英文
 - **段选择子**就保存在段寄存器里面。段选择子里面最重要的是**段号**，用作段表的索引。**段表**里面保存的是这个**段的基地址、段的界限和特权等级**等。
 - 虚拟地址中的**段内偏移量**应该位于 0 和段界限之间，如果段内偏移量是合法的，就将段基地址加上段内偏移量得到物理内存地址。
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426001354-438-a9ed979e2ed8414f9828767592aadc21.png)
+![img](/images/operating-systems/figure-09.png)
 
 缺点：
 
@@ -243,11 +243,11 @@ MESI 协议，是已修改、独占、共享、已失效这四个状态的英文
 
 虚拟地址与物理地址之间通过**页表**来映射
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426002309-807-08a8e315fedc4a858060db5cb4a654af-20230426002309189.png)
+![img](/images/operating-systems/figure-10.png)
 
 记录一条关联信息的就是页表项
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426002253-214-%E9%A1%B5%E8%A1%A8%E9%A1%B9%E5%AD%97%E6%AE%B5-20230426002252211.png)
+![img](/images/operating-systems/figure-11.png)
 
 - *状态位*：用于表示该页是否有效，也就是说是否在物理内存中，供程序访问时参考。
 - *访问字段*：用于记录该页在一段时间被访问的次数，供页面置换算法选择出页面时参考。
@@ -262,7 +262,7 @@ MESI 协议，是已修改、独占、共享、已失效这四个状态的英文
 
 在分页机制下，虚拟地址分为两部分，**页号**和**页内偏移**。页号作为页表的索引，**页表**包含物理页每页所在**物理内存的基地址**，这个基地址与页内偏移的组合就形成了物理内存地址，见下图。
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426001354-911-7884f4d8db4949f7a5bb4bbd0f452609.png)
+![img](/images/operating-systems/figure-12.png)
 
 优点：
 
@@ -290,7 +290,7 @@ MESI 协议，是已修改、独占、共享、已失效这四个状态的英文
 
 我们把这个 100 多万个「页表项」的单级页表再分页，将页表（一级页表）分为 `1024` 个页表（二级页表），每个表（二级页表）中包含 `1024` 个「页表项」，形成**二级分页**。如下图所示：
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426001354-887-19296e249b2240c29f9c52be70f611d5.png)
+![img](/images/operating-systems/figure-13.png)
 
 如果使用了二级分页，一级页表就可以覆盖整个 4GB 虚拟地址空间，但**如果某个一级页表的页表项没有被用到，也就不需要创建这个页表项对应的二级页表了，即可以在需要时才创建二级页表**。
 
@@ -301,7 +301,7 @@ MESI 协议，是已修改、独占、共享、已失效这四个状态的英文
 - 中间页目录项 PMD（*Page Middle Directory*）；
 - 页表项 PTE（*Page Table Entry*）；
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426002240-992-%E5%9B%9B%E7%BA%A7%E5%88%86%E9%A1%B5-20230426002240395.png)
+![img](/images/operating-systems/figure-14.png)
 
 #### TLB
 
@@ -309,7 +309,7 @@ MESI 协议，是已修改、独占、共享、已失效这四个状态的英文
 
 我们就可以利用这一特性，把最常访问的几个页表项存储到访问速度更快的硬件，于是计算机科学家们，就在 CPU 芯片中，加入了一个专门存放程序最常访问的页表项的 Cache，这个 Cache 就是 TLB（*Translation Lookaside Buffer*） ，通常称为页表缓存、转址旁路缓存、快表等。
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426001355-053-a3cdf27646b24614a64cfc5d7ccffa35.png)
+![img](/images/operating-systems/figure-15.png)
 
 有了 TLB 后，那么 CPU 在寻址时，会先查 TLB，如果没找到，才会继续查常规的页表。
 
@@ -320,7 +320,7 @@ MESI 协议，是已修改、独占、共享、已失效这四个状态的英文
 - 先将程序划分为多个有逻辑意义的段，也就是前面提到的分段机制；
 - 接着再把每个段划分为多个页，也就是对分段划分出来的连续空间，再划分固定大小的页；
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426002233-188-8904fb89ae0c49c4b0f2f7b5a0a7b099-20230426002232556.png)
+![img](/images/operating-systems/figure-16.png)
 
 段页式地址变换中要得到物理地址须经过三次内存访问：
 
@@ -334,14 +334,14 @@ MESI 协议，是已修改、独占、共享、已失效这四个状态的英文
 
 在 Linux 操作系统中，虚拟地址空间的内部又被分为**内核空间和用户空间**两部分，不同位数的系统，地址空间的范围也不同。比如最常见的 32 位和 64 位系统，如下所示：
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426001355-398-3a6cb4e3f27241d3b09b4766bb0b1124.png)
+![img](/images/operating-systems/figure-17.png)
 
 通过这里可以看出：
 
 - `32` 位系统的内核空间占用 `1G`，位于最高处，剩下的 `3G` 是用户空间；
 - `64` 位系统的内核空间和用户空间都是 `128T`，分别占据整个内存空间的最高和最低处，剩下的中间部分是未定义的。
 
-![虚拟内存空间划分](https://raw.githubusercontent.com/0RAJA/img/main/20230426002224-661-b4f882b9447760ce5321de109276ec23-20230426002224025.png)
+![虚拟内存空间划分](/images/operating-systems/figure-18.png)
 
 通过这张图你可以看到，用户空间内存，从**低到高**分别是 6 种不同的内存段：
 
@@ -370,13 +370,13 @@ malloc 申请内存的时候，会有两种方式向操作系统申请堆内存�
 
   将brk堆顶指针向上移动即可。
 
-  ![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426001355-457-brk%E7%94%B3%E8%AF%B7.png)
+  ![img](/images/operating-systems/figure-19.png)
 
 - 方式二：通过 mmap () 系统调用在文件映射区域分配内存
 
   通过 mmap () 系统调用中「私有匿名映射」的方式，在文件映射区分配一块内存，也就是从文件映射区 “偷” 了一块内存。
 
-  ![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426002217-148-mmap%E7%94%B3%E8%AF%B7-20230426002216492.png)
+  ![img](/images/operating-systems/figure-20.png)
 
 malloc () 源码里默认定义了一个阈值：
 
@@ -435,7 +435,7 @@ OOM会选择一个占用物理内存较高的进程然后杀死。
 
 ### 避免预读失效和缓存污染
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426002212-969-%E6%8F%90%E9%97%AE-20230426002211900.png)
+![img](/images/operating-systems/figure-21.png)
 
 如何改进**LRU算法**
 
@@ -484,13 +484,13 @@ CPU Cache在从内存读取数据时会读取整个cache line单位的数据。�
 
 操作系统资源分配和调度的单位。linux下只有一种类型的进程`task_struct`
 
-![image-20221001102105566](https://raw.githubusercontent.com/0RAJA/img/main/20230426001355-717-image-20221001102105566.png)
+![image-20221001102105566](/images/operating-systems/figure-22.png)
 
-![image-20220929101742813](https://raw.githubusercontent.com/0RAJA/img/main/20230426001355-754-image-20220929101742813.png)
+![image-20220929101742813](/images/operating-systems/figure-23.png)
 
 ##### 状态
 
-![七种状态变迁](https://raw.githubusercontent.com/0RAJA/img/main/20230426002200-106-10-%E8%BF%9B%E7%A8%8B%E4%B8%83%E4%B8%AD%E7%8A%B6%E6%80%81-20230426002158718.jpg)
+![七种状态变迁](/images/operating-systems/figure-24.png)
 
 创建态：初始化进程资源
 
@@ -549,7 +549,7 @@ CPU Cache在从内存读取数据时会读取整个cache line单位的数据。�
 
    
 
-![多线程](https://raw.githubusercontent.com/0RAJA/img/main/20230426001356-240-16-%E5%A4%9A%E7%BA%BF%E7%A8%8B%E5%86%85%E5%AD%98%E7%BB%93%E6%9E%84.jpg)
+![多线程](/images/operating-systems/figure-25.png)
 
 ##### TCB
 
@@ -659,11 +659,11 @@ CPU Cache在从内存读取数据时会读取整个cache line单位的数据。�
 1. 大多数 LWP 的操作，如建立、析构以及同步，都需要进行系统调用。系统调用的代价相对较高：需要在用户态和内核态切换。
 2. 每个 LWP 都需要有一个内核线程支持，因此 LWP 要消耗内核资源（内核线程的栈空间）。因此一个系统不能支持大量的 LWP
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426002146-902-1620-20230426002146233.jpeg)
+![img](/images/operating-systems/figure-26.jpg)
 
 go中的协程（类似用户线程 + LWP）
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426002143-449-1620-20230426002142409.jpeg)
+![img](/images/operating-systems/figure-27.jpg)
 
 > 操作系统提供了 LWP 作为用户线程和内核线程之间的桥梁。LWP 还是和前面提到的一样，具有内核线程支持，是内核的调度单元，并且用户线程的系统调用要通过 LWP，因此进程中某个用户线程的阻塞不会影响整个进程的执行。
 >
@@ -671,7 +671,7 @@ go中的协程（类似用户线程 + LWP）
 
 #### 总结
 
-![image-20220929103130446](https://raw.githubusercontent.com/0RAJA/img/main/20230426001356-593-image-20220929103130446.png)
+![image-20220929103130446](/images/operating-systems/figure-28.png)
 
 其实就是共享的资源不同导致出现他们的分类。
 
@@ -733,7 +733,7 @@ go中的协程（类似用户线程 + LWP）
 
    通过`mkfifo`创建的一个位于内核的缓存空间
 
-   ![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426001356-631-5-%E7%AE%A1%E9%81%93-pipe.jpg)
+   ![img](/images/operating-systems/figure-29.png)
 
    对于匿名管道，其原理是通过创建一个新的进程来实现通信。
 
@@ -745,7 +745,7 @@ go中的协程（类似用户线程 + LWP）
 
 **共享内存的机制，就是拿出一块虚拟地址空间来，映射到相同的物理内存中**。
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426002132-892-9-%E5%85%B1%E4%BA%AB%E5%86%85%E5%AD%98-20230426002132237.jpg)
+![img](/images/operating-systems/figure-30.png)
 
 多进城同时修改一个共享内存会导致冲突。
 
@@ -806,7 +806,7 @@ int socket(int domain, int type, int protocal)
 
 > TCP建立流程：
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426002124-823-12-TCP%E7%BC%96%E7%A8%8B%E6%A8%A1%E5%9E%8B-20230426002123880.jpg)
+![img](/images/operating-systems/figure-31.png)
 
 服务端和客户端初始化`Socket`得到文件描述符
 
@@ -821,7 +821,7 @@ int socket(int domain, int type, int protocal)
 
 > UDP 连接模型
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426002117-032-13-UDP%E7%BC%96%E7%A8%8B%E6%A8%A1%E5%9E%8B-20230426002115883.jpg)
+![img](/images/operating-systems/figure-32.png)
 
 UDP不需要建立连接，只需要端口+IP即可进行通信。
 
@@ -985,13 +985,13 @@ int main(void) {
 
    根据响应比优先级进行调度
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426001357-156-26-%E5%93%8D%E5%BA%94%E6%AF%94%E5%85%AC%E5%BC%8F.jpg)
+![img](/images/operating-systems/figure-33.png)
 
    所以`等的越久，服务时间越短`优先级越高
 
 #### 时间片轮转调度算法
 
-![RR 调度算法](https://cdn.xiaolincoding.com/gh/xiaolincoder/ImageHost/操作系统/进程和线程/27-时间片轮询.jpg)
+![RR 调度算法](/images/operating-systems/figure-34.webp)
 
    需要设置合理的时间片时间
 
@@ -1013,7 +1013,7 @@ int main(void) {
 1. 多级：多个队列优先级由高到低，但高优先级时间片也相对短
 2. 反馈：表示如果有新的进程加入优先级高的队列时，调度执行新的队列。
 
-![多级反馈队列](https://raw.githubusercontent.com/0RAJA/img/main/20230426001357-219-28-%E5%A4%9A%E7%BA%A7%E9%98%9F%E5%88%97.jpg)
+![多级反馈队列](/images/operating-systems/figure-35.png)
 
    新的进程会被放到一级队列等待执行，如果在一级队列没执行完时间片则转入二级队列。
 
@@ -1030,7 +1030,7 @@ int main(void) {
 
 具体执行流程：
 
-![缺页中断的处理流程](https://raw.githubusercontent.com/0RAJA/img/main/20230426001357-550-%E7%BC%BA%E9%A1%B5%E5%BC%82%E5%B8%B8%E6%B5%81%E7%A8%8B.png)
+![缺页中断的处理流程](/images/operating-systems/figure-36.png)
 
 > 如果操作系统找不到空闲页呢？
 
@@ -1044,7 +1044,7 @@ int main(void) {
 
 最开始有3个空闲物理页：
 
-![最佳页面置换算法](https://raw.githubusercontent.com/0RAJA/img/main/20230426002021-869-%E6%9C%80%E4%BC%98%E7%BD%AE%E6%8D%A2%E7%AE%97%E6%B3%95-20230426002020986.png)
+![最佳页面置换算法](/images/operating-systems/figure-37.png)
 
 但这只是理论中存在的算法。
 
@@ -1052,7 +1052,7 @@ int main(void) {
 
 我们可以**选择在内存驻留时间很长的页面进行中置换**，这个就是「先进先出置换」算法的思想。
 
-![先进先出置换算法](https://raw.githubusercontent.com/0RAJA/img/main/20230426001357-824-FIFO%E7%BD%AE%E6%8D%A2%E7%AE%97%E6%B3%95.png)
+![先进先出置换算法](/images/operating-systems/figure-38.png)
 
 #### 最近最久未使用的置换算法 LRU
 
@@ -1081,7 +1081,7 @@ LRU通过历史来推测未来。
 
 ###  磁盘调度算法
 
-![磁盘的结构](https://raw.githubusercontent.com/0RAJA/img/main/20230426001358-078-%E7%A3%81%E7%9B%98%E7%BB%93%E6%9E%84.jpg)
+![磁盘的结构](/images/operating-systems/figure-39.jpg)
 
 常见的机械磁盘是上图左边的样子，中间圆的部分是磁盘的盘片，一般会有多个盘片，每个盘面都有自己的磁头。右边的图就是一个盘片的结构，盘片中的每一层分为多个磁道，每个磁道分多个扇区，每个扇区是 `512` 字节。那么，多个具有相同编号的磁道形成一个圆柱，称之为磁盘的柱面，如上图里中间的样子。
 
@@ -1099,7 +1099,7 @@ LRU通过历史来推测未来。
 
 那么，磁盘的写入顺序是从左到右，如下图：
 
-![先来先服务](https://raw.githubusercontent.com/0RAJA/img/main/20230426002012-182-%E7%A3%81%E7%9B%98%E8%B0%83%E5%BA%A6-%E5%85%88%E6%9D%A5%E5%85%88%E6%9C%8D%E5%8A%A1-20230426002011446.png)
+![先来先服务](/images/operating-systems/figure-40.png)
 
 最短寻道时间优先
 
@@ -1107,7 +1107,7 @@ LRU通过历史来推测未来。
 
 请求序列是65，67，37，14，98，122，124，183
 
-![最短寻道时间优先](https://raw.githubusercontent.com/0RAJA/img/main/20230426002004-217-%E7%A3%81%E7%9B%98%E8%B0%83%E5%BA%A6-%E6%9C%80%E7%9F%AD%E5%AF%BB%E9%81%93%E6%97%B6%E9%97%B4%E4%BC%98%E5%85%88-20230426002003585.png)
+![最短寻道时间优先](/images/operating-systems/figure-41.png)
 
 容易出现饥饿，有些距离远的请求可能不会被执行
 
@@ -1121,7 +1121,7 @@ LRU通过历史来推测未来。
 
 排序后：37，14，`0`，65，67，98，122，124，183
 
-![扫描算法](https://raw.githubusercontent.com/0RAJA/img/main/20230426001957-646-%E7%A3%81%E7%9B%98%E8%B0%83%E5%BA%A6-%E6%89%AB%E6%8F%8F%E7%AE%97%E6%B3%95-20230426001956760.png)
+![扫描算法](/images/operating-systems/figure-42.png)
 
 扫描调度算法性能较好，不会产生饥饿现象，但是中间磁道的访问频率会大于两端。
 
@@ -1133,7 +1133,7 @@ LRU通过历史来推测未来。
 
 调度后：65，67，98，122，124，183，`199`，`0`，14，37
 
-![循环扫描算法](https://raw.githubusercontent.com/0RAJA/img/main/20230426001359-133-%E7%A3%81%E7%9B%98%E8%B0%83%E5%BA%A6-C-SCAN%E7%AE%97%E6%B3%95.png)
+![循环扫描算法](/images/operating-systems/figure-43.png)
 
 循环扫描算法相比于扫描算法，对于各个位置磁道响应频率相对比较平均。
 
@@ -1143,11 +1143,11 @@ LRU通过历史来推测未来。
 
 那这其实是可以优化的，优化的思路就是**磁头在移动到「最远的请求」位置，然后立即反向移动。反向移动中可以接受请求**
 
-![LOOK 算法](https://raw.githubusercontent.com/0RAJA/img/main/20230426001359-755-%E7%A3%81%E7%9B%98%E8%B0%83%E5%BA%A6-LOOK%E7%AE%97%E6%B3%95.png)
+![LOOK 算法](/images/operating-systems/figure-44.png)
 
 而针 C-SCAN 算法的优化则叫 C-LOOK，它的工作方式，磁头在每个方向上仅仅移动到最远的请求位置，然后立即反向移动，而不需要移动到磁盘的最始端或最末端，**反向移动的途中不会响应请求**。
 
-![C-LOOK 算法](https://raw.githubusercontent.com/0RAJA/img/main/20230426001944-241-%E7%A3%81%E7%9B%98%E8%B0%83%E5%BA%A6-C-LOOK%E7%AE%97%E6%B3%95-20230426001942945.png)
+![C-LOOK 算法](/images/operating-systems/figure-45.png)
 
 ## 磁盘管理
 
@@ -1198,7 +1198,7 @@ Linux 内核为了减少磁盘 I/O 次数，在系统调用后，会把用户数
 
 下图是使用 select I/O 多路复用过程。注意，`read` 获取数据的过程（数据从内核态拷贝到用户态的过程），也是一个**同步的过程**，需要等待：
 
-![I/O 多路复用](https://raw.githubusercontent.com/0RAJA/img/main/20230426001935-744-%E5%9F%BA%E4%BA%8E%E9%9D%9E%E9%98%BB%E5%A1%9E%20I_O%20%E7%9A%84%E5%A4%9A%E8%B7%AF%E5%A4%8D%E7%94%A8-20230426001934736.png)
+![I/O 多路复用](/images/operating-systems/figure-46.png)
 
 实际上，无论是阻塞 I/O、非阻塞 I/O，还是基于非阻塞 I/O 的多路复用**都是同步调用。因为它们在 read 调用时，内核将数据从内核空间拷贝到应用程序空间，过程都是需要等待的，也就是说这个过程是同步的，如果内核实现的拷贝效率不高，read 调用就会在这个同步过程中等待比较长的时间。**
 
@@ -1210,7 +1210,7 @@ Linux 内核为了减少磁盘 I/O 次数，在系统调用后，会把用户数
 
 #### PageCache
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426001914-900-72568a29816fa9b505f15edac68adee2-20230426001914126.png)
+![img](/images/operating-systems/figure-47.jpg)
 
 上图中，红色部分为 Page Cache。可见 Page Cache 的本质是由 Linux 内核管理的内存区域。我们通过 mmap 以及 buffered I/O 将文件读取到内存空间实际上都是读取到 Page Cache 中。
 
@@ -1248,7 +1248,7 @@ Linux 通过一个 swappiness 参数来控制 Swap 机制：这个参数值可�
 
 这是因为当匿名页（Inactive (anon) 以及 Active (anon)）先被交换（swap out）到磁盘上后，然后再加载回（swap in）内存中，由于读入到内存后原来的 Swap File 还在，所以 SwapCached 也可以认为是 File-backed page，即属于 Page Cache。这个过程如下图所示。
 
-![图片](https://raw.githubusercontent.com/0RAJA/img/main/20230426001400-362-cbba24cac4668625c4e32d8cf641cf9c.png)
+![图片](/images/operating-systems/figure-48.jpg)
 
 ##### Page Cache 与 buffer cache
 
@@ -1324,7 +1324,7 @@ page cache 也有其劣势，最直接的缺点是需要占用额外物理内存
 
 “直接” 在这里还有另一层语义：其他所有技术中，数据至少需要在内核空间存储一份，但是在 Direct I/O 技术中，数据直接存储在用户空间中，绕过了内核。
 
-![directIO](https://raw.githubusercontent.com/0RAJA/img/main/20230426001902-562-503d7d5d3f330d64fcade48b312f767d-20230426001901676.png)
+![directIO](/images/operating-systems/figure-49.jpg)
 
 此时用户空间直接通过 DMA 的方式与磁盘以及网卡进行数据拷贝。
 
@@ -1343,13 +1343,13 @@ DMA：**直接内存访问**
 
 **在进行 I/O 设备和内存的数据传输的时候，数据搬运的工作全部交给 DMA 控制器，而 CPU 不再参与任何与数据搬运相关的事情，这样 CPU 就可以去处理别的事务**。
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426001400-672-DRM%20I_O%20%E8%BF%87%E7%A8%8B.png)
+![img](/images/operating-systems/figure-50.png)
 
 #### 传统文件传输
 
 传统 I/O 的工作方式是，数据读取和写入是从用户空间到内核空间来回复制，而内核空间的数据是通过操作系统层面的 I/O 接口从磁盘读取或写入。
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426001400-693-%E4%BC%A0%E7%BB%9F%E6%96%87%E4%BB%B6%E4%BC%A0%E8%BE%93.png)
+![img](/images/operating-systems/figure-51.png)
 
 期间共**发生了 4 次用户态与内核态的上下文切换**
 
@@ -1367,7 +1367,7 @@ DMA：**直接内存访问**
 
 将一片内核空间映射在用户空间来充当缓存区，减少两次（内核到用户，用户到内核），增加一次（内核到内核）。总共3次拷贝，4次切换。
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426001850-094-20230426001849.png)
+![img](/images/operating-systems/figure-52.png)
 
 ##### sendfile
 
@@ -1375,19 +1375,19 @@ DMA：**直接内存访问**
 
 这样就只有 2 次上下文切换，和 3 次数据拷贝。
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426001757-310-senfile-3%E6%AC%A1%E6%8B%B7%E8%B4%9D-20230426001756012.png)
+![img](/images/operating-systems/figure-53.png)
 
 ##### sendfile+网卡 SG-DMA
 
 **只需要 2 次上下文切换和数据拷贝次数，就可以完成文件的传输，而且 2 次的数据拷贝过程，都不需要通过 CPU，2 次都是由 DMA 来搬运。**
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426001401-365-senfile-%E9%9B%B6%E6%8B%B7%E8%B4%9D.png)
+![img](/images/operating-systems/figure-54.png)
 
 这就是所谓的**零拷贝（\*Zero-copy\*）技术，因为我们没有在内存层面去拷贝数据，也就是说全程没有通过 CPU 来搬运数据，所有的数据都是通过 DMA 来进行传输的。**。
 
 ### 大文件传输
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426001401-523-%E5%BC%82%E6%AD%A5%20IO%20%E7%9A%84%E8%BF%87%E7%A8%8B.png)
+![img](/images/operating-systems/figure-55.png)
 
 大文件的传输不应该使用 PageCache，因为可能由于 PageCache 被大文件占据，而导致「热点」小文件无法利用到 PageCache。
 
@@ -1409,13 +1409,13 @@ DMA：**直接内存访问**
 
 #### 单线程Accept(无IO复用)
 
-![158-并发模型1.jpeg](https://raw.githubusercontent.com/0RAJA/img/main/20230426001401-602-1651593761496-d6687f19-63c7-4429-9fd5-171acd3ad7f0.jpeg)
+![158-并发模型1.jpeg](/images/operating-systems/figure-56.jpg)
 
 一个请求完了才能请求别的请求。
 
 #### 单线程Accept+多线程读写业务（无IO复用）
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426001405-257-159-%E5%B9%B6%E5%8F%91%E6%A8%A1%E5%9E%8B2.jpeg)
+![img](/images/operating-systems/figure-57.jpg)
 
 每次来一个请求就新开一个线程负责进行通信。
 
@@ -1423,13 +1423,13 @@ DMA：**直接内存访问**
 
 #### 单线程多路IO复用
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426001407-160-160-%E5%B9%B6%E5%8F%91%E6%A8%A1%E5%9E%8B3.jpeg)
+![img](/images/operating-systems/figure-58.jpg)
 
 可以单线程监听多个客户端，但是同一时间只能处理一个读写业务，大量的请求会有延迟现象。
 
 ### 单线程多路IO复用+多线程读写业务(业务工作池)（常用）
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426001409-181-161-%E5%B9%B6%E5%8F%91%E6%A8%A1%E5%9E%8B4.jpeg)
+![img](/images/operating-systems/figure-59.jpg)
 
 业务交给工作池去执行，主线程负责所有客户端的读写操作。业务并发数由worker工作池决定，缩短了读写的时间。
 
@@ -1437,7 +1437,7 @@ DMA：**直接内存访问**
 
 #### 单线程IO复用+多线程IO复用(链接线程池)
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426001411-489-162-%E5%B9%B6%E5%8F%91%E6%A8%A1%E5%9E%8B5.jpeg)
+![img](/images/operating-systems/figure-60.jpg)
 
 来一个请求分发到不同线程来进行监听并进行读写操作，提高了读写效率和监听数量。
 
@@ -1445,7 +1445,7 @@ DMA：**直接内存访问**
 
 #### (进程版)、**单进程多路I/O复用+多进程多路I/O复用(进程池)**
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426001730-265-162-%E5%B9%B6%E5%8F%91%E6%A8%A1%E5%9E%8B5-20230426001729676.jpeg)
+![img](/images/operating-systems/figure-60.jpg)
 
 主进程监听请求但不连接，分发请求信号，子进程抢占并连接。资源独立，安全性高，其他和上一个差不多。
 
@@ -1453,7 +1453,7 @@ DMA：**直接内存访问**
 
 #### **单线程多路I/O复用+多线程多路I/O复用+多线程**
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426001414-733-164-%E5%B9%B6%E5%8F%91%E6%A8%A1%E5%9E%8B7.jpeg)
+![img](/images/operating-systems/figure-61.jpg)
 
 主线程分发连接给子线程，子线程对于每个请求开线程来进行读写操作。保证响应的并发性和读写的并发性。
 
@@ -1465,7 +1465,7 @@ DMA：**直接内存访问**
 
 引入一个中间的负载均衡层，让它将外界的请求「轮流」的转发给内部的集群
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426001414-673-d3279ad754257977f98e702cb156e9cf.png)
+![img](/images/operating-systems/figure-62.png)
 
 考虑到每个节点的硬件配置有所区别，我们可以引入权重值，将硬件配置更好的节点的权重值设高，然后根据各个节点的权重值，按照一定比重分配在不同的节点上，让硬件配置更好的节点承担更多的请求，这种算法叫做加权轮询。
 
@@ -1487,7 +1487,7 @@ hash(key) % 3
 
 我们把这个圆想象成由 2^32 个点组成的圆，这个圆环被称为**哈希环**
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426001414-740-0ea3960fef48d4cbaeb4bec4345301e7.png)
+![img](/images/operating-systems/figure-63.png)
 
 一致性哈希要进行两步哈希：
 
@@ -1508,7 +1508,7 @@ hash(key) % 3
    2. 计算 key 的 Hash 值，在环上顺时针寻找到应选取的虚拟节点，例如是 peer2-1，那么就对应真实节点 peer2。
 ```
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426001437-059-f8909edef2f3949f8945bb99380baab3-20230426001436440.png)
+![img](/images/operating-systems/figure-64.png)
 
 ## linux命令
 

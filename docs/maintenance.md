@@ -65,11 +65,11 @@ DDIA 的文件对应关系为：
 
 从思源、Typora 等工具导出时，逐张核对文章引用和公开范围。编辑器的本机服务只能在作者设备上访问，Hugo 不会自动复制这些 URL 对应的附件。调试地址、配置项和小程序口令用行内代码展示。
 
-正文原图可放到 `assets/images/<主题>/`，文件名用小写字母和连字符。Markdown 使用站点根路径，例如 `![二叉树的层数与节点](/images/algorithms/binary-tree.png)`。DoIt 会读取尺寸并发布被引用的图片。直接写在 HTML、独立手册或下载链接里的文件放在 `static/`，引用时省去 `static` 前缀。文件名大小写要完全一致。
+正文和封面原图统一放到 `assets/images/<主题>/`，文件名用小写字母、数字和连字符。Markdown 使用站点根路径，例如 `![二叉树的层数与节点](/images/algorithms/binary-tree.png)`。DoIt 会读取尺寸并发布被引用的图片。直接写在 HTML、独立手册或下载链接里的文件放在 `static/`，引用时省去 `static` 前缀。文件名大小写要完全一致。
 
-保留可用的公开 HTTPS 图床。遇到异常时，在文章中检查实际加载和原图，区分防盗链、登录要求、临时超时和文件缺失。需要转存时核对原图，保留动画和出处。正文中没有链接的图片可在新标签页查看原图。
+外部图片确认可以转载后再转存，保留署名、水印和动画，清理照片中的定位信息。按实际图片格式选择扩展名。在[图片来源表](../assets/images/sources.json)按站内路径记录公开原址，同一张图片可记录多个出处。来源表仅供仓库查阅，构建无需请求原图床。文章中的参考链接仍指向原文。
 
-多图游记可用 DoIt 的 `image` 短代码传入原图的 `width` 和 `height`，让浏览器在加载前预留空间。设置 `linked=false` 可沿用本站的原图链接行为。示例见[日本游记](../content/posts/日本之行（2024.4.26-5.2）.md)。
+多图游记可用 DoIt 的 `image` 短代码，设置 `optimise=true linked=false` 让 Hugo 从本地大图生成多种宽度的 WebP 预览，点击仍可查看原图。示例见[日本游记](../content/posts/日本之行（2024.4.26-5.2）.md)。列表封面由模板统一生成缩略图。
 
 ## 字体、字号与颜色
 
@@ -143,7 +143,7 @@ Hugo、主题和 npm 依赖按仓库锁定版本维护。升级时同步检查�
 make check
 ```
 
-`make check` 和 `npm run check` 在 Hugo 构建后检查 HTML、CSS、站点图标、搜索脚本和索引链接。遇到本机地址、HTTP 子资源、缺失的站内文件或锚点时返回失败。外部服务可用性单独验证，不阻塞发布。修改检查规则后运行 `node --test scripts/check-site.test.mjs`。
+`make check` 和 `npm run check` 在 Hugo 构建后检查 HTML、CSS、站点图标、搜索脚本和索引链接。遇到外链图片、本机地址、HTTP 子资源、缺失的站内文件或锚点时返回失败。外部参考链接的可用性单独验证，不阻塞发布。修改检查规则后运行 `node --test scripts/check-site.test.mjs`。
 
 移动文章或删除资源后，旧的 `public/` 可能掩盖断链。可用 `node scripts/hugo.mjs --panicOnWarning -d <新目录>` 生成一份干净的构建，再用 `node scripts/check-site.mjs <新目录>` 检查。项目内的临时构建目录放在 `.tools/` 下。
 

@@ -6,7 +6,7 @@ date: 2023-04-20T10:03:54+08:00 # 时间
 lastmod: 2023-04-20T10:03:54+08:00 # 上次修改时间
 tags: ["oss","typora","图床","github"] # 标签
 categories: ["typora"] # 分类
-featuredImagePreview: "https://raw.githubusercontent.com/0RAJA/img/main/20230420100652-981-image-20230420100651902.png" # 封面链接
+featuredImagePreview: "/images/picgo/cover.png" # 封面链接
 draft: false # 是否为草稿
 hiddenFromHomePage: false # 私人
 ---
@@ -78,7 +78,7 @@ picgo install github-plus rename-file # github上传插件,文件改名插件
     `picgo upload xxx.img`
 2. typora 测试
 
-    ![image](https://raw.githubusercontent.com/0RAJA/img/main/20230420100411-520-20230420100236-918-image-20230420003654-2d8s524.png)
+    ![image](/images/picgo/figure-01.png)
 
     需要注意的地方是
 

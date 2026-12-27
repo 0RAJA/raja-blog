@@ -6,7 +6,7 @@ date: 2023-04-26T00:05:23+08:00 # 时间
 lastmod: 2023-04-26T00:05:23+08:00 # 上次修改时间
 tags: ["计网","总结"] # 标签
 categories: ["计网"] # 分类
-featuredImagePreview: "https://raw.githubusercontent.com/0RAJA/img/main/20230426000844-071-1652169609_225303.jpg" # 封面链接
+featuredImagePreview: "/images/network/cover.jpg" # 封面链接
 draft: false # 是否为草稿
 hiddenFromHomePage: false # 私人
 ---
@@ -57,7 +57,7 @@ TCP/IP 四层模型： 应用层、运输层、网络层、网络接口层
 
 ## 网络请求流程
 
-![简单的网络模型](https://raw.githubusercontent.com/0RAJA/img/main/20230426002909-706-20230426000547-554-2.jpg)
+![简单的网络模型](/images/network/figure-01.png)
 
 ### 应用层
 
@@ -65,13 +65,13 @@ TCP/IP 四层模型： 应用层、运输层、网络层、网络接口层
 
 1. 解析URL 获取请求信息
 
-   ![URL 解析](https://raw.githubusercontent.com/0RAJA/img/main/20230426002920-068-3-20230426002919414.jpg)
+   ![URL 解析](/images/network/figure-02.jpg)
 
 2. 生成HTTP请求报文
 
    需要：**请求方法，URL，版本，请求头，请求体**
 
-   ![HTTP 的消息格式](https://raw.githubusercontent.com/0RAJA/img/main/20230426000547-554-4.jpg)
+   ![HTTP 的消息格式](/images/network/figure-03.png)
 
 3. DNS查询IP
 
@@ -85,7 +85,7 @@ TCP/IP 四层模型： 应用层、运输层、网络层、网络接口层
 
 是应用程序中的编程接口API，是对传输层的抽象封装，可以更方便地调用TCP/IP协议的功能。
 
-![基于 TCP 协议的客户端和服务器工作](https://raw.githubusercontent.com/0RAJA/img/main/20230426002929-410-format,png-20230426002928817.png)
+![基于 TCP 协议的客户端和服务器工作](/images/network/figure-04.png)
 
 - 服务端和客户端初始化 `socket`，得到文件描述符；
 - 服务端调用 `bind`，将 socket 绑定在指定的 IP 地址和端口；
@@ -98,7 +98,7 @@ TCP/IP 四层模型： 应用层、运输层、网络层、网络接口层
 
 #### 协议栈
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426000547-646-7.jpg)
+![img](/images/network/figure-05.png)
 
 上半部分TCP/IP收发数据，下半部分IP协议（切片，路由），IP中还存在ICMP（告知传输错误），ARP协议（IP换MAC）。
 
@@ -110,7 +110,7 @@ HTTP基于TCP协议进行传输。
 
 #### TCP
 
-![TCP 包头格式](https://cdn.xiaolincoding.com/gh/xiaolincoder/ImageHost/计算机网络/键入网址过程/8.jpg)
+![TCP 包头格式](/images/network/figure-06.webp)
 
 需要：
 
@@ -138,7 +138,7 @@ TCP在连接，收发，断开等操作时，都需要IP模块将数据封装为
 
 IP报文：
 
-![IP 包头格式](https://cdn.xiaolincoding.com/gh/xiaolincoder/ImageHost/计算机网络/键入网址过程/14.jpg)
+![IP 包头格式](/images/network/figure-07.webp)
 
 需要：
 
@@ -154,7 +154,7 @@ IP报文：
 
 #### MAC
 
-![MAC 包头格式](https://cdn.xiaolincoding.com/gh/xiaolincoder/ImageHost/计算机网络/键入网址过程/18.jpg)
+![MAC 包头格式](/images/network/figure-08.webp)
 
 MAC头部是以太网使用的头部，包含：
 
@@ -170,7 +170,7 @@ MAC头部是以太网使用的头部，包含：
 
 网卡驱动获取网络包后会将其**复制**到网卡内的缓存区中，接着会在其**开头加上报头和起始帧分界符，在末尾加上用于检测错误的帧校验序列**。
 
-![数据包](https://raw.githubusercontent.com/0RAJA/img/main/20230426000548-131-%E6%95%B0%E6%8D%AE%E5%8C%85.drawio.png)
+![数据包](/images/network/figure-09.png)
 
 #### linux下发送网络包：
 
@@ -253,7 +253,7 @@ MAC头部是以太网使用的头部，包含：
 
 #### HTTP协议内容
 
-![HTTP 的消息格式](https://raw.githubusercontent.com/0RAJA/img/main/20230426000547-554-4.jpg)
+![HTTP 的消息格式](/images/network/figure-03.png)
 
 ##### 请求报文
 
@@ -261,7 +261,7 @@ MAC头部是以太网使用的头部，包含：
 
 - 请求方法：
 
-  ![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426000548-502-1418466-20180810112625596-2103906128.png)
+  ![img](/images/network/figure-10.png)
 
   是否 安全，幂等？
 
@@ -289,7 +289,7 @@ MAC头部是以太网使用的头部，包含：
 
 如果浏览器判断缓存未过期就用本地
 
-![image-20220929223409644](https://raw.githubusercontent.com/0RAJA/img/main/20230426000548-646-image-20220929223409644.png)
+![image-20220929223409644](/images/network/figure-11.png)
 
 利用两个HTTP响应头来表示有效期
 
@@ -297,7 +297,7 @@ MAC头部是以太网使用的头部，包含：
 
 ##### 协商缓存（服务器）
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426000548-936-%E7%BC%93%E5%AD%98etag.png)
+![img](/images/network/figure-12.png)
 
 **协商缓存这两个字段都需要配合强制缓存中 Cache-control 字段来使用，只有在未能命中强制缓存的时候，才能发起带有协商缓存字段的请求**。
 
@@ -356,7 +356,7 @@ MAC头部是以太网使用的头部，包含：
 
    依赖于重定向码的拓展
 
-   ![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426000549-091-%E9%87%8D%E5%AE%9A%E5%90%91%E5%93%8D%E5%BA%94%E7%A0%81.png)
+   ![img](/images/network/figure-13.png)
 
 2. 合并请求
 
@@ -383,7 +383,7 @@ MAC头部是以太网使用的头部，包含：
 
 `HTTPS`在应用层和传输层之间加入`SSL/TLS`协议保证安全性。
 
-![HTTP 与 HTTPS 网络层](https://raw.githubusercontent.com/0RAJA/img/main/20230426000549-091-19-HTTPS%E4%B8%8EHTTP.png)
+![HTTP 与 HTTPS 网络层](/images/network/figure-14.jpg)
 
 1. 信息加密：混合加密（对称和非对称加密）
 
@@ -532,7 +532,7 @@ MAC头部是以太网使用的头部，包含：
 
 ##### 中间人问题
 
-![img](https://cdn.xiaolincoding.com/gh/xiaolincoder/network/http/https中间人.drawio.png)
+![img](/images/network/figure-15.webp)
 
 相当于客户端和中间人加密通信，中间人和服务器加密通信。
 
@@ -550,7 +550,7 @@ MAC头部是以太网使用的头部，包含：
 
 #### HTTP2
 
-![HTT/1 ~ HTTP/2](https://cdn.xiaolincoding.com/gh/xiaolincoder/ImageHost/计算机网络/HTTP/25-HTTP2.png)
+![HTT/1 ~ HTTP/2](/images/network/figure-16.webp)
 
 ##### 基于HTTPS
 
@@ -558,7 +558,7 @@ MAC头部是以太网使用的头部，包含：
 
 使用`HPACK算法`压缩头部，共同维护头信息表，每次发送可以只发送索引号
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426000549-816-index.png)
+![img](/images/network/figure-17.png)
 
 `1`表示表中存在，剩下位数可以表示对应编号。
 
@@ -566,15 +566,15 @@ MAC头部是以太网使用的头部，包含：
 
    存放常见的字段和对应的值
 
-   ![img](https://cdn.xiaolincoding.com/gh/xiaolincoder/ImageHost4@main/网络/http2/静态表.png)
+   ![img](/images/network/figure-18.webp)
 
    如果头部字段属于静态表范围，并且 Value 是变化，那么它的 HTTP/2 头部前 2 位固定为 `01`
 
-   ![img](https://cdn.xiaolincoding.com/gh/xiaolincoder/ImageHost4@main/网络/http2/静态头部.png)
+   ![img](/images/network/figure-19.webp)
 
    第二个字节的首个比特位表示 Value 是否经过 Huffman 编码，剩余的 7 位表示 Value 的长度，比如这次例子的第二个字节为 `10000110`，首位比特位为 1 就代表 Value 字符串是经过 Huffman 编码的，经过 Huffman 编码的 Value 长度为 6。
 
-   ![img](https://cdn.xiaolincoding.com/gh/xiaolincoder/ImageHost4@main/网络/http2/静态头部2.png)
+   ![img](/images/network/figure-20.webp)
 
 2. 动态字典
 
@@ -589,15 +589,15 @@ MAC头部是以太网使用的头部，包含：
 
 将原本HTTP纯文本更改为二进制帧形式（头信息帧+数据帧），计算机可以直接解析二进制数据。
 
-![img](https://cdn.xiaolincoding.com/gh/xiaolincoder/ImageHost4@main/网络/http2/二进制帧.png)
+![img](/images/network/figure-21.webp)
 
 二进制帧结构
 
-![img](https://cdn.xiaolincoding.com/gh/xiaolincoder/ImageHost4@main/网络/http2/帧格式.png)
+![img](/images/network/figure-22.webp)
 
 帧类型：控制帧，数据帧
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426000550-556-%E5%B8%A7%E7%B1%BB%E5%9E%8B.png)
+![img](/images/network/figure-23.png)
 
 标志位：控制信息
 
@@ -627,11 +627,11 @@ MAC头部是以太网使用的头部，包含：
 
 `Stream ID`有限，用完需要断开TCP连接。
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426000550-752-http2%E5%A4%9A%E8%B7%AF%E5%A4%8D%E7%94%A8.jpeg)
+![img](/images/network/figure-24.jpg)
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426000551-252-stream.png)
+![img](/images/network/figure-25.png)
 
-![img](https://cdn.xiaolincoding.com/gh/xiaolincoder/ImageHost4@main/网络/http2/stream2.png)
+![img](/images/network/figure-26.webp)
 
 ##### 服务器推送
 
@@ -645,7 +645,7 @@ location /test.html {
 
 客户端发起的请求，必须使用的是奇数号 Stream，服务器主动的推送，使用的是偶数号 Stream。服务器在推送资源时，会通过 `PUSH_PROMISE` 帧传输 HTTP 头部，并通过帧中的 `Promised Stream ID` 字段告知客户端，接下来会在哪个偶数号 Stream 中发送包体。
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426000552-490-push2.png)
+![img](/images/network/figure-27.png)
 
 ##### TCP队头阻塞
 
@@ -653,9 +653,9 @@ location /test.html {
 
 HTTP基于TCP，TCP是字节流协议，TCP层必须保证收到的字节数是完整且连续的，内核才会将内核缓冲区中的数据返回给应用。所以只要存在一个字节数据丢失，剩下的数据都会阻塞在内核缓冲区。
 
-![img](https://cdn.xiaolincoding.com/gh/xiaolincoder/network/quic/http2阻塞.jpeg)
+![img](/images/network/figure-28.webp)
 
-![img](https://cdn.xiaolincoding.com/gh/xiaolincoder/ImageHost4@main/网络/http3/tcp队头阻塞.gif)
+![img](/images/network/figure-29.gif)
 
 packetID类似于tcp的序列号，其中一个丢失需要等待重传才会把数据给应用。
 
@@ -667,7 +667,7 @@ HTTP2 解决了HTTP队头阻塞，但是丢包会阻塞所有HTTP请求。
 
 所以HTTP3.0把TCP换成UDP
 
-![HTTP/1 ~ HTTP/3](https://raw.githubusercontent.com/0RAJA/img/main/20230426000553-237-27-HTTP3.png)
+![HTTP/1 ~ HTTP/3](/images/network/figure-30.jpg)
 
 ##### QUIC
 
@@ -681,7 +681,7 @@ UDP不可靠，通过QUIC来实现可靠传输
 
 QUIC协议建立在UDP基础上，所以`Stream`之间彼此独立。
 
-![img](https://cdn.xiaolincoding.com/gh/xiaolincoder/network/quic/quic无阻塞.jpeg)
+![img](/images/network/figure-31.webp)
 
 ###### 更快的连接建立
 
@@ -689,13 +689,13 @@ HTTP1或HTTP2，TLS和TCP是分层的，需要分批次去握手。
 
 HTTP3中QUIC携带TLS，只需要1个往返时间就可以同时建立连接和密钥协商
 
-![TCP HTTPS（TLS/1.3） 和 QUIC HTTPS ](https://raw.githubusercontent.com/0RAJA/img/main/20230426000553-871-28-HTTP3%E4%BA%A4%E4%BA%92%E6%AC%A1%E6%95%B0.png)
+![TCP HTTPS（TLS/1.3） 和 QUIC HTTPS ](/images/network/figure-32.jpg)
 
 甚至在第二次连接时，数据包就可以和QUIC（连接信息+TLS信息）一起发送。
 
 同时重新建立会话时间也很短
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426000554-322-4cad213f5125432693e0e2a512c2d1a1.png)
+![img](/images/network/figure-33.png)
 
 ###### 连接迁移
 
@@ -944,7 +944,7 @@ Sec-WebSocket-Version: 13
 
 **WebSocket 以 frame 为单位传输数据，frame 是客户端和服务端数据传输的最小单元**，当一条消息过长时，通信方可以将该消息拆分成多个 frame 发送，接收方收到以后重新拼接、解码从而还原出完整的消息，在 WebSocket 中，frame 有多种类型，frame 的类型由 frame 头部的 Opcode 字段指示，WebSocket frame 的结构如下所示:
 
-![img](https://pic2.zhimg.com/80/v2-4f09cf3daaa970c067f3e582d00b3fbd_720w.webp)
+![img](/images/network/figure-34.webp)
 
 * FIN, 长度为 1 比特，该标志位用于指示当前的 frame 是消息的最后一个分段,除了最后一个 frame, 前面的 frame 的 FIN 字段都为 0, 最后一个 frame 的 FIN 字段为 1
 
@@ -1085,7 +1085,7 @@ WebSocket 协议中，数据掩码的作用是增强协议的安全性。但数�
 
 #### TCP基础认识
 
-![image-20220110103518827](https://raw.githubusercontent.com/0RAJA/img/main/20230426000554-766-image-20220110103518827.png)
+![image-20220110103518827](/images/network/figure-35.png)
 
 1. 序列号
 
@@ -1111,7 +1111,7 @@ WebSocket 协议中，数据掩码的作用是增强协议的安全性。但数�
    
 4. 选项
 
-   ![TCP option 字段 - TFO](https://raw.githubusercontent.com/0RAJA/img/main/20230426000555-475-TCP%20option%E5%AD%97%E6%AE%B5%20-%20TFO.png)
+   ![TCP option 字段 - TFO](/images/network/figure-36.png)
 
 > 为什么需要TCP协议?TCP工作在那一层?
 
@@ -1152,7 +1152,7 @@ TCP是**面向连接,可靠的,基于字节流的传输层通信协议**.
 
 > 有一个 IP 的服务器监听了一个端口，它的 TCP 的最大连接数是多少？
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426000555-535-format,png-20230426000551776.png)
+![img](/images/network/figure-37.png)
 
 - 文件描述符限制
 
@@ -1170,7 +1170,7 @@ TCP是**面向连接,可靠的,基于字节流的传输层通信协议**.
 
 ##### 三次握手连接建立
 
-![TCP 三次握手](https://cdn.xiaolincoding.com/gh/xiaolincoder/ImageHost4/网络/TCP三次握手.drawio.png)
+![TCP 三次握手](/images/network/figure-38.webp)
 
 初始状态：客户端和服务端都处于`close`状态，服务器监听端口，处于`listen`状态
 
@@ -1218,7 +1218,7 @@ TCP是**面向连接,可靠的,基于字节流的传输层通信协议**.
 
 `netstat -napt`或`ss -napt`
 
-![image-20221004165313666](https://raja-img.oss-cn-hangzhou.aliyuncs.com/img/image-20221004165313666.png)
+![image-20221004165313666](/images/network/figure-39.png)
 
 ##### 三次握手细节
 
@@ -1265,7 +1265,7 @@ ISN随机数是会基于时钟计时器递增的
 
 ##### MSS和MTU
 
-![MTU 与 MSS](https://imgconvert.csdnimg.cn/aHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0L2doL3hpYW9saW5jb2Rlci9JbWFnZUhvc3QyLyVFOCVBRSVBMSVFNyVBRSU5NyVFNiU5QyVCQSVFNyVCRCU5MSVFNyVCQiU5Qy9UQ1AtJUU0JUI4JTg5JUU2JUFDJUExJUU2JThGJUExJUU2JTg5JThCJUU1JTkyJThDJUU1JTlCJTlCJUU2JUFDJUExJUU2JThDJUE1JUU2JTg5JThCLzIzLmpwZw?x-oss-process=image/format,png)
+![MTU 与 MSS](/images/network/figure-40.png)
 
 - `MTU`：一个网络包的最大长度，以太网中一般为 `1500` 字节；
 - `MSS`：除去 IP 和 TCP 头部之后，一个网络包所能容纳的 TCP 数据的最大长度；
@@ -1285,7 +1285,7 @@ ISN随机数是会基于时钟计时器递增的
 * 半连接队列，也称 SYN 队列；
 * 全连接队列，也称 accept 队列；
 
-![正常流程](https://imgconvert.csdnimg.cn/aHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0L2doL3hpYW9saW5jb2Rlci9JbWFnZUhvc3QyLyVFOCVBRSVBMSVFNyVBRSU5NyVFNiU5QyVCQSVFNyVCRCU5MSVFNyVCQiU5Qy9UQ1AtJUU0JUI4JTg5JUU2JUFDJUExJUU2JThGJUExJUU2JTg5JThCJUU1JTkyJThDJUU1JTlCJTlCJUU2JUFDJUExJUU2JThDJUE1JUU2JTg5JThCLzI2LmpwZw?x-oss-process=image/format,png)
+![正常流程](/images/network/figure-41.png)
 
 1. 服务器接收到`SYN`请求，创建`半连接对象`放入`SYN队列`，然后发送`SYN-ACK`，之后等待
 2. 服务端接收到`ACK`后从`SYN队列`取一个`半连接对象`创建为`全连接对象`放入`Accept队列`，应用通过`accept`取出全连接对象。
@@ -1322,7 +1322,7 @@ SYN攻击：一直发送不同`IP+端口`的`SYN`请求来打满`SYN`队列。
 
 ##### 四次挥手连接断开
 
-![客户端主动关闭连接 —— TCP 四次挥手](https://raw.githubusercontent.com/0RAJA/img/main/20230426000556-306-format,png-20230426000552079.png)
+![客户端主动关闭连接 —— TCP 四次挥手](/images/network/figure-42.png)
 
 ###### 第一次
 
@@ -1436,7 +1436,7 @@ SYN攻击：一直发送不同`IP+端口`的`SYN`请求来打满`SYN`队列。
 
 ##### 客户端close
 
-![客户端调用 close 过程](https://raw.githubusercontent.com/0RAJA/img/main/20230426000556-486-format,png-20230426000552136.png)
+![客户端调用 close 过程](/images/network/figure-43.png)
 
 - 客户端调用 `close`，表明客户端没有数据需要发送了，则此时会向服务端发送 FIN 报文，进入 FIN_WAIT_1 状态；
 - 服务端接收到了 FIN 报文，TCP 协议栈会为 FIN 包插入一个文件结束符 `EOF` 到接收缓冲区中，应用程序可以通过 `read` 调用来感知这个 FIN 包。这个 `EOF` 会被**放在已排队等候的其他已接收的数据之后**，这就意味着服务端需要处理这种异常情况，因为 EOF 表示在该连接上再无额外数据到达。此时，服务端进入 CLOSE_WAIT 状态；
@@ -1447,7 +1447,7 @@ SYN攻击：一直发送不同`IP+端口`的`SYN`请求来打满`SYN`队列。
 
 #### 客户端崩溃
 
-<img src="https://img-blog.csdnimg.cn/img_convert/2d872f947dedd24800a1867dc4f8b9ce.png" alt="Web 服务心跳和超时断开流程" loading="lazy" referrerpolicy="no-referrer">
+![Web 服务心跳和超时断开流程](/images/network/figure-44.png)
 
 TCP存在心跳来监听
 
@@ -1471,7 +1471,7 @@ SEQ没发送一个数据包就+对应长度,用来解决乱序和丢包。
 
 2. 确认应答丢失
 
-![image-20220111145808709](https://raja-img.oss-cn-hangzhou.aliyuncs.com/img/image-20220111145808709.png)
+![image-20220111145808709](/images/network/figure-45.png)
 
    > 超时时间应该设置为多少呢?
 
@@ -1485,7 +1485,7 @@ SEQ没发送一个数据包就+对应长度,用来解决乱序和丢包。
 
 TCP 还有另外一种**快速重传（Fast Retransmit）机制**，它**不以时间为驱动，而是以数据驱动重传**。
 
-![快速重传机制](https://raw.githubusercontent.com/0RAJA/img/main/20230426000557-121-10.jpg)
+![快速重传机制](/images/network/figure-46.png)
 
 接收方连续发送三次相同的ACK触发快速重传
 
@@ -1497,7 +1497,7 @@ TCP 还有另外一种**快速重传（Fast Retransmit）机制**，它**不以�
 
 这种方式需要在 TCP 头部「选项」字段里加一个 `SACK` 的东西，它**可以将已收到的数据的信息发送给「发送方」**，这样发送方就可以知道哪些数据收到了，哪些数据没收到，知道了这些信息，就可以**只重传丢失的数据**。
 
-![选择性确认](https://cdn.xiaolincoding.com/gh/xiaolincoder/ImageHost2/计算机网络/TCP-可靠特性/11.jpg?image_process=watermark,text_5YWs5LyX5Y-377ya5bCP5p6XY29kaW5n,type_ZnpsdHpoaw,x_10,y_10,g_se,size_20,color_0000CD,t_70,fill_0)
+![选择性确认](/images/network/figure-47.webp)
 
 ###### D-SACK(告知重复接收)
 
@@ -1523,11 +1523,11 @@ TCP 头⾥有⼀个字段叫 Window ，也就是窗⼝⼤⼩。 这个字段是*
 
 > 发送方窗口
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426000557-380-16.jpg)
+![img](/images/network/figure-48.png)
 
 > 接收方的滑动窗口
 
-![接收窗口](https://raw.githubusercontent.com/0RAJA/img/main/20230426000557-719-20.jpg)
+![接收窗口](/images/network/figure-49.jpg)
 
 ##### 流量控制
 
@@ -1577,7 +1577,7 @@ TCP 头⾥有⼀个字段叫 Window ，也就是窗⼝⼤⼩。 这个字段是*
 
 慢启动的算法记住一个规则就行：**当发送方每收到一个 ACK，拥塞窗口 cwnd 的大小就会加 1。**
 
-![慢启动算法](https://cdn.xiaolincoding.com/gh/xiaolincoder/ImageHost2/计算机网络/TCP-可靠特性/27.jpg?image_process=watermark,text_5YWs5LyX5Y-377ya5bCP5p6XY29kaW5n,type_ZnpsdHpoaw,x_10,y_10,g_se,size_20,color_0000CD,t_70,fill_0)
+![慢启动算法](/images/network/figure-50.webp)
 
 有一个叫慢启动门限 `ssthresh` （slow start threshold）状态变量。
 
@@ -1590,7 +1590,7 @@ TCP 头⾥有⼀个字段叫 Window ，也就是窗⼝⼤⼩。 这个字段是*
 
 那么进入拥塞避免算法后，它的规则是：**每当收到一个 ACK 时，cwnd 增加 1/cwnd。**
 
-![拥塞避免](https://raw.githubusercontent.com/0RAJA/img/main/20230426000558-416-28.jpg)
+![拥塞避免](/images/network/figure-51.png)
 
 就这么一直增长着后，网络就会慢慢进入了拥塞的状况了，于是就会出现丢包现象，这时就需要对丢失的数据包进行重传。
 
@@ -1607,7 +1607,7 @@ TCP 头⾥有⼀个字段叫 Window ，也就是窗⼝⼤⼩。 这个字段是*
   - `ssthresh` 设为 `cwnd/2`，
   - `cwnd` 重置为 `1` （是恢复为 cwnd 初始化值，我这里假定 cwnd 初始化值 1）
 
-  ![拥塞发送 —— 超时重传](https://raw.githubusercontent.com/0RAJA/img/main/20230426000558-196-29.jpg)
+  ![拥塞发送 —— 超时重传](/images/network/figure-52.png)
 
 - 快速重传
 
@@ -1626,7 +1626,7 @@ TCP 头⾥有⼀个字段叫 Window ，也就是窗⼝⼤⼩。 这个字段是*
 - 如果再收到重复的 ACK，那么 cwnd 增加 1；
 - 如果收到新数据的 ACK 后，把 cwnd 设置为第一步中的 ssthresh 的值，原因是该 ACK 确认了新的数据，说明从 duplicated ACK 时的数据都已收到，该恢复过程已经结束，可以回到恢复之前的状态了，也即再次进入拥塞避免状态；
 
-![快速重传和快速恢复](https://cdn.xiaolincoding.com/gh/xiaolincoder/ImageHost4@main/网络/拥塞发生-快速重传.drawio.png?image_process=watermark,text_5YWs5LyX5Y-377ya5bCP5p6XY29kaW5n,type_ZnpsdHpoaw,x_10,y_10,g_se,size_20,color_0000CD,t_70,fill_0)
+![快速重传和快速恢复](/images/network/figure-53.webp)
 
 **首先，快速恢复是拥塞发生后慢启动的优化，其首要目的仍然是降低 cwnd 来减缓拥塞，所以必然会出现 cwnd 从大到小的改变。**
 
@@ -1636,7 +1636,7 @@ TCP 头⾥有⼀个字段叫 Window ，也就是窗⼝⼤⼩。 这个字段是*
 
 ##### TCP 握手优化
 
-![TCP 三次握手的状态变迁](https://cdn.xiaolincoding.com/gh/xiaolincoder/ImageHost/计算机网络/TCP-参数/5.jpg)
+![TCP 三次握手的状态变迁](/images/network/figure-54.webp)
 
 ###### 客户端优化
 
@@ -1669,7 +1669,7 @@ TCP 头⾥有⼀个字段叫 Window ，也就是窗⼝⼤⼩。 这个字段是*
 
 在 Linux 3.7 内核版本之后，提供了 TCP Fast Open 功能，这个功能可以减少 TCP 连接建立的时延。
 
-![开启 TCP Fast Open 功能](https://cdn.xiaolincoding.com/gh/xiaolincoder/ImageHost/计算机网络/TCP-参数/22.jpg)
+![开启 TCP Fast Open 功能](/images/network/figure-55.webp)
 
 在客户端首次建立连接时的过程：
 
@@ -1683,7 +1683,7 @@ TCP 头⾥有⼀个字段叫 Window ，也就是窗⼝⼤⼩。 这个字段是*
 
 客户端和服务端双方都可以主动断开连接，**通常先关闭连接的一方称为主动方，后关闭连接的一方称为被动方。**
 
-![客户端主动关闭](https://raw.githubusercontent.com/0RAJA/img/main/20230426000558-989-25.jpg)
+![客户端主动关闭](/images/network/figure-56.png)
 
 ###### 主动方的优化
 
@@ -1756,7 +1756,7 @@ TCP 是字节流协议，**TCP 层必须保证收到的字节数据是完整且�
 
 UDP 不提供复杂的控制机制，利用 IP 提供面向「无连接」的通信服务。
 
-![UDP 头部格式](https://raw.githubusercontent.com/0RAJA/img/main/20230426000559-064-format,png-20230426000553379.png)
+![UDP 头部格式](/images/network/figure-57.png)
 
 - 目标和源端口：主要是告诉 UDP 协议应该把报文发给哪个进程。
 - 包长度：该字段保存了 UDP 首部的长度跟数据的长度之和。
@@ -1827,24 +1827,24 @@ UDP无连接，可以随时发送数据
 
 IP 地址分类成了 5 种类型，分别是 A 类、B 类、C 类、D 类、E 类。
 
-![IP 地址分类](https://cdn.xiaolincoding.com/gh/xiaolincoder/ImageHost/计算机网络/IP/7.jpg)
+![IP 地址分类](/images/network/figure-58.webp)
 
 其中对于 A、B、C 类主要分为两个部分，分别是**网络号和主机号**。
 
-![img](https://cdn.xiaolincoding.com/gh/xiaolincoder/ImageHost/计算机网络/IP/8.jpg)
+![img](/images/network/figure-59.webp)
 
 主机号中有两个比较特殊的
 
-![img](https://cdn.xiaolincoding.com/gh/xiaolincoder/ImageHost/计算机网络/IP/10.jpg)
+![img](/images/network/figure-60.webp)
 
 - 主机号全为 1 指定某个网络下的所有主机，用于广播
 - 主机号全为 0 指定某个网络
 
 而 D 类和 E 类地址是没有主机号的，所以不可用于主机 IP，D 类常被用于**多播**，E 类是预留的分类，暂时未使用。
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426000559-410-12.jpg)
+![img](/images/network/figure-61.png)
 
-![单播、广播、多播通信](https://raw.githubusercontent.com/0RAJA/img/main/20230426000559-551-13.jpg)
+![单播、广播、多播通信](/images/network/figure-62.png)
 
 **无分类地址 CIDR**
 
@@ -1852,33 +1852,33 @@ IP 地址分类成了 5 种类型，分别是 A 类、B 类、C 类、D 类、E 
 
 比如 10.100.122.2/24，这种地址表示形式就是 CIDR，/24 表示前 24 位是网络号，剩余的 8 位是主机号。
 
-![img](https://cdn.xiaolincoding.com/gh/xiaolincoder/ImageHost/计算机网络/IP/15.jpg)
+![img](/images/network/figure-63.webp)
 
 还有另一种划分网络号与主机号形式，那就是**子网掩码**，掩码的意思就是掩盖掉主机号，剩余的就是网络号。
 
 **将子网掩码和 IP 地址按位计算 AND，就可得到网络号。**
 
-![img](https://cdn.xiaolincoding.com/gh/xiaolincoder/ImageHost/计算机网络/IP/16.jpg)
+![img](/images/network/figure-64.webp)
 
 在上面我们知道可以通过子网掩码划分出网络号和主机号，那实际上子网掩码还有一个作用，那就是**划分子网**
 
 **子网划分实际上是将主机地址分为两个部分：子网网络地址和子网主机地址**。形式如下：
 
-![img](https://cdn.xiaolincoding.com/gh/xiaolincoder/ImageHost/计算机网络/IP/18.jpg)
+![img](/images/network/figure-65.webp)
 
 假设对 C 类地址进行子网划分，网络地址 192.168.1.0，使用子网掩码 255.255.255.192 对其进行子网划分。
 
 C 类地址中前 24 位是网络号，最后 8 位是主机号，根据子网掩码可知**从 8 位主机号中借用 2 位作为子网号**。
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426000600-055-19.jpg)
+![img](/images/network/figure-66.png)
 
 由于子网网络地址被划分成 2 位，那么子网地址就有 4 个，分别是 00、01、10、11，具体划分如下图：
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426000600-355-21.jpg)
+![img](/images/network/figure-67.png)
 
 在 A、B、C 分类地址，实际上有分公有 IP 地址和私有 IP 地址。
 
-![img](https://raw.githubusercontent.com/0RAJA/img/main/20230426000600-385-22-20230426000554609.jpg)
+![img](/images/network/figure-68.png)
 
 **IPV6**
 
@@ -1894,11 +1894,11 @@ IPv4 地址长度共 32 位，是以每 8 位作为一组，并用点分十进�
 
 IPv6 地址长度是 128 位，是以每 16 位作为一组，每组用冒号 「:」 隔开。
 
-![IPv6 地址表示方法](https://cdn.xiaolincoding.com/gh/xiaolincoder/ImageHost/计算机网络/IP/27.jpg)
+![IPv6 地址表示方法](/images/network/figure-69.webp)
 
 如果出现连续的 0 时还可以将这些 0 省略，并用两个冒号 「::」隔开。但是，一个 IP 地址中只允许出现一次两个连续的冒号。
 
-![Pv6 地址缺省表示方](https://cdn.xiaolincoding.com/gh/xiaolincoder/ImageHost/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/IP/28.jpg)
+![Pv6 地址缺省表示方](/images/network/figure-70.webp)
 
 IPv6 类似 IPv4，也是通过 IP 地址的前几位标识 IP 地址的种类。
 
@@ -1909,13 +1909,13 @@ IPv6 的地址主要有以下类型地址：
 - 任播地址，用于通信最近的节点，最近的节点是由路由协议决定
 - 没有广播地址
 
-![IPv6地址结构](https://cdn.xiaolincoding.com/gh/xiaolincoder/ImageHost/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/IP/29.jpg)
+![IPv6地址结构](/images/network/figure-71.webp)
 
  **IPv4 首部与 IPv6 首部**
 
 IPv4 首部与 IPv6 首部的差异如下图：
 
-![IPv4 首部与 IPv6 首部的差异](https://cdn.xiaolincoding.com/gh/xiaolincoder/ImageHost/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/IP/31.jpg)
+![IPv4 首部与 IPv6 首部的差异](/images/network/figure-72.webp)
 
 IPv6 相比 IPv4 的首部改进：
 
@@ -1925,7 +1925,7 @@ IPv6 相比 IPv4 的首部改进：
 
 **DHCP**
 
-![DHCP 工作流程](https://cdn.xiaolincoding.com/gh/xiaolincoder/ImageHost/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/IP/36.jpg)
+![DHCP 工作流程](/images/network/figure-73.webp)
 
 - 客户端首先发起 **DHCP 发现报文（DHCP DISCOVER）** 的 IP 数据报，由于客户端没有 IP 地址，也不知道 DHCP 服务器的地址，所以使用的是 UDP **广播**通信，其使用的广播目的地址是 255.255.255.255（端口 67） 并且使用 0.0.0.0（端口 68） 作为源 IP 地址。DHCP 客户端将该 IP 数据报传递给链路层，链路层然后将帧广播到所有的网络中设备。
 - DHCP 服务器收到 DHCP 发现报文时，用 **DHCP 提供报文（DHCP OFFER）** 向客户端做出响应。该报文仍然使用 IP 广播地址 255.255.255.255，该报文信息携带服务器提供可租约的 IP 地址、子网掩码、默认网关、DNS 服务器以及 **IP 地址租用期**。
@@ -1948,7 +1948,7 @@ DNS 域名解析将域名转换为ip地址
 
 2.   越靠右层次越高(树形)
 
-     ![image-20220113221431490](https://raja-img.oss-cn-hangzhou.aliyuncs.com/img/image-20220113221431490.png)
+     ![image-20220113221431490](/images/network/figure-74.png)
 
 3.   客户端只用找到任意一台DNS服务器就可以通过它找到根域服务器,然后顺着层次找到权威服务器返回对应ip地址
 
@@ -1984,7 +1984,7 @@ DNS 域名解析将域名转换为ip地址
 
 为了解决局域网才能进行广播问题，就出现了 DHCP 中继代理。有了 DHCP 中继代理以后，对不同⽹段的 IP 地址分配也可以由⼀个 DHCP 服务器统⼀进⾏管理
 
-![image-20220113223754640](https://raja-img.oss-cn-hangzhou.aliyuncs.com/img/image-20220113223754640.png)
+![image-20220113223754640](/images/network/figure-75.png)
 
 1.   DHCP 客户端会向 DHCP 中继代理发送 DHCP 请求包，⽽ DHCP 中继代理在收到这个⼴播包以后，再以单播 的形式发给 DHCP 服务器。 
 2.   服务器端收到该包以后再向 DHCP 中继代理返回应答，并由 DHCP 中继代理将此包⼴播给 DHCP 客户端
@@ -1999,11 +1999,11 @@ NAT 就是同个公司、家庭、教室内的主机对外部通信时，把私�
 2.   动态:随机分配.
 3.   端口多路复用(PAT):不同IP相同端口转换为相同IP不同端口,内部存储对应的转换表.
 
-![image-20220113224007917](https://raja-img.oss-cn-hangzhou.aliyuncs.com/img/image-20220113224007917.png)
+![image-20220113224007917](/images/network/figure-76.png)
 
 **⽹络地址与端⼝转换 NAPT(PAT)**
 
-![image-20220113224113047](https://raja-img.oss-cn-hangzhou.aliyuncs.com/img/image-20220113224113047.png)
+![image-20220113224113047](/images/network/figure-77.png)
 
 存在的问题:
 
@@ -2023,7 +2023,7 @@ NAT 就是同个公司、家庭、教室内的主机对外部通信时，把私�
 
 在前⾯我们知道了组播地址，也就是 D 类地址，既然是组播，那就说明是只有⼀组的主机能收到数据包，不在⼀组 的主机不能收到数组包，怎么管理是否是在⼀组呢？那么，就需要 IGMP 协议了。
 
-![image-20220114000804276](https://raja-img.oss-cn-hangzhou.aliyuncs.com/img/image-20220114000804276.png)
+![image-20220114000804276](/images/network/figure-78.png)
 
 IGMP 是因特⽹组管理协议，⼯作在主机（组播成员）和最后⼀跳路由之间
 
@@ -2036,7 +2036,7 @@ IGMP 分为了三个版本分别是，IGMPv1、IGMPv2、IGMPv3。
 
 1.   常规查询和响应
 
-     ![image-20220115145259417](https://raja-img.oss-cn-hangzhou.aliyuncs.com/img/image-20220115145259417.png)
+     ![image-20220115145259417](/images/network/figure-79.png)
 
      1.   路由器会周期性发送⽬的地址为 224.0.0.1 （表示同⼀⽹段内所有主机和路由器） IGMP 常规查询报⽂。
      2.   主机1 和 主机 3 收到这个查询，随后会启动「报告延迟计时器」，计时器的时间是随机的，通常是 0~10 秒， 计时器超时后主机就会发送 IGMP 成员关系报告报⽂（源 IP 地址为⾃⼰主机的 IP 地址，⽬的 IP 地址为组播地址）。如果在定时器超时之前，收到同⼀个组内的其他主机发送的成员关系报告报⽂，则⾃⼰不再发送，这 样可以减少⽹络中多余的 IGMP 报⽂数ᰁ。
@@ -2046,7 +2046,7 @@ IGMP 分为了三个版本分别是，IGMPv1、IGMPv2、IGMPv3。
 
      1.   网络中仍有该组播组
 
-          ![image-20220115145513400](https://raja-img.oss-cn-hangzhou.aliyuncs.com/img/image-20220115145513400.png)
+          ![image-20220115145513400](/images/network/figure-80.png)
 
           1.   主机 1 要离开组 224.1.1.1，发送 IGMPv2 离组报⽂，报⽂的⽬的地址是 224.0.0.2（表示发向⽹段内的所有路 由器）
           2.   路由器 收到该报⽂后，以 1 秒为间隔连续发送 IGMP 特定组查询报⽂（共计发送 2 个），以便确认该⽹络是 否还有 224.1.1.1 组的其他成员
@@ -2054,7 +2054,7 @@ IGMP 分为了三个版本分别是，IGMPv1、IGMPv2、IGMPv3。
 
      2.   网络中没有该组播组
 
-          ![image-20220115145623433](https://raja-img.oss-cn-hangzhou.aliyuncs.com/img/image-20220115145623433.png)
+          ![image-20220115145623433](/images/network/figure-81.png)
 
           1.    主机 1 要离开组播组 224.1.1.1，发送 IGMP 离组报⽂
           2.   路由器收到该报⽂后，以 1 秒为间隔连续发送 IGMP 特定组查询报⽂（共计发送 2 个）。此时在该⽹段内，组 224.1.1.1 已经没有其他成员了，因此没有主机响应这个查询
@@ -2072,7 +2072,7 @@ IGMP 分为了三个版本分别是，IGMPv1、IGMPv2、IGMPv3。
 2.   报告发送过程中IP包被丢弃的原因
 3.   改善网络设置
 
-![image-20220113235216254](https://raja-img.oss-cn-hangzhou.aliyuncs.com/img/image-20220113235216254.png)
+![image-20220113235216254](/images/network/figure-82.png)
 
 ICMP消息会原路返回到主机A,主机A对这个IP消息进行解析得到原因.
 
@@ -2080,13 +2080,13 @@ ICMP消息会原路返回到主机A,主机A对这个IP消息进行解析得到�
 
 ICMP 报⽂是封装在 IP 包⾥⾯，它⼯作在⽹络层，是 IP 协议的助⼿
 
-![image-20220115150419802](https://raja-img.oss-cn-hangzhou.aliyuncs.com/img/image-20220115150419802.png)
+![image-20220115150419802](/images/network/figure-83.png)
 
 根据ICMP包的类别对ICMP进行分类.
 
 >   ICMP类型
 
-![image-20220113235438152](https://raja-img.oss-cn-hangzhou.aliyuncs.com/img/image-20220113235438152.png)
+![image-20220113235438152](/images/network/figure-84.png)
 
 #### 查询报文类型
 
@@ -2096,11 +2096,11 @@ ICMP 报⽂是封装在 IP 包⾥⾯，它⼯作在⽹络层，是 IP 协议的�
 
 **回送消息**⽤于进⾏通信的主机或路由器之间,判断所发送的数据包是否已经成功到达对端的⼀种消息，
 
-![image-20220115151130577](https://raja-img.oss-cn-hangzhou.aliyuncs.com/img/image-20220115151130577.png)
+![image-20220115151130577](/images/network/figure-85.png)
 
 可以向对端主机发送**回送请求**的消息（ ICMP Echo Request Message ，类型 8 ），也可以接收对端主机发回来的**回送应答**消息（ ICMP Echo Reply Message ，类型 0 ）
 
-![image-20220115151450651](https://raja-img.oss-cn-hangzhou.aliyuncs.com/img/image-20220115151450651.png)
+![image-20220115151450651](/images/network/figure-86.png)
 
 在**选项数据**中， ping 还会存放发送请求的时间值，来计算往返时间，说明路程的⻓短。
 
@@ -2114,7 +2114,7 @@ ICMP 报⽂是封装在 IP 包⾥⾯，它⼯作在⽹络层，是 IP 协议的�
 
 IP 路由器⽆法将 IP 数据包发送给⽬标地址时，会给发送端主机返回⼀个**目标不可达**的 ICMP 消息，并在这个消息中显示不可达的具体原因，原因记录在 ICMP 包头的**代码字段**。
 
-![image-20220115152256195](https://raja-img.oss-cn-hangzhou.aliyuncs.com/img/image-20220115152256195.png)
+![image-20220115152256195](/images/network/figure-87.png)
 
 1.   网络不可达 - 0 
 
@@ -2160,7 +2160,7 @@ IP 路由器⽆法将 IP 数据包发送给⽬标地址时，会给发送端主�
 
 #### ping 查询报文类型的使用
 
-![image-20220115160424124](https://raja-img.oss-cn-hangzhou.aliyuncs.com/img/image-20220115160424124.png)
+![image-20220115160424124](/images/network/figure-88.png)
 
 ping先创建一个ICMP回送请求消息数据包
 
@@ -2173,17 +2173,17 @@ ICMP数据包内多个字段,核心是两个
 
 然后，**由 ICMP 协议将这个数据包连同地址 192.168.1.2 ⼀起交给 IP 层。IP 层将以 192.168.1.2 作为⽬的地址， 本机 IP 地址作为源地址，协议字段设置为 1 表示是 ICMP 协议，再加上⼀些其他控制信息，构建⼀个 IP 数据包**
 
-![image-20220115161446506](https://raja-img.oss-cn-hangzhou.aliyuncs.com/img/image-20220115161446506.png)
+![image-20220115161446506](/images/network/figure-89.png)
 
 之后加入MAC头,再在本地ARP映射表中查找MAC地址,没有就ARP查询MAC地址,获取MAC后由数据链路层构建一个帧,目的IP是由IP层传过来的MAC地址,原地址是本地MAC,然后依据以太网介质规则传输出去.
 
-![image-20220115162035389](https://raja-img.oss-cn-hangzhou.aliyuncs.com/img/image-20220115162035389.png)
+![image-20220115162035389](/images/network/figure-90.png)
 
 主机B收到消息后先检查MAC地址是否是自己,然后拆开数据帧,检查IP层,然后将信息给ICMP协议.
 
 主机B构建一个ICMP回送响应消息,**类型是0,序号是请求数据包中的序号**,然后再发送给主机A.
 
-![image-20220115162308826](https://raja-img.oss-cn-hangzhou.aliyuncs.com/img/image-20220115162308826.png)
+![image-20220115162308826](/images/network/figure-91.png)
 
 如果一定时间内主机A没收到应答包就说明目标主机不可达.
 

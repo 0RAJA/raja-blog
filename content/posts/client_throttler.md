@@ -6,7 +6,7 @@ date: 2023-08-11T20:34:15+08:00 # 时间
 lastmod: 2023-08-11T20:34:15+08:00 # 上次修改时间
 tags: ["redis","python"] # 标签
 categories: ["算法"] # 分类
-featuredImagePreview: "https://raw.githubusercontent.com/0RAJA/img/main/20230811204200-153-v2-64256851792c5b160a83c6ea0a216c8f_720w.jpg" # 封面链接
+featuredImagePreview: "/images/client-throttler/cover.jpg" # 封面链接
 draft: false # 是否为草稿
 hiddenFromHomePage: false # 私人
 ---
@@ -18,7 +18,7 @@ hiddenFromHomePage: false # 私人
 
 　　访问第三方API由于客观因素无法提高限制速率,需要主动限制请求频率,可以延迟请求,但不能丢弃请求,且能够在多副本情况下进行主动限流
 
-　　![image](https://raw.githubusercontent.com/0RAJA/img/main/20230811203451-422-image-20230811102453-1bval4d.png)
+　　![image](/images/client-throttler/figure-01.png)
 
 # 如何限流？
 
@@ -107,7 +107,7 @@ end
 
 　　但是，由于lua脚本嵌套调用很不优雅，且不易于维护，腰斩！
 
-　　![image](https://raw.githubusercontent.com/0RAJA/img/main/20230811203530-661-image-20230810180451-p6mvrp4.png)
+　　![image](/images/client-throttler/figure-02.png)
 
 ## 利用区间来确保操作正确
 

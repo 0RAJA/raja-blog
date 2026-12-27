@@ -6,8 +6,8 @@ date: 2022-11-20T18:10:02+08:00 # 时间
 lastmod: 2022-11-20T18:10:02+08:00 # 上次修改时间
 tags: ["go","总结"] # 标签
 categories: ["go"] # 分类
-featuredImage: "https://go.dev/images/go_core_data_case_study.png"
-featuredImagePreview: "https://go.dev/images/go_core_data_case_study.png" # 封面链接
+featuredImage: "/images/go/cover.png"
+featuredImagePreview: "/images/go/cover.png" # 封面链接
 draft: false # 是否为草稿
 hiddenFromHomePage: false # 私人
 ---
@@ -41,9 +41,9 @@ hiddenFromHomePage: false # 私人
 
 ### <strong>编译四阶段</strong>
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022431-870-boxcnLJ8NSXqGiFRbwA10zOTnAg.png)
+![](/images/go/figure-01.png)
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022440-334-boxcnFmQ6QntOG0Ye6ZdiUq1mwe.png)
+![](/images/go/figure-02.png)
 
 #### <strong>词法分析 + 语法分析</strong>
 
@@ -97,7 +97,7 @@ hiddenFromHomePage: false # 私人
 
 经过类型检查后，编译器并发编译所有 go 项目的函数生成中间代码，中间会对 AST 做一些替换工作。
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-599-boxcnQazOBX2wKuxlYufgFgH5oh.png)
+![](/images/go/figure-03.png)
 
 go 编译器中间代码使用 `SSA` 特性，会对无用的变量和片段进行优化。
 
@@ -105,7 +105,7 @@ go 编译器中间代码使用 `SSA` 特性，会对无用的变量和片段进�
 
 生成中间代码前编译器会替换一些抽象语法树中的元素。在遍历语法树时会将一些关键字和内置函数转化为函数调用。
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-600-boxcntiU9ldLX8EG9oxI6ELwWNf.png)
+![](/images/go/figure-04.png)
 
 #### <strong>机器码生成</strong>
 
@@ -126,7 +126,7 @@ go 语言支持的架构：`AMD64,ARM,ARM64,MIPS,MIPS64,ppc64,s390x,x86,Wasm`
 
 ## <strong>类型系统</strong>
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-600-boxcne8qiudLPoCmVQsPVT7cI3d.png)
+![](/images/go/figure-05.png)
 
 ### 分类
 
@@ -146,7 +146,7 @@ go 语言数据类型分为 `命名类型` 和 `未命名类型`
 type new old // new 的底层类型和old的底层类型相同
 ```
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-600-boxcn79kx9QPeTism6WcLxArZ44.png)
+![](/images/go/figure-06.png)
 
 <u>仔细研究 Go(golang) 类型系统 - 知乎 (</u><u>zhihu.com</u><u>)</u>
 
@@ -546,7 +546,7 @@ arr := make([]int, 0, 5)//len=0 cap=5
 
 依次探测和比较数组中的元素来判断目标是否存在于哈希表中，冲突了就继续往后找位置
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-600-boxcnxOTWdmcv8f9nqPEpag2kbd.png)
+![](/images/go/figure-07.png)
 
 1. 拉链法
 
@@ -556,7 +556,7 @@ arr := make([]int, 0, 5)//len=0 cap=5
 1. 没有找到键相同的键值对 — 在链表的末尾追加新的键值对；
 ```
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-600-boxcnk3AgWpGWjR24NUG9SpHikg.png)
+![](/images/go/figure-08.png)
 
 在一般情况下使用拉链法的哈希表装载因子都不会超过 1
 
@@ -593,7 +593,7 @@ type bmap struct {
 //每个bucket可以存储8个kv
 ```
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-600-boxcnJEnEHSIxYdEQvLynXOycQd.png)
+![](/images/go/figure-09.png)
 
 `tophash`：用于快速查找
 
@@ -1565,7 +1565,7 @@ for ; hv1 < hn; hv1++ {
 
 编译器会根据 `range` 返回值的数量在循环体中插入需要的赋值语句：
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-600-boxcnCjhr2mvnHF2S38sI7naxVC.png)
+![](/images/go/figure-10.png)
 
 ```go
 ha := a
@@ -1580,7 +1580,7 @@ for ; hit.key != nil; mapiternext(&hit) {
 
 遍历方式：`随机选一个起始桶，遍历桶中元素，再遍历溢出桶，再遍历下一个桶，直到回到最开始。`
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-600-boxcnQJzUtTlLbTdu8AkXGdl0Td.png)
+![](/images/go/figure-11.png)
 
 注意：hash 表的遍历时插入是随机的，不保证是否会被遍历到。
 
@@ -1736,7 +1736,7 @@ type _defer struct {
 }
 ```
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-600-boxcnvdBHqme01oigU7LOH1ZK0e.png)
+![](/images/go/figure-12.png)
 
 根据条件不同，存在三种机制处理 `defer`
 
@@ -1903,7 +1903,7 @@ CSP 通信顺序进程（在进程之间正确通信）作为 Go 的核心思想
 
 `mutex` 和 `channel` 的选择
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-600-boxcnS4JqXeRIDoZZbf5BwzQw0e.png)
+![](/images/go/figure-13.png)
 
 ### <strong>atomic</strong>
 
@@ -2266,7 +2266,7 @@ type Mutex struct {
 3. `woken`(是否有协程被唤醒)
 4. `locked`(是否被锁定)
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-600-boxcnkgOzC45SmmArghGltI7Vfh.png)
+![](/images/go/figure-14.png)
 
 ##### <strong>加锁</strong>
 
@@ -2644,7 +2644,7 @@ type Map struct {
 
 `sync.Map` 的实现原理可概括为：
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-600-boxcnmxnwQWShVfeZBgatLY0dl8.png)
+![](/images/go/figure-15.png)
 
 1. `Load`：`read` 里面有 `key` 就直接原子读，否则如果 `dirty!=nil` 就尝试从 `dirty` 读（如果错过次数太多就将 `dirty` 提升到 `read`，设置 `dirty=nil,amended=false`）
 2. `Store`：`read` 里面或者 `dirty` 有 `key` 就 `分别用乐观锁和原子操作更新对应的值`，否则如果 `dirty` 为 `nil` 就拷贝 `read` 到 `dirty`(`amended=false,e.p如果等于nil->expunged`),`添加k，v到dirty`
@@ -2986,7 +2986,7 @@ type waitq struct {
 
 #### 发送数据
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-600-boxcnfkXw985rqShftfkaCpxLab.png)
+![](/images/go/figure-16.png)
 
 `chan <- i` 会被转换为 `chansend` 函数，参数 `block` 表示是否阻塞发送
 
@@ -3002,7 +3002,7 @@ type waitq struct {
 
 #### 接收数据
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-600-boxcnpWBwqRiXprquRQHBqqCgQK.png)
+![](/images/go/figure-17.png)
 
 `i<-ch`，编译期间最终都会调用 <u>chanrecv</u>函数，从 `nil` 阻塞接收数据会直接让出处理器。
 
@@ -3203,7 +3203,7 @@ func (q *LKQueue) Dequeue() interface{} {
 1. 无法利用 CPU 多核加速能力，无法并行。
 2. 一个协程阻塞，整个进程都阻塞。
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-600-boxcnozU5kizzlEcan6a7sAlDud.png)
+![](/images/go/figure-18.png)
 
 ##### <strong>1：1</strong>
 
@@ -3217,7 +3217,7 @@ func (q *LKQueue) Dequeue() interface{} {
 
 M 个协程绑定 N 个内核线程，是 N:1 和 1:1 类型的结合，克服了以上 2 种模型的缺点，但实现起来最为复杂。
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-600-boxcnsXBhN8FJ0uMbP0rFQXnKTg.png)
+![](/images/go/figure-19.png)
 
 协程跟线程是有区别的，线程由内核态调度是抢占式的，<strong>协程由用户态调度是协作式的</strong>，一个协程让出 CPU 后，才执行下一个协程。
 
@@ -3229,7 +3229,7 @@ Go 中，协程被称为 goroutine，它非常轻量，一个 goroutine 只占�
 
 G：协程 M：线程
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-600-boxcnm9xMPuPqBp4czPBPhsEONf.png)
+![](/images/go/figure-20.png)
 
 缺点：
 
@@ -3245,7 +3245,7 @@ G：go 程，M：线程，P：<strong>协程处理器包含了运行 goroutine �
 
 Go 调度本质是把大量的 `goroutine` 分配到少量线程上去执行，并利用多核并行，实现更强大的并发。
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-600-boxcntWdbHn2eIqHn0Gwqawwolb.png)
+![](/images/go/figure-21.png)
 
 1. 全局队列：存放等待运行的 go 程，它可以从全局 G 队列获取 G，没有时执行 `work stealing` 从其他 P 偷 G。
 2. P 本地队列：类似全局队列，数量有限（256）；新建 G 时优先加入本地队列，如果满了移动一半去全局
@@ -3292,7 +3292,7 @@ Go 调度本质是把大量的 `goroutine` 分配到少量线程上去执行，�
 
 ##### <strong>go func() 调度流程</strong>
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-600-boxcn46RGHkx3uMwRJnepNQIqSg.png)
+![](/images/go/figure-22.png)
 
 1. `go func` 创建 G 程
 2. 新的 G 优先存在本地队列，本地满了存到全局
@@ -3302,7 +3302,7 @@ Go 调度本质是把大量的 `goroutine` 分配到少量线程上去执行，�
 
 ##### <strong>调度器生命周期</strong>
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-600-boxcnbNBEDoq0nhpQdbGOJRfWug.png)
+![](/images/go/figure-23.png)
 
 ##### 特殊的 M0 和 G0
 
@@ -3406,7 +3406,7 @@ IO 有<strong>内存 IO、网络 IO 和磁盘 IO</strong> 三种，通常我们�
 
 进程发起 IO 系统调用后，进程被阻塞，转到内核空间处理，整个 IO 处理完毕后返回进程。操作成功则进程获取到数据。
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-600-boxcnAvCzlMVHxF36PHzcKtNAEg.png)
+![](/images/go/figure-24.png)
 
 ##### <strong>非阻塞</strong><strong>IO</strong><strong>模型</strong>
 
@@ -3414,11 +3414,11 @@ IO 有<strong>内存 IO、网络 IO 和磁盘 IO</strong> 三种，通常我们�
 
 进程发起 IO 系统调用后，如果内核缓冲区有数据，内核就会把数据同步返回进程。
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-600-boxcngvDJsqXTCGwmJUyAjj6qXg.png)
+![](/images/go/figure-25.png)
 
 ##### <strong>IO</strong><strong>多路复用模型</strong>
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-600-boxcngRQ5YOApRLwovLflW32aRb.png)
+![](/images/go/figure-26.png)
 
 多个进程的 IO 可以注册到一个复用器 `select` 上，可以用一个进程调用 `select` 来阻塞监听所有注册的 IO，如何都没有数据返回，进程阻塞,如果任一 IO 在内核缓冲区有数据，`select` 就返回通知。监听进程则可以自己或者告知其他进程读取。
 
@@ -3439,7 +3439,7 @@ select 使用固定长度的 `BitsMap`，表示文件描述符集合，而且所
 3. `epoll` 在内核里使用<strong>红黑树来跟踪进程所有待检测的文件描述字</strong>（增删改一般时间复杂度是 `O(logn)`）。
 4. `epoll` 使用<strong>事件驱动</strong>的机制，内核里<strong>维护了一个链表来记录就绪事件</strong>，当某个 `socket` 有事件发生时，通过<strong>回调函数</strong>内核会将其加入到这个就绪事件列表中，接受者从就绪链表中获取事件。
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-600-boxcnhR2cvxZBSfhkA7vkIf37ne.png)
+![](/images/go/figure-27.png)
 
 `epoll` 支持<strong>边缘触发</strong>和<strong>水平触发</strong>
 
@@ -3450,13 +3450,13 @@ select 使用固定长度的 `BitsMap`，表示文件描述符集合，而且所
 
 当进程发起一个 IO 操作，会向内核注册一个信号处理函数，然后进程返回不阻塞；当内核数据就绪时会发送一个信号给进程，进程便在信号处理函数中调用 IO 读取数据。
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-600-boxcniCU7d8pQbyBG3IsCTaBh2e.png)
+![](/images/go/figure-28.png)
 
 ##### <strong>异步</strong><strong>IO</strong><strong>模型</strong>
 
 当进程发起一个 IO 操作，进程返回（不阻塞），但也不能返回结果；内核把整个 IO 处理完后，会通知进程结果。如果 IO 操作成功则进程直接获取到数据。
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-600-boxcnOaXUnBjcVKdVt9fjTq4QIf.png)
+![](/images/go/figure-29.png)
 
 所以， 阻塞 IO 模型、非阻塞 IO 模型、IO 复用模型、信号驱动的 IO 模型者为同步 IO 模型，只有异步 IO 模型是异步 IO。
 
@@ -3509,7 +3509,7 @@ select 使用固定长度的 `BitsMap`，表示文件描述符集合，而且所
 
 基于页的一个数组，里面存放页表项(PTE)，<strong>每个页表项表示虚拟地址和物理地址的映射关系。</strong>
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-600-boxcn127Zqo1NsspBmDOD97keTg.png)
+![](/images/go/figure-30.png)
 
 ###### 页表项（PTE）
 
@@ -3519,7 +3519,7 @@ CPU 把虚拟地址给 MMU，MMU 去物理内存中查询页表，得到实际�
 
 <strong>当然 MMU 不会每次都去查的，它自己也有一份缓存叫 TLB 是为了加速地址翻译。</strong>
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-600-boxcnGid8jT7mZm6H3NeHs6h0If.png)
+![](/images/go/figure-31.png)
 
 ### <strong>TCMalloc</strong>
 
@@ -3535,7 +3535,7 @@ TCMalloc 则为每个线程预分配一块缓存，每个线程在申请内存�
 
 优点：线程独立缓存减少加锁发生次数
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-600-boxcnglpGJWZNou09tJYbLZiOtc.png)
+![](/images/go/figure-32.png)
 
 <strong>内存对象划分</strong>：
 
@@ -3543,13 +3543,13 @@ TCMalloc 则为每个线程预分配一块缓存，每个线程在申请内存�
 
 页堆主要时当中心缓存没空间时向其申请，过多时退还，以及线程在申请大对象超过 Cache 的内存单元块单元大小时也会直接向页堆申请。
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-600-boxcnRzEU5qomLM28dN8LxXQQdh.png)
+![](/images/go/figure-33.png)
 
 #### 基础结构
 
 TCMalloc 将虚拟内存划分为多份同等大小的 `Page`，每个 Page 默认 `8KB`，可以通过 `地址指针+偏移量` 来确定 `Page` 位置。
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-600-boxcnWygnXnditz7vQEM4lpCCcb.png)
+![](/images/go/figure-34.png)
 
 ##### <strong>Span</strong>
 
@@ -3558,7 +3558,7 @@ TCMalloc 将虚拟内存划分为多份同等大小的 `Page`，每个 Page 默�
 TCMalloc 是以 Span 为单位向操作系统申请内存的。<strong>每个 Span 记录了第一个起始 Page 的编号 Start，和一共有多少个连续 Page 的数量 Length。</strong>
 同时<strong>span 之间通过双向链表来连接</strong>。
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-601-boxcnn8yWuY60A6bn18xqy64onh.png)
+![](/images/go/figure-35.png)
 
 ##### <strong>Size Class</strong>
 
@@ -3566,7 +3566,7 @@ TCMalloc 是以 Span 为单位向操作系统申请内存的。<strong>每个 Sp
 
 每个 `Size Class` 都对应一个字节大小。在申请小对象内存时，TCMalloc 会根据申请字节向上取一个 `Size Class` 的 Span（多个 page 组成）的内存块给使用者。
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-601-boxcn1MjGIAkbNv57CqZC18lNef.png)
+![](/images/go/figure-36.png)
 
 ##### <strong>ThreadCache</strong>
 
@@ -3574,7 +3574,7 @@ TCMalloc 是以 Span 为单位向操作系统申请内存的。<strong>每个 Sp
 
 <strong>流程</strong>：申请小对象直接通过 `ThreadCache` 获取对应 `Size Class` 的一个 `Span`，如果对应的 `Size Class` 下的链表为 nil，则 `ThreadCache` 会向 `ThreadCache` 申请空间，线程用完内存后也是直接归还到本线程对应刻度下的 span 双向链表中。
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-601-boxcnGklGmuJkFLpuOPWI0rMFjr.png)
+![](/images/go/figure-37.png)
 
 ##### <strong>CentralCache</strong>
 
@@ -3582,7 +3582,7 @@ TCMalloc 是以 Span 为单位向操作系统申请内存的。<strong>每个 Sp
 
 流程：`ThreadCache` 在内存不够时会向 `CentralFreeList` 申请指定刻度的内存，当其内存多余时也会归还给 `CentralFreeList`。`PageHeap` 和 `CentralFreeList` 关系也类似。
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-601-boxcntDTMIhSB9q1fUbpTD1wKBb.png)
+![](/images/go/figure-38.png)
 
 ##### <strong>PageHeap</strong>
 
@@ -3595,11 +3595,11 @@ TCMalloc 是以 Span 为单位向操作系统申请内存的。<strong>每个 Sp
 1. `128` 个 page 以内使用链表
 2. `128` 以上的 page 则通过有序集合来存放
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-601-boxcnF5wmtrICNe0rdpL1kJUN7e.png)
+![](/images/go/figure-39.png)
 
 #### 小对象分配
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-601-boxcnihkp5KYL0NiylDgJjqAe8e.png)
+![](/images/go/figure-40.png)
 
 用户线程优先访问本地内存缓存，申请指定大小的 `span`，如果有就返回一个空闲的 `span`，否则 `本地内存缓存` 会向 `中心缓存` 申请 `SizeClass` 大小的 `span`，中心缓存收到请求后返回多个 `span`，本地缓存返回一个 `span` 给线程。中心缓存不够就去 `Pageheap，Pageheap` 在得到申请请求之后返回多个 `SizeClass` 大小的 `span` 给中心缓存。
 
@@ -3607,7 +3607,7 @@ TCMalloc 是以 Span 为单位向操作系统申请内存的。<strong>每个 Sp
 
 中对象是在 `256KB-1M` 之间的内存。TCMalloc 会直接从 `Pageheap` 获取。
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-601-boxcnurMQ9BX414Pgy0A7ZcwGdd.png)
+![](/images/go/figure-41.png)
 
 `PageHeap` 将 128 个 `Page` 以内大小的 `Span` 定义为 `小Span`，将 128 个 `Page` 以上大小的 `Span` 定义为 `大Span`。
 
@@ -3627,7 +3627,7 @@ TCMalloc 是以 Span 为单位向操作系统申请内存的。<strong>每个 Sp
 
 对于超过 128 个 Page（即 1MB）的内存分配则为大对象分配流程。大对象分配与中对象分配情况类似，Thread 绕过 ThreadCache 和 CentralCache，直接向 PageHeap 获取
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-601-boxcnHO7FoVSb9d44sE4wjKVXQg.png)
+![](/images/go/figure-42.png)
 
 进入大对象分配流程除了申请的 Span 大于 128 个 Page 之外，对于中对象分配如果找不到非空链表也会进入大对象分配流程
 
@@ -3645,11 +3645,11 @@ TCMalloc 是以 Span 为单位向操作系统申请内存的。<strong>每个 Sp
 
 #### 层级模型
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-601-boxcnvagKpGjU8BWPF1CGeeFp3g.png)
+![](/images/go/figure-43.png)
 
 <strong>其中</strong><strong>协程逻辑层</strong><strong>与</strong><strong>MCache</strong><strong>的内存交换单位是</strong><strong>Object</strong><strong>，</strong><strong>MCache</strong><strong>与</strong><strong>MCentral</strong><strong>的内存交换单位是</strong><strong>Span</strong><strong>，而</strong><strong>MCentral</strong><strong>与</strong><strong>MHeap</strong><strong>的内存交换单位是</strong><strong>Page</strong><strong>。</strong>
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-601-boxcnQnPkDlEfU9mXquamhjWiab.png)
+![](/images/go/figure-44.png)
 
 Golang 内存管理中依然保留 TCMalloc 中的 Page、Span、Size Class 等概念
 
@@ -3671,7 +3671,7 @@ golang 内存管理模型延续了 TCMalloc 的概念，一个 Page 的大小依
 
 <strong>注意： Page 是 Golang 内存管理与操作系统交互衡量内存容量的基本单元，Golang 内存管理内部本身用来给对象存储内存的基本单元是 Object。</strong>
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-601-boxcnPGiTjYdj2TUD8boESmiy0e.png)
+![](/images/go/figure-45.png)
 
 1. `Size Class`：表示一块内存的所属规格或者刻度
 
@@ -3683,7 +3683,7 @@ Golang 内存管理中的 `Size Class` 是针对 `Object Size` 来划分内存�
 
 另一个 `Span` 为存放不需要 GC 扫描的对象（不包含指针的对象）
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-601-boxcnyct6CyrG8mXpzugEDzgWFb.png)
+![](/images/go/figure-46.png)
 
 ```
 // 标题Title解释：
@@ -3713,7 +3713,7 @@ Golang 内存管理中的 `Size Class` 是针对 `Object Size` 来划分内存�
 
 当其中某个 `Span Class` 的 `MSpan` 已经没有可提供的 `Object` 时，`MCache` 则会向 `MCentral` 申请一个对应的 `MSpan`。
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-601-boxcnhMXjZ7q6GfuMJV95FTb45e.png)
+![](/images/go/figure-47.png)
 
 注：申请大小时是 0 则返回固定地址表示 `nil`。
 
@@ -3723,7 +3723,7 @@ Golang 内存管理中的 `Size Class` 是针对 `Object Size` 来划分内存�
 
 每个 `span class` 存在两个 `span` 链表。
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-601-boxcnGRqiIMenN0MAkTbS0ZKD5f.png)
+![](/images/go/figure-48.png)
 
 <strong>注意：MCentral 是表示一层抽象的概念，实际上每个 Span Class 对应的内存数据结构是一个 mcentral，即在 MCentral 这层数据管理中，实际上有 </strong><strong>Span Class</strong><strong> 个 </strong><strong>mcentral</strong><strong> 小内存管理单元。</strong>
 
@@ -3769,9 +3769,9 @@ full     [2]spanSet // 维护存在非空闲的Span集合
 
 `MCentral` 实际上就是隶属于 `MHeap` 的一部分，从数据结构来看，每个 `Span Class` 对应一个 `MCentral`，而之前在分析 Golang 内存管理中的逻辑分层中，是将这些 MCentral 集合统一归类为 MCentral 层。
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-601-boxcnKTYCoQGn2cLEkq5j0x43dm.png)
+![](/images/go/figure-49.png)
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-601-boxcnj4iMCSNDXwWsYkt7xH2TSb.png)
+![](/images/go/figure-50.png)
 
 #### 分配流程
 
@@ -3781,7 +3781,7 @@ full     [2]spanSet // 维护存在非空闲的Span集合
 
 注：不包含指针，否则进入小对象分配。
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-601-boxcnLNW2YJSn5pHUlSI5H8bf8g.png)
+![](/images/go/figure-51.png)
 
 `MCache` 中对于 `Tiny` 微小对象的申请流程如下：
 
@@ -3792,7 +3792,7 @@ full     [2]spanSet // 维护存在非空闲的Span集合
 
 对于对象在 16B 至 32B 的内存分配，Golang 会采用小对象的分配流程
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-601-boxcnGvazHtGWKmIrVzpNnMMwAc.png)
+![](/images/go/figure-52.png)
 
 1. 根据对象大小找到对齐的 `Size Class` 索引，再根据是否有指针选择不同的 `mspan` 链表分配 `object`
 2. 如果定位的 `Span Class` 中的 `Span` 所有的内存块 `Object` 都被占用，则 `MCache` 会向 `MCentral` 申请一个 `Span`。
@@ -3805,7 +3805,7 @@ full     [2]spanSet // 维护存在非空闲的Span集合
 
 大对象分配流程是协程逻辑层直接向 `MHeap` 申请对象所需要的适当 `Pages`，从而绕过从 `MCaceh` 到 `MCentral` 的繁琐申请内存流程。
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-601-boxcnjvBXq7k53A5RXOPzADar0b.png)
+![](/images/go/figure-53.png)
 
 1. MHeap 根据对象所需的空间计算得到需要多少个 `Page`。
 2. 如果 `Arenas` 中没有 `Heap` 可提供合适的 `Pages` 内存，则向操作系统的虚拟内存申请，且填充至 `Arenas` 中。
@@ -3895,7 +3895,7 @@ Go 语言使用用户态线程 `Goroutine` 作为执行上下文，它的额外�
 
 当 `Goroutine` 调用的函数层级或者局部变量需要的越来越多时，<strong>运行时会创建一个新的栈空间，这些栈空间虽然不连续，但是当前 Goroutine 的多个栈空间会以链表的形式串联起来，运行时会通过指针找到连续的栈片段</strong>：
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-601-boxcnZsxDQItRuSx3wrgrGg9y1g.png)
+![](/images/go/figure-54.png)
 
 一旦申请的栈空间不需要，运行时就会释放。
 
@@ -3955,7 +3955,7 @@ Go 的垃圾收集器从一开始到现在一直在演进，
 - 暂停应用程序的执行, 从根对象出发标记出可达对象。
 - 清除未标记的对象，恢复应用程序的执行。
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-601-boxcnXCxNAU6EdmI6M6maPhWQYe.png)
+![](/images/go/figure-55.png)
 
 ##### <strong>缺点</strong>
 
@@ -3963,7 +3963,7 @@ Go 的垃圾收集器从一开始到现在一直在演进，
 2. 标记需要扫描整个堆
 3. 清除数据会产生碎片
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-601-boxcn1O6qWrcnKftuFshkJJe9ee.png)
+![](/images/go/figure-56.png)
 
 #### Go1.5 三色并发标记清除法
 
@@ -3989,11 +3989,11 @@ Eg：<strong>灰断开白且黑指向白</strong>：导致被引用对象被清�
 
 1. <strong>强三色不变性</strong>：<strong>黑不能指向白</strong>
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-601-boxcnTAxdzmKVSWp5uDzAoOMyNf.png)
+![](/images/go/figure-57.png)
 
 1. <strong>弱三色不变性：黑指向的白必须被灰间接或直接引用</strong>
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-601-boxcn3UQsXM7RNOQg1kC97qHnBZ.png)
+![](/images/go/figure-58.png)
 
 ##### <strong>内存屏障</strong>
 
@@ -4065,19 +4065,19 @@ GC 开始，扫描栈，将所有可达对象标记为黑。
 
 #### 分块
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-601-boxcnYbawNTiZgiKcQFyOWrTFUc.png)
+![](/images/go/figure-59.png)
 
 #### 缓存
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-601-boxcnjK42tfNA5KzB9lB0qO4vkc.png)
+![](/images/go/figure-60.png)
 
 #### 优化
 
 小对象分配过多，分配路径过长
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-601-boxcnI2YzOcKh3t7V6DVW0Bm0gb.png)
+![](/images/go/figure-61.png)
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-601-boxcnmdH0T9HBKSNHpvKax3K4wh.png)
+![](/images/go/figure-62.png)
 
 ## <strong>元编程</strong>
 
@@ -4418,7 +4418,7 @@ MVS 在模块的有向图上运行，由 go.mod 文件 指定。 图中的每个
 
 考虑下图中的示例。主模块需要模块 A 和 模块 B 最低 1.2 版本，A 1.2 和 B 1.2 分别依赖 C 1.3 和 C 1.4， C 1.3 和 C 1.4 都依赖 D 1.2。
 
-![](https://raw.githubusercontent.com/0RAJA/img/main/20230114022830-601-boxcnyeXLSsTTFilQRr56spK7oh.png)
+![](/images/go/figure-63.png)
 
 MVS 访问并加载所有标蓝版本模块的 go.mod 文件。在图上遍历结束时，MVS 返回一个包含粗体版本的构建列表：A 1.2、B 1.2、C 1.4 和 D 1.2。请注意，可以使用更高版本的 B 和 D，但 MVS 不会选择它们，因为不需要它们。
 
