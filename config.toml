@@ -188,9 +188,8 @@ version = "0.4.X"
 defaultTheme = "auto"
 # 公共 git 仓库路径，仅在 enableGitInfo 设为 true 时有效
 gitRepo = "https://github.com/0RAJA/raja-blog"
-# LoveIt 新增 | 0.1.1 哪种哈希函数用来 SRI, 为空时表示不使用 SRI
-# ["sha256", "sha384", "sha512", "md5"]
-fingerprint = ""
+# 生产样式与阅读脚本按内容生成文件名，避免回访时复用上一版静态资源。
+fingerprint = "sha256"
 #  日期格式
 dateFormat = "2006-01-02"
 # 网站标题, 用于 Open Graph 和 Twitter Cards

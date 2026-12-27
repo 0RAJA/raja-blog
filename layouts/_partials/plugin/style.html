@@ -26,7 +26,12 @@
         {{- if .Minify -}}
             {{- $resource = $resource | minify -}}
         {{- end -}}
-        {{- with .Fingerprint -}}
+        {{- /* DoIt's head/link does not pass Fingerprint for the two main stylesheets. */ -}}
+        {{- $fingerprint := .Fingerprint -}}
+        {{- if and hugo.IsProduction (not $fingerprint) -}}
+            {{- $fingerprint = site.Params.fingerprint -}}
+        {{- end -}}
+        {{- with $fingerprint -}}
             {{- $resource = $resource | fingerprint . -}}
             {{- $integrity = $resource.Data.Integrity -}}
         {{- end -}}
