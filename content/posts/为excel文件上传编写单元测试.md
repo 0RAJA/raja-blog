@@ -100,6 +100,8 @@ if __name__ == "__main__":
 
 # 参考
 
+[Django 测试客户端用 `post()` 上传文件](https://docs.djangoproject.com/en/5.2/topics/testing/tools/#django.test.Client.post)
+
 [Django - how to write test for DRF ImageField - Stack Overflow](https://stackoverflow.com/questions/56317854/django-how-to-write-test-for-drf-imagefield)
 
 [how to unit test file upload in django - Stack Overflow](https://stackoverflow.com/questions/11170425/how-to-unit-test-file-upload-in-django)

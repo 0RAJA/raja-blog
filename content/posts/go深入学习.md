@@ -15,7 +15,9 @@ hiddenFromHomePage: false # 私人
 # Go 深入学习
 
 参考<u>《Go 语言设计与实现》</u> <u>《Go 专家编程》</u> 等资料的简单总结
-> 因为之前记录在飞书云文档上,在尝试转换为md的过程中可能出现部分格式问题([转换工具](https://github.com/Wsine/feishu2md)),提供[云文档链接](https://xupt-sta.feishu.cn/docx/BlsVdnzCYoX7KkxY6zec8ZGbnzt)便于查看
+
+> 这份笔记用 [feishu2md](https://github.com/Wsine/feishu2md) 从飞书导出，部分格式可能有出入。可以直接查看[本站 Markdown 版](./index.md)，也可以对照[飞书原稿](https://xupt-sta.feishu.cn/docx/BlsVdnzCYoX7KkxY6zec8ZGbnzt)（可能需要登录和访问权限）。
+
 ## 编译过程
 
 ### 概念

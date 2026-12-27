@@ -153,7 +153,7 @@ zmodule zsh-users/zsh-autosuggestions
 
 [zimfw/zimfw: Zim: Modular, customizable, and blazing fast Zsh framework (github.com)](https://github.com/zimfw/zimfw)
 
-[07 - Zim - Zsh 配置框架與它的插件 - iT 邦幫忙::一起幫忙解決難題，拯救 IT 人的一天 (ithome.com.tw)](https://ithelp.ithome.com.tw/articles/10270581)
+[Zim 模块目录与用法](https://zimfw.sh/docs/modules/) · [Zim - Zsh 配置框架與它的插件（iT 邦幫忙）](https://ithelp.ithome.com.tw/articles/10270581)
 
 # Shell 工具
 

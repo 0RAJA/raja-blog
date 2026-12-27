@@ -30,14 +30,12 @@ slug: move-from-intel-to-apple-chip-1q4are
 
    1. 部分未通过苹果授权的软件无法打开，例如 `Marktext`​​​
 
-      官方解答：`xattr -cr /Applications/MarkText.app`​​​
+      当时在 MarkText 的 issue 里看到的做法是 `xattr -cr /Applications/MarkText.app`。
 
       > [Cannot install MarkText 0.17.0rc2-arm64 on M1 MacBook Air · Issue #2983 · marktext/marktext (github.com)](https://github.com/marktext/marktext/issues/2983)
       >
 
-      更推荐的教程：
-
-      > [最新 ｜ 解决 Mac 安装软件的“已损坏，无法打开。 您应该将它移到废纸篓”问题 - 知乎 (zhihu.com)](https://zhuanlan.zhihu.com/p/135948430)
+      > 遇到“已损坏，无法打开”的提示，先看 [Apple 关于在 Mac 上安全打开 App 的说明](https://support.apple.com/zh-cn/102445)。[当时参考的知乎教程](https://zhuanlan.zhihu.com/p/135948430)可能需要登录。
       >
 
       但是似乎 `xattr`​​ ​还是 x64 的版本，需要更换。`arch -arm64 python3.11 -m pip install xattr --no-cache`​​​
@@ -47,7 +45,7 @@ slug: move-from-intel-to-apple-chip-1q4are
 
       最后使用 `sudo xattr -d com.apple.quarantine /Applications/MarkText.app`​​​ 成功
 
-      ps: 类似的软件都可以这样解决。
+      这里只记录当时处理 MarkText 的经过。其他软件出现类似提示时，应先核实下载来源和文件完整性。
 4. 安装 `python3.6.*`​
 
    > [在 Mac M1 上安装 python 3.6.* - Stack Overflow](https://stackoverflow.com/questions/71862398/install-python-3-6-on-mac-m1)

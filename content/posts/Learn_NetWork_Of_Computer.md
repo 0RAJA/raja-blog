@@ -888,9 +888,9 @@ RPC可以根据好的协议来序列化结构体信息等。
 
 ### Websocket
 
-> https://zhuanlan.zhihu.com/p/407711596
+> [WebSocket 开启握手（RFC 6455 第 4 节）](https://www.rfc-editor.org/rfc/rfc6455.html#section-4)
 >
-> https://www.infoq.cn/article/deep-in-websocket-protocol/
+> [InfoQ 协议详解](https://www.infoq.cn/article/deep-in-websocket-protocol/) · [知乎原文](https://zhuanlan.zhihu.com/p/407711596)（可能需要登录）
 
 WebSocket 协议主要为了解决基于 HTTP/1.x 的 Web 应用无法实现服务端向客户端主动推送的问题，为了兼容现有的设施，WebSocket 协议使用与 HTTP 协议相同的端口，并使用 HTTP Upgrade 机制来进行 WebSocket 握手，当握手完成之后，通信双方便可以按照 WebSocket 协议的方式进行交互
 
