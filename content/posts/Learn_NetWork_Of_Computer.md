@@ -83,7 +83,7 @@ TCP/IP 四层模型： 应用层、运输层、网络层、网络接口层
 
 #### Socket
 
-	是应用程序中的编程接口API，是对传输层的抽象封装，可以更方便地调用TCP/IP协议的功能。
+是应用程序中的编程接口API，是对传输层的抽象封装，可以更方便地调用TCP/IP协议的功能。
 
 ![基于 TCP 协议的客户端和服务器工作](https://raw.githubusercontent.com/0RAJA/img/main/20230426002929-410-format,png-20230426002928817.png)
 
@@ -1326,7 +1326,7 @@ SYN攻击：一直发送不同`IP+端口`的`SYN`请求来打满`SYN`队列。
 
 ###### 第一次
 
-客户端打算断开连接，发送`FIN=1`的报文，之后处于`FIN_WAIT_1`状态**（客户端不发送消息但仍然可以接收数据。）**
+客户端打算断开连接，发送`FIN=1`的报文，之后处于`FIN_WAIT_1`状态（**客户端不发送消息但仍然可以接收数据**。）
 
 > 第一次挥手丢失怎么办？
 
@@ -1336,7 +1336,7 @@ SYN攻击：一直发送不同`IP+端口`的`SYN`请求来打满`SYN`队列。
 
 ###### 第二次
 
-服务端收到`FIN`，向客户端回复`ACK`报文，然后进入`CLOSE_WAIT`状态**（服务端仍可以发送数据）**
+服务端收到`FIN`，向客户端回复`ACK`报文，然后进入`CLOSE_WAIT`状态（**服务端仍可以发送数据**）
 
 客户端接收到`ACK`，进入`FIN_WAIT_2`状态。
 
@@ -1447,7 +1447,7 @@ SYN攻击：一直发送不同`IP+端口`的`SYN`请求来打满`SYN`队列。
 
 #### 客户端崩溃
 
-![web 服务的 心跳机制](https://img-blog.csdnimg.cn/img_convert/2d872f947dedd24800a1867dc4f8b9ce.png)
+<img src="https://img-blog.csdnimg.cn/img_convert/2d872f947dedd24800a1867dc4f8b9ce.png" alt="Web 服务心跳和超时断开流程" loading="lazy" referrerpolicy="no-referrer">
 
 TCP存在心跳来监听
 
@@ -1846,7 +1846,7 @@ IP 地址分类成了 5 种类型，分别是 A 类、B 类、C 类、D 类、E 
 
 ![单播、广播、多播通信](https://raw.githubusercontent.com/0RAJA/img/main/20230426000559-551-13.jpg)
 
-**无分类地址 CIDR
+**无分类地址 CIDR**
 
 表示形式 `a.b.c.d/x`，其中 `/x` 表示前 x 位属于**网络号**， x 的范围是 `0 ~ 32`，后面是**主机号**。
 
@@ -1925,7 +1925,7 @@ IPv6 相比 IPv4 的首部改进：
 
 **DHCP**
 
-![DHCP 工作流程](https://cdn.xiaolincoding.com/gh/xiaolincoder/ImageHost/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/IP/36.jpg)**
+![DHCP 工作流程](https://cdn.xiaolincoding.com/gh/xiaolincoder/ImageHost/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/IP/36.jpg)
 
 - 客户端首先发起 **DHCP 发现报文（DHCP DISCOVER）** 的 IP 数据报，由于客户端没有 IP 地址，也不知道 DHCP 服务器的地址，所以使用的是 UDP **广播**通信，其使用的广播目的地址是 255.255.255.255（端口 67） 并且使用 0.0.0.0（端口 68） 作为源 IP 地址。DHCP 客户端将该 IP 数据报传递给链路层，链路层然后将帧广播到所有的网络中设备。
 - DHCP 服务器收到 DHCP 发现报文时，用 **DHCP 提供报文（DHCP OFFER）** 向客户端做出响应。该报文仍然使用 IP 广播地址 255.255.255.255，该报文信息携带服务器提供可租约的 IP 地址、子网掩码、默认网关、DNS 服务器以及 **IP 地址租用期**。
@@ -2112,13 +2112,13 @@ ICMP 报⽂是封装在 IP 包⾥⾯，它⼯作在⽹络层，是 IP 协议的�
 
 ##### 目标不可达 - 3
 
-IP 路由器⽆法将 IP 数据包发送给⽬标地址时，会给发送端主机返回⼀个**⽬标不可达**的 ICMP 消息，并在这个消息中显示不可达的具体原因，原因记录在 ICMP 包头的**代码字段**。
+IP 路由器⽆法将 IP 数据包发送给⽬标地址时，会给发送端主机返回⼀个**目标不可达**的 ICMP 消息，并在这个消息中显示不可达的具体原因，原因记录在 ICMP 包头的**代码字段**。
 
 ![image-20220115152256195](https://raja-img.oss-cn-hangzhou.aliyuncs.com/img/image-20220115152256195.png)
 
 1.   网络不可达 - 0 
 
-     IP 地址是分为⽹络号和主机号的，所以当路由器中的路由器表匹配不到接收⽅ IP 的⽹络号，就通过 ICMP 协议以**⽹络不可达**的原因告知主机
+     IP 地址是分为⽹络号和主机号的，所以当路由器中的路由器表匹配不到接收⽅ IP 的⽹络号，就通过 ICMP 协议以**网络不可达**的原因告知主机
 
 2.   主机不可达 - 1
 

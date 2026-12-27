@@ -61,6 +61,16 @@ DDIA 的文件对应关系为：
 
 只纳入公开版本及其必要资源，资源路径应能在发布目录下解析。离线下载应保留阅读交互，不携带读者的个人笔记和自评；这些数据在浏览器本地保存，通过独立备份文件迁移。
 
+## 图片与附件
+
+从思源、Typora 等工具导出时，逐张核对文章引用和公开范围。编辑器的本机服务只能在作者设备上访问，Hugo 不会自动复制这些 URL 对应的附件。调试地址、配置项和小程序口令用行内代码展示。
+
+正文原图可放到 `assets/images/<主题>/`，文件名用小写字母和连字符。Markdown 使用站点根路径，例如 `![二叉树的层数与节点](/images/algorithms/binary-tree.png)`。DoIt 会读取尺寸并发布被引用的图片。直接写在 HTML、独立手册或下载链接里的文件放在 `static/`，引用时省去 `static` 前缀。文件名大小写要完全一致。
+
+保留可用的公开 HTTPS 图床。遇到异常时，在文章中检查实际加载和原图，区分防盗链、登录要求、临时超时和文件缺失。需要转存时核对原图，保留动画和出处。正文中没有链接的图片可在新标签页查看原图。
+
+多图游记可用 DoIt 的 `image` 短代码传入原图的 `width` 和 `height`，让浏览器在加载前预留空间。设置 `linked=false` 可沿用本站的原图链接行为。示例见[日本游记](../content/posts/日本之行（2024.4.26-5.2）.md)。
+
 ## 字体、字号与颜色
 
 样式统一在 [`assets/css/_blog.scss`](../assets/css/_blog.scss) 中维护。页面标题、导航和正文继承 `--blog-font-family`，代码保留等宽字体。
@@ -106,6 +116,8 @@ DDIA 的文件对应关系为：
 | [`layouts/_partials/navigation/menu.html`](../layouts/_partials/navigation/menu.html) | 统一渲染桌面与手机分组导航 |
 | [`assets/js/navigation.js`](../assets/js/navigation.js) | 菜单关闭与焦点交互 |
 | [`assets/js/reading.js`](../assets/js/reading.js) | 文章目录与阅读布局 |
+| [`assets/js/sw.js`](../assets/js/sw.js) | 同源页面导航断网时的提示页，保留服务器返回的 HTTP 状态 |
+| [`scripts/check-site.mjs`](../scripts/check-site.mjs) | 离线检查构建后的资源、站内链接与锚点 |
 | [`assets/css/site.scss`](../assets/css/site.scss) | 加载主题和站点样式 |
 | [`assets/css/_blog.scss`](../assets/css/_blog.scss) | 排版变量、颜色和布局样式 |
 
@@ -130,6 +142,10 @@ Hugo、主题和 npm 依赖按仓库锁定版本维护。升级时同步检查�
 ```bash
 make check
 ```
+
+`make check` 和 `npm run check` 在 Hugo 构建后检查 HTML、CSS、站点图标、搜索脚本和索引链接。遇到本机地址、HTTP 子资源、缺失的站内文件或锚点时返回失败。外部服务可用性单独验证，不阻塞发布。修改检查规则后运行 `node --test scripts/check-site.test.mjs`。
+
+移动文章或删除资源后，旧的 `public/` 可能掩盖断链。可用 `node scripts/hugo.mjs --panicOnWarning -d <新目录>` 生成一份干净的构建，再用 `node scripts/check-site.mjs <新目录>` 检查。项目内的临时构建目录放在 `.tools/` 下。
 
 根据改动范围实际点击相关页面，验证以下行为：
 

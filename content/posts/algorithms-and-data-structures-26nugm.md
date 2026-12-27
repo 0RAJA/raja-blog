@@ -148,9 +148,9 @@ for(i=1; i<=n; ++i)
 
 这段代码中，第一行 new 了一个数组出来，这个数据占用的大小为 n，
 
-# [常见数据结构及算法](https://hunterhug.gitlab.io/goa.c/#/algorithm/README?id=%e5%b8%b8%e8%a7%81%e6%95%b0%e6%8d%ae%e7%bb%93%e6%9e%84%e5%8f%8a%e7%ae%97%e6%b3%95)
+# [常见数据结构及算法](https://github.com/hunterhug/goa.c/blob/master/algorithm/README.md)
 
-## [链表](https://hunterhug.gitlab.io/goa.c/#/algorithm/link?id=%e9%93%be%e8%a1%a8)
+## [链表](https://github.com/hunterhug/goa.c/blob/master/algorithm/link.md)
 
 > 链表由一个个数据节点组成的，它是一个递归结构，要么它是空的，要么它存在一个指向另外一个数据节点的引用。
 
@@ -365,7 +365,7 @@ func (s *Set) List() (list []interface{}) {
 
 下图就是一棵树，并且是一颗二叉树。
 
-![](https://127.0.0.1:57868/assets/network-asset-asynccode-20260423131308-7jk292p.png)
+![二叉树的根节点、子节点、叶子节点与层数、高度和深度](/images/algorithms/binary-tree.png)
 
 如上图所示，通过上面这张图说明一下树中的常用概念：
 
@@ -392,7 +392,7 @@ func (s *Set) List() (list []interface{}) {
 
 一个二叉树，如果每一个层的结点数都达到最大值，则这个二叉树就是 满二叉树。也就是说，如果一个二叉树的层数为 K，且结点总数是(2\^k) -1 ，则它就是 满二叉树。如下图所示：
 
-![](https://127.0.0.1:57868/assets/network-asset-asynccode-20260423131308-s6eyizm.png)
+![三层满二叉树的七个节点](/images/algorithms/perfect-tree.png)
 
 #### 完全二叉树
 
@@ -400,7 +400,7 @@ func (s *Set) List() (list []interface{}) {
 
 大家可以想象为一棵树从根结点开始扩展，扩展完左子节点才能开始扩展右子节点，每扩展完一层，才能继续扩展下一层。如下图所示：
 
-![](https://127.0.0.1:57868/assets/network-asset-asynccode-20260423131308-w1feucl.png)
+![完全二叉树的最后一层从左向右排列](/images/algorithms/complete-tree.png)
 
 #### 平衡二叉树
 
@@ -440,7 +440,7 @@ func BubbleSort(list []int, cmp func(i, j int) bool) {
 
 `O(n^2)`
 
-![](https://127.0.0.1:57868/assets/network-asset-asynccode-20260423131309-7ycfycu.gif)
+![选择排序逐轮选出最小元素的动画](/images/algorithms/selection-sort.gif)
 
 每次扫描数列找出最小的数，然后与第一个数交换，然后排除第一个数，从第二个数开始重复这个操作，这种排序叫做简单选择排序。
 
@@ -613,7 +613,7 @@ T(n) = 2*T(n/2) + n/2
 
 **自顶向下排序**
 
-![](https://127.0.0.1:57868/assets/network-asset-asynccode-20260423131309-zb64qar.png)
+![归并排序自顶向下拆分数组，再合并有序子数组](/images/algorithms/merge-sort.png)
 
 ```Go
 // MergeSort 归并排序 nlogn
@@ -778,8 +778,8 @@ func QSort(array []int, low, high int, cmp func(a, b int) bool) {
    >
 
 ```Go
-const MaxSize ​= 1000
-const MaxData ​= math.MaxInt64 ​// 哨兵节点
+const MaxSize = 1000
+const MaxData = math.MaxInt64 // 哨兵节点
 
 // Heap 一个最大堆，一棵完全二叉树
 // 最大堆要求节点元素都不小于其左右孩子
@@ -796,7 +796,7 @@ type Heap struct {
 // NewHeap 初始化一个空堆,创建哨兵
 func NewHeap(cap int) *Heap {
    maxCap := MaxSize
-​   ​if cap > 0 && cap < maxCap {
+   if cap > 0 && cap < maxCap {
       maxCap = cap
    }
    return &Heap{
@@ -914,46 +914,46 @@ func adjustHeap(ans []int, i, length int) {
 ```
 
 ```Go
-package​ main
+package main
 
-import​ ​"fmt"
+import "fmt"
 
-func​ ​buildHeap(nums []int)​ {
-​   NLen := ​len(nums)
-​   ​for​ i := NLen / ​2; i >= ​0; i-- {
-​      adjustSort(nums, i, NLen)
-​   }
+func buildHeap(nums []int) {
+   NLen := len(nums)
+   for i := NLen / 2; i >= 0; i-- {
+      adjustSort(nums, i, NLen)
+   }
 }
 
-func​ ​adjustSort(nums []int, i, heapSize ​int)​ {
-​   l, r, maxn := ​2*i+1, ​2*i+2, i
-​   ​if​ l < heapSize && nums[l] > nums[maxn] {
-​      maxn = l
-​   }
-​   ​if​ r < heapSize && nums[r] > nums[maxn] {
-​      maxn = r
-​   }
-​   ​if​ maxn != i {
-​      nums[i], nums[maxn] = nums[maxn], nums[i]
-​      adjustSort(nums, maxn, heapSize)
-​   }
+func adjustSort(nums []int, i, heapSize int) {
+   l, r, maxn := 2*i+1, 2*i+2, i
+   if l < heapSize && nums[l] > nums[maxn] {
+      maxn = l
+   }
+   if r < heapSize && nums[r] > nums[maxn] {
+      maxn = r
+   }
+   if maxn != i {
+      nums[i], nums[maxn] = nums[maxn], nums[i]
+      adjustSort(nums, maxn, heapSize)
+   }
 }
 
-func​ ​heapSort(nums []int)​ {
-​   buildHeap(nums)
-​   NLen := ​len(nums)
-​   ​for​ i := NLen - ​1; i > ​0; i-- {
-​      nums[0], nums[i] = nums[i], nums[0]
-​      adjustSort(nums, ​0, i)
-​   }
+func heapSort(nums []int) {
+   buildHeap(nums)
+   NLen := len(nums)
+   for i := NLen - 1; i > 0; i-- {
+      nums[0], nums[i] = nums[i], nums[0]
+      adjustSort(nums, 0, i)
+   }
 }
-func​ ​main()​ {
-​   nums := []int{2, ​3, ​4, ​12, ​4, ​3, ​62, ​1}
-​   heapSort(nums)
+func main() {
+   nums := []int{2, 3, 4, 12, 4, 3, 62, 1}
+   heapSort(nums)
 
-​   ​for​ _, num := ​range​ nums {
-​      fmt.Println(num)
-​   }
+   for _, num := range nums {
+      fmt.Println(num)
+   }
 }
 ```
 
@@ -1107,7 +1107,7 @@ func main() {
 5. 创建结果数组 `R`，长度和原始数组一样。
 6. 从后向前遍历原始数组 `A`​ 中的元素 `A[i]`​，使用 `A[i]`​ 减去最小值 `min`​ 作为索引，在计数数组 `C`​ 中找到对应的值 `C[A[i]-min]`​，`C[A[i]-min]-1`​ 就是 `A[i]`​ 在结果数组 `R`​ 中的位置，做完上述这些操作，将 `count[A[i]-min]` 减小 1。
 
-![](https://127.0.0.1:57868/assets/network-asset-asynccode-20260423131309-ndtaamt.gif)
+![计数排序过程动画](/images/algorithms/counting-sort.gif)
 
 ### 桶排序
 
@@ -1120,7 +1120,7 @@ func main() {
 3. 对每个非空的桶进行排序，可以使用其它排序方法，也可以递归使用桶排序；
 4. 从非空桶里把排好序的数据拼接起来。
 
-![](https://127.0.0.1:57868/assets/network-asset-asynccode-20260423131309-nyqin5z.gif)
+![桶排序过程动画](/images/algorithms/bucket-sort.gif)
 
 ### 基数排序
 
@@ -1134,7 +1134,7 @@ func main() {
 4. 将 `radix` 依次赋值给原数组；
 5. 重复 2\~4 步骤 `N` 次
 
-![](https://127.0.0.1:57868/assets/network-asset-asynccode-20260423131309-uoptyt4.gif)
+![基数排序过程动画](/images/algorithms/radix-sort.gif)
 
 ### 为什么很多内置库使用快排？
 
@@ -1155,12 +1155,12 @@ func main() {
 
 ### 跳表
 
-![](https://127.0.0.1:57868/assets/network-asset-asynccode-20260423131312-wm5exfg.png)
+![跳表的多层索引与节点指针](/images/algorithms/skip-list.png)
 
 ```Go
 const (
    MaxLevel    = 18         // 最大层数
-   Probability = 1 / math.E​ ​// 每一个节点是否可以向上的概率基数
+   Probability = 1 / math.E // 每一个节点是否可以向上的概率基数
 )
 
 type (
@@ -1265,7 +1265,7 @@ func (sList *SkipList) Delete(key Comparable) {
 
 // 对每一层进行概率评估
 func (sList *SkipList) randomLevel() int {
-   n := float64(sList.randSource.Int63()) / math.MaxInt64 ​// 随机概率
+   n := float64(sList.randSource.Int63()) / math.MaxInt64 // 随机概率
    level := 1                                             // 第1层始终有索引
    for level < sList.maxLevel && n < sList.probTable[level-1] {
       level++

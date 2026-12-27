@@ -26,7 +26,7 @@ isCJKLanguage: true
 
 > Redis 是什么
 
-**Redis** 是一个使用 [ANSI C](https://zh.wikipedia.org/wiki/ANSI_C) 编写的[开源](https://zh.wikipedia.org/wiki/开源)、支持[网络](https://zh.wikipedia.org/wiki/电脑网络)、基于[内存](https://zh.wikipedia.org/wiki/内存)、[分布式](https://zh.wikipedia.org/wiki/分布式缓存)、可选[持久性](https://zh.wikipedia.org/w/index.php?title=持久性_(数据库)&action=edit&redlink=1)的[键值对存储数据库](https://zh.wikipedia.org/wiki/键值-值数据库)。
+**Redis** 是一个使用 [ANSI C](https://zh.wikipedia.org/wiki/ANSI_C) 编写的[开源](https://zh.wikipedia.org/wiki/开源)、支持[网络](https://zh.wikipedia.org/wiki/电脑网络)、基于[内存](https://zh.wikipedia.org/wiki/内存)、[分布式](https://zh.wikipedia.org/wiki/分布式缓存)、可选[持久性](#redis-持久化)的[键值对存储数据库](https://zh.wikipedia.org/wiki/键值-值数据库)。
 
 > Redis 能做什么
 
@@ -749,11 +749,11 @@ Redis 集群是 Redis 提供的分布式数据库方案，集群通过分片( sh
 
 > 为什么需要 Redis 集群呢?
 >
->     主从复制和哨兵模式只会有一个主服务器( master )。主从复制，只会有一个 master ，可以有多个 slave。而哨兵模式是在主从复制的基础上，发现 master 挂掉，会自动的将其中一个 salve 升级成 master 。但是最终结果还是只有一个 master。所以如果系统很大，对 Redis 写操作的压力就会很大，所以才出现的集群的模式。集群模式可以有多个 master 。
+> 主从复制和哨兵模式只会有一个主服务器( master )。主从复制，只会有一个 master ，可以有多个 slave。而哨兵模式是在主从复制的基础上，发现 master 挂掉，会自动的将其中一个 salve 升级成 master 。但是最终结果还是只有一个 master。所以如果系统很大，对 Redis 写操作的压力就会很大，所以才出现的集群的模式。集群模式可以有多个 master 。
 
 集群模式图:
 
-![image-20211211192314909](https://gitee.com/ORaja/picture/raw/master/img/image-20211211192314909.png)
+![Redis 集群中主从节点与哨兵的关系](https://raja-img.oss-cn-hangzhou.aliyuncs.com/img/image-20211211192314909.png)
 
 > 总结: 集群就是多个 master 之间数据同步,单个 master 存在主从复制的哨兵模式
 
@@ -814,7 +814,7 @@ Redis 集群是 Redis 提供的分布式数据库方案，集群通过分片( sh
 
    连接后的状态如下:
 
-   ![image-20211211202254403](https://gitee.com/ORaja/picture/raw/master/img/image-20211211202254403.png)
+   ![连接后各集群节点的状态](https://raja-img.oss-cn-hangzhou.aliyuncs.com/img/image-20211211202254403.png)
 4. 卡槽分配
 
    Redis 集群是通过分片的方式来保存数据库中的键值对的，集群整个数据库被分成 16384 个槽（slot）。也就是说所有数据的 key 都会映射到对应的 slot 中。只有当数据库中 16384 个槽都在节点上有分派，集群才会上线，否则集群的状态就是 fail。
@@ -921,7 +921,7 @@ Redis 集群是 Redis 提供的分布式数据库方案，集群通过分片( sh
 
    ### 集群操作
 
-   ![image-20211211212101731](https://gitee.com/ORaja/picture/raw/master/img/image-20211211212101731.png)
+   ![SET 返回 MOVED 和目标节点地址](https://raja-img.oss-cn-hangzhou.aliyuncs.com/img/image-20211211212101731.png)
 
    可以看到，进行槽指派之后是可以进行正常的操作的，这里的 `set k1 v1` 提示我移动到 `7965` 端口执行。因为 `k1` 对应的卡槽为 `12706`.
 
@@ -929,7 +929,7 @@ Redis 集群是 Redis 提供的分布式数据库方案，集群通过分片( sh
    >
    > 这样启动后进行操作会自动切换到对应端口后,再保存数据
    >
-   > ![image-20211211212615039](https://gitee.com/ORaja/picture/raw/master/img/image-20211211212615039.png)
+   > ![redis-cli 的集群模式自动重定向请求](https://raja-img.oss-cn-hangzhou.aliyuncs.com/img/image-20211211212615039.png)
    >
 
    ### 配置主从
@@ -951,7 +951,7 @@ Redis 集群是 Redis 提供的分布式数据库方案，集群通过分片( sh
       ```
    2. 查找主节点的 nodesId
 
-      ![image-20211211213812855](https://gitee.com/ORaja/picture/raw/master/img/image-20211211213812855.png)
+      ![配置主从前查询集群节点 ID](https://raja-img.oss-cn-hangzhou.aliyuncs.com/img/image-20211211213812855.png)
    3. 将从节点和主节点关联起来。
 
       ```
@@ -980,7 +980,7 @@ Redis 集群是 Redis 提供的分布式数据库方案，集群通过分片( sh
 
    再次查看节点信息
 
-   ![image-20211211214843623](https://gitee.com/ORaja/picture/raw/master/img/image-20211211214843623.png)
+   ![配置后各从节点与主节点的对应关系](https://raja-img.oss-cn-hangzhou.aliyuncs.com/img/image-20211211214843623.png)
 
    > 测试(断开节点)
    >
@@ -1028,7 +1028,7 @@ Redis 集群是 Redis 提供的分布式数据库方案，集群通过分片( sh
    >
    >    特别提醒，这里的 IP 用主机的 IP，如果使用 127.0.0.1 的话，在我们代码中访问会出错，我也是在项目中使用的时候碰到的
    >
-   >    ![image-20211211220339766](https://gitee.com/ORaja/picture/raw/master/img/image-20211211220339766.png)
+   >    ![redis-trib.rb 创建集群的输出](https://raja-img.oss-cn-hangzhou.aliyuncs.com/img/image-20211211220339766.png)
    >
    > 上面就已经搭建好集群了
    >
@@ -1147,7 +1147,7 @@ repl_backlog_histlen:98
 
 #### 主从复制原理
 
-[原文链接](https://cloud.tencent.com/developer/article/1594111)
+参考 [Redis 官方复制文档](https://redis.io/docs/latest/manual/replication/)。原文地址已失效，保留出处 `https://cloud.tencent.com/developer/article/1594111`。
 
 ```
 # 当启动一个一主两从的主从复制样例后 查看master
@@ -1300,7 +1300,7 @@ SLAVEOF no one # 自己成为主机
 >    2. `timeout` 是一个毫秒值，表示：如果这台 sentinel 超过 `timeout` 这个时间都无法连通 master 包括 slave（slave 不需要客观下线，因为不需要故障转移）的话，就会主观认为该 master 已经下线（实际下线需要客观下线的判断通过才会下线）
 > 4. 一些参数说明:
 >
->    ![image-20211211155803177](https://gitee.com/ORaja/picture/raw/master/img/image-20211211155803177.png)
+>    ![哨兵配置参数说明](https://raja-img.oss-cn-hangzhou.aliyuncs.com/img/image-20211211155803177.png)
 > 5. 启动哨兵
 >
 >    ```
@@ -1309,11 +1309,11 @@ SLAVEOF no one # 自己成为主机
 >
 >    监听一主二从
 >
->    ![image-20211211174140026](https://gitee.com/ORaja/picture/raw/master/img/image-20211211174140026.png)
+>    ![哨兵启动并监听一主两从](https://raja-img.oss-cn-hangzhou.aliyuncs.com/img/image-20211211174140026.png)
 >
 >    当主节点断开,通过选举出一个新节点座位主节点.之前的主节点也会称为子节点.
 >
->    ![image-20211211174431837](https://gitee.com/ORaja/picture/raw/master/img/image-20211211174431837.png)
+>    ![哨兵切换主节点的日志](https://raja-img.oss-cn-hangzhou.aliyuncs.com/img/image-20211211174431837.png)
 
 > 总结: 哨兵模式是主从复制的升级,但配置文件很难配
 

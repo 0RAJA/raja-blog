@@ -4300,12 +4300,10 @@ GOPROXY 的默认值是：`https://proxy.golang.org,direct`
 
 `proxy.golang.org` 国内访问不了,需要设置国内的代理.
 
-- 阿里云
-- <u>[https://mirrors.aliyun.com/goproxy/](https://mirrors.aliyun.com/goproxy/)</u>
-- 七牛云
-- <u>https://goproxy.cn,direct</u>
+- 阿里云：`https://mirrors.aliyun.com/goproxy/`
+- 七牛云：`https://goproxy.cn,direct`
 
-eg：`$ go env -w GOPROXY=``https://goproxy.cn``,direct`
+eg：`$ go env -w GOPROXY=https://goproxy.cn,direct`
 
 GOPROXY 的值是一个以英文逗号 `,` 分割的 Go 模块代理列表，允许设置多个模块代理，假设你不想使用，也可以将其设置为 “off” ，这将会禁止 Go 在后续操作中使用任何 Go 模块代理。
 

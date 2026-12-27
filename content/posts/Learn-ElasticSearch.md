@@ -94,8 +94,8 @@ GET _analyze
 
 ## 基础配置
 
-- [cluster.name](http://cluster.name/)：集群名称，节点根据集群名称确定是否是同一个集群。默认名称为 elasticsearch，但应将其更改为描述集群用途的适当名称。不要在不同的环境中重用相同的集群名称。否则，节点可能会加入错误的集群
-- [node.name](http://node.name/)：节点名称，集群内唯一，默认为主机名。，但可以在配置文件中显式配置
+- `cluster.name`：集群名称，节点根据集群名称确定是否是同一个集群。默认名称为 elasticsearch，但应将其更改为描述集群用途的适当名称。不要在不同的环境中重用相同的集群名称。否则，节点可能会加入错误的集群
+- `node.name`：节点名称，集群内唯一，默认为主机名。，但可以在配置文件中显式配置
 - network.host： 节点对外提供服务的地址以及集群内通信的 ip 地址，例如 127.0.0.1 和 [::1]。
 - http.port：对外提供服务的端口号，默认 9200
 - transport.port：节点通信端口号，默认 9300
@@ -180,7 +180,7 @@ GET _analyze
    索引表述的含义等价于 MySQL 中的表（仅针对 ES 7.x 以后版本），注意这里只是类比去理解，索引并不等于表。
 2. 索引的组成部分
 
-   - alias：即 索引别名,戳：**[ES 中索引别名（alias）的到底有什么用](http://www.elastic.org.cn/archives/alias)**
+   - alias：即 索引别名,戳：**[ES 中索引别名（alias）的到底有什么用](https://www.elastic.org.cn/archives/alias)**
    - settings：索引设置，常见设置如分片和副本的数量等。
    - mapping：即映射，定义了索引中包含哪些字段，以及字段的类型、长度、分词器等。
 3. 拓展知识
@@ -359,7 +359,7 @@ ES 是自动发现的，即零配置，开箱即用，无需任何网络配置�
   }
   ```
 
-* `_cluster/health/ ​`​​：检查集群状态
+* `_cluster/health/`：检查集群状态
 
 #### 索引未分配的原因
 
@@ -417,7 +417,7 @@ GET /_search
 
 * size：单次查询多少条文档，默认为 10
 * from：起始文档偏移量。需要为非负数，默认为 0
-* **timeout：**指定等待每个分片响应的时间段。如果在超时到期之前未收到响应，则请求失败并返回错误。默认为无超时。
+* **timeout**：指定等待每个分片响应的时间段。如果在超时到期之前未收到响应，则请求失败并返回错误。默认为无超时。
 
 ### Index API
 
@@ -468,13 +468,13 @@ GET /_search
 
    **重要的动态配置**
 
-   * **index.number_of_replicas：**每个主分片的副本数。默认为 1，允许配置为 0。
-   * **index.refresh_interval：**执行刷新操作的频率，默认为 1s. 可以设置 -1 为禁用刷新。
+   * **index.number_of_replicas**：每个主分片的副本数。默认为 1，允许配置为 0。
+   * **index.refresh_interval**：执行刷新操作的频率，默认为 1s. 可以设置 -1 为禁用刷新。
    * **index.max_result_window： ​**​`from + size` ​搜索此索引 的最大值。默认为 **10000**.
 
      搜索请求占用堆内存和时间 from + size，这限制了内存。请参阅 Scroll 或 Search After 以获得更有效的替代方法。
 
-     **推荐阅读**：[增大 max_result_window 是错的，ES 只能查询前 10000 条数据的正确解决方案](http://www.elastic.org.cn/archives/maxresultwindow)
+     **推荐阅读**：[增大 max_result_window 是错的，ES 只能查询前 10000 条数据的正确解决方案](https://www.elastic.org.cn/archives/maxresultwindow)
 
 #### 创建索引
 
@@ -946,7 +946,7 @@ POST /<index>/_update/<_id>
    }
    ```
 
-   **注意：**并非所有字段参数都可以修改。
+   **注意**：并非所有字段参数都可以修改。
 
    * **字段类型**不可修改
 
@@ -1027,7 +1027,7 @@ POST /<index>/_update/<_id>
 
 * **text** ★：文本数据类型，用于全文检索。
 * **annotated-text：**
-* **completion** ★**：**自动补全
+* **completion** ★：自动补全
 * **search_as_you_type：**
 * **token_count：**
 
@@ -1058,12 +1058,12 @@ POST /<index>/_update/<_id>
 |copy_to|该参数允许将多个字段的值复制到组字段中，然后可以将其作为单个字段进行查询<br /><br />|
 |**doc_values** ★|为了提升排序和聚合效率，默认 true，如果确定不需要对字段进行排序或聚合，也不需要通过脚本访问字段值，则可以禁用 doc 值以节省磁盘空间（不支持 text 和 annotated_text）在 `开源社区 ES 8.x:进阶篇 - 深入聚合原理` ​章节中会深入讲解|
 |dynamic ★|控制是否可以动态添加新字段<br />支持以下四个选项：<br />**true**：（默认）允许动态映射<br />**false**：忽略新字段。这些字段不会被索引或搜索，但仍会出现在_source 返回的命中字段中。这些字段不会添加到映射中，必须显式添加新字段。<br />**runtime**：新字段作为运行时字段添加到索引中，这些字段没有索引，是_source 在查询时加载的。<br />**strict**：如果检测到新字段，则会抛出异常并拒绝文档。必须将新字段显式添加到映射中。<br />|
-|eager_global_ordinals|(ES8)用于聚合的字段上，优化聚合性能。例如：<br />![在这里插入图片描述](https://img-blog.csdnimg.cn/f1ba4244066048759a9293b461ec3fc0.jpeg#pic_center)<br />|
+|eager_global_ordinals|(ES8)用于聚合的字段上，优化聚合性能。例如：<br /><img src="https://img-blog.csdnimg.cn/f1ba4244066048759a9293b461ec3fc0.jpeg" alt="为 tags 字段开启 eager_global_ordinals" loading="lazy" referrerpolicy="no-referrer"><br />|
 ||<br />|
-|enabled|是否创建倒排索引，可以对字段操作，也可以对索引操作，如果不创建索引，让然可以检索并在_source 元数据中展示，谨慎使用，该状态无法修改。<br />![在这里插入图片描述](https://img-blog.csdnimg.cn/dc4f2cf9631d41458fe5f2548597c4de.jpeg#pic_center)<br />如果是对某个字段指定,则字段类型必须为 object<br />![image](https://raw.githubusercontent.com/0RAJA/img/main/20230420012033-325-image-20230417203619-inkcebg.png)<br />|
+|enabled|是否创建倒排索引，可以对字段操作，也可以对索引操作，如果不创建索引，让然可以检索并在_source 元数据中展示，谨慎使用，该状态无法修改。<br /><img src="https://img-blog.csdnimg.cn/dc4f2cf9631d41458fe5f2548597c4de.jpeg" alt="设置 enabled 为 false 的索引映射" loading="lazy" referrerpolicy="no-referrer"><br />如果是对某个字段指定,则字段类型必须为 object<br />![image](https://raw.githubusercontent.com/0RAJA/img/main/20230420012033-325-image-20230417203619-inkcebg.png)<br />|
 |**fielddata** ★|**查询时内存数据结构，在首次用当前字段聚合、排序或者在脚本中使用时，需要字段为 fielddata 数据结构，并且创建倒排索引保存到堆中**|
 |**fields** ★|**给 field 创建多字段，用于不同目的（全文检索或者聚合分析排序）**|
-|**format** ★|用于格式化代码，日期类型,时间类型<br />![在这里插入图片描述](https://img-blog.csdnimg.cn/804ce8c65e0547248551068579b6d803.jpeg#pic_center)[在这里插入图片描述](https://img-blog.csdnimg.cn/804ce8c65e0547248551068579b6d803.jpeg#pic_center)<br />|
+|**format** ★|用于格式化代码，日期类型,时间类型<br /><img src="https://img-blog.csdnimg.cn/804ce8c65e0547248551068579b6d803.jpeg" alt="使用 yyyy-MM-dd 指定日期格式" loading="lazy" referrerpolicy="no-referrer"><br />|
 |**ignore_above** ★|超过长度将被忽略,不存储<br />![image](https://raw.githubusercontent.com/0RAJA/img/main/20230420012033-325-image-20230417210521-og0grvr.png) <br />|
 |ignore_malformed|忽略类型错误|
 |index_options|控制将哪些信息添加到反向索引中以进行搜索和突出显示。仅用于 text 字段|

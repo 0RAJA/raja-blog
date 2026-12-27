@@ -19,7 +19,8 @@
         {{- end -}}
         {{- with .ToCSS -}}
             {{- /* Compile upstream SCSS with Dart Sass without changing the submodule. */ -}}
-            {{- $options := . | merge (dict "outputStyle" "compressed" "transpiler" "dartsass" "includePaths" (slice "themes/DoIt/assets/css") "silenceDependencyDeprecations" true) -}}
+            {{- /* Sass source maps contain absolute paths on the build machine. */ -}}
+            {{- $options := merge . (dict "outputStyle" "compressed" "transpiler" "dartsass" "includePaths" (slice "themes/DoIt/assets/css") "silenceDependencyDeprecations" true "enableSourceMap" (not hugo.IsProduction)) -}}
             {{- $resource = $resource | css.Sass $options -}}
         {{- end -}}
         {{- if .Minify -}}

@@ -96,6 +96,9 @@ header.desktop { box-shadow: none; border-bottom: 1px solid var(--global-border-
 .single .content :not(pre) > code { border-radius: .2rem; }
 .single .content .highlight { margin: 1.5rem 0; border: 1px solid var(--global-border-color); border-radius: .5rem; }
 .single .content img { max-width: 100%; height: auto; }
+.single .content a.original-image { cursor: zoom-in; }
+.single .content a.original-image:focus-visible img { outline: 2px solid var(--blog-accent); }
+.single .content pre:not(.highlight pre) { overflow-x: auto; }
 footer { margin-top: 3rem; color: var(--global-font-secondary-color); font-size: var(--blog-text-small); }
 .note-entry { margin: 1.75rem 0; padding: 1.5rem; border: 1px solid var(--global-border-color); border-radius: .65rem; background: var(--blog-soft); }
 .note-entry > strong { font-size: var(--blog-text-title); }
@@ -117,7 +120,8 @@ footer { margin-top: 3rem; color: var(--global-font-secondary-color); font-size:
 }
 .reading-tools button:hover, #reading-toc-restore:hover, .toc-dialog-close:hover { background: var(--blog-soft); }
 .toc-dialog-close { position: sticky; top: 1rem; float: right; margin: 1rem; z-index: 1; }
-.single .content :is(h1, h2, h3, h4, h5, h6)[id] { scroll-margin-top: 5rem; }
+// Keep the heading inside DoIt's active TOC threshold (header height + 20px).
+.single .content :is(h1, h2, h3, h4, h5, h6)[id] { scroll-margin-top: 4.5rem; }
 #toc-static .details-summary { cursor: pointer; }
 @media screen and (min-width: 1001px) {
   .reading-tools { display: flex; justify-content: flex-end; margin-bottom: .5rem; }

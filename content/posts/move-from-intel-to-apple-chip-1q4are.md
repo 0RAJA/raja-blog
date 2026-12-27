@@ -21,7 +21,7 @@ slug: move-from-intel-to-apple-chip-1q4are
 2. <span style="font-weight: bold;" data-type="strong">重新安装</span>各种软件的 Apple 版本(不需要卸载再重装)
 3. 替换​ `brew`​​​​
 
-   > [Homebrew 在 M1 上的迁移工作 | 蹲墙角的猫 (lstec.org)](https://blog.lstec.org/2022/08/18/Homebrew-%E5%9C%A8-M1-%E4%B8%8A%E7%9A%84%E8%BF%81%E7%A7%BB%E5%B7%A5%E4%BD%9C/)
+   > [Homebrew 在 M1 上的迁移工作 | 蹲墙角的猫](https://blog.huihuitech.uk/2022/08/18/Homebrew-%E5%9C%A8-M1-%E4%B8%8A%E7%9A%84%E8%BF%81%E7%A7%BB%E5%B7%A5%E4%BD%9C/)
    >
    > [快速安装 Homebrew 教程 - Homebrew 中文网 (idayer.com)](https://brew.idayer.com/)
    >

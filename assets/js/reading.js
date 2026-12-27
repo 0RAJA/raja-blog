@@ -1,5 +1,21 @@
 (() => {
   function initReading() {
+    // Let the browser zoom the original diagram without losing the reading position.
+    document.querySelectorAll('article.single #content img[src]').forEach(image => {
+      if (image.closest('a, button, pre, code')) return;
+      if (!/^https?:\/\//.test(image.src)) return;
+      const link = document.createElement('a');
+      link.className = 'original-image';
+      link.href = image.src;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.title = '在新标签页查看原图';
+      link.setAttribute('aria-label', [link.title, image.alt].filter(Boolean).join(' · '));
+      const picture = image.closest('picture') || image;
+      picture.replaceWith(link);
+      link.append(picture);
+    });
+
     // Hugo adds an empty parent list when the first content heading is H2.
     // Remove that placeholder so the theme can show the top-level TOC links.
     document.querySelectorAll('.toc-content nav').forEach(nav => {

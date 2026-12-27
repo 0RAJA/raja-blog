@@ -10,6 +10,7 @@
 ## 技术栈
 
 - Hugo Extended `0.168.0`
+- Node.js `>=22.13.0`（部署使用 24）
 - DoIt theme `v1.0.2`
 - Dart Sass `1.106.1`（随 npm 依赖安装）
 - GitHub Actions 自动构建部署
@@ -22,6 +23,7 @@
 - `content/`：博客正文与页面内容
 - `static/`：静态资源，原样发布
 - `assets/`：站点级样式与交互脚本
+- `assets/images/`：由 Hugo 按文章引用发布的原图
 - `layouts/`：站点级模板覆盖
 - `docs/`：站点设计与维护规范
 - `themes/DoIt/`：DoIt 主题子模块，不直接修改
@@ -75,8 +77,8 @@ npm run check
 
 也可以使用 `make server`、`make serve-prod`、`make build` 和 `make check`。
 这些命令统一调用 `scripts/hugo.mjs`，自动使用当前平台的 Dart Sass。
-Windows 本地可将 Hugo 放在 `.tools/hugo-0.168.0/hugo.exe`，其他环境从 PATH 查找，
-也可以通过 `HUGO` 环境变量指定程序路径。
+安装依赖与构建时请使用同一架构的 Node.js，避免在 Apple Silicon 上混用 x64 和 arm64 导致找不到 Dart Sass。
+脚本优先使用 `HUGO` 环境变量指定的程序，其次查找 `.tools/hugo-0.168.0/hugo`（Windows 下为 `hugo.exe`），最后从 PATH 查找。
 
 开发和生产环境共用 Fuse.js 站内搜索，无需搜索密钥。首次搜索按需加载本站生成的 `index.json`。
 验证生产配置时使用 `npm run preview`。
@@ -113,6 +115,7 @@ node scripts/hugo.mjs new content posts/<slug>.md
 - `public/`、`resources/` 为构建产物，默认不提交
 - 配置集中维护在 `config.toml`，导航、搜索、主题参数调整建议一次性提交
 - 图片和附件文件名建议使用小写加连字符，并确保 Markdown 引用路径大小写一致
+- 从思源等工具导出后，按[图片与附件约定](docs/maintenance.md#图片与附件)转存需要公开的附件。运行 `make check` 检查发布目录中的资源和站内链接
 - 涉及布局、样式、配置的改动，提交前至少执行 `make check`
 - API Key、部署凭据等敏感信息只通过环境变量或 GitHub Secrets 注入
 - Commit 信息遵循 Conventional Commits，例如 `feat:`、`fix:`、`chore:`

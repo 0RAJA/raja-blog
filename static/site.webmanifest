@@ -1,6 +1,7 @@
 {
-    "name": "",
-    "short_name": "",
+    "name": "Raja's Blog",
+    "short_name": "Raja's Blog",
+    "start_url": "/",
     "icons": [
         {
             "src": "/android-chrome-192x192.png",

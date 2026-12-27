@@ -84,7 +84,7 @@ hiddenFromHomePage: false # 私人
           author_email="contact@ovinc.cn",                       # 作者的联系邮箱
           description="A client throttle tool based on redis.",  # 项目的简短描述
           long_description=readme,    # 项目的详细描述（在这里使用 README.md 文件的内容）
-          long_description_content_type="text/markdown",    # ​long_description​的内容类型（在这里是Markdown文本）
+          long_description_content_type="text/markdown",    # long_description的内容类型（在这里是Markdown文本）
           packages=find_packages(include=["client_throttler"]), # 项目中要包含的包（使用`find_packages()`函数指定client_throttler包）
           classifiers=[    # 项目的分类信息，用于帮助其他人了解项目的类型、支持的Python版本等
               "Programming Language :: Python :: 3.6",
@@ -96,7 +96,7 @@ hiddenFromHomePage: false # 私人
               "License :: OSI Approved :: MIT License",
           ],
           python_requires=">=3.6, <4", # 项目支持的Python版本范围
-          install_requires=requires, # 项目的依赖列表（从requirements.txt​文件中获取）
+          install_requires=requires, # 项目的依赖列表（从requirements.txt文件中获取）
           license="MIT",    # 项目的许可证（在这里是MIT许可证）
       )
       ```
@@ -255,7 +255,7 @@ hiddenFromHomePage: false # 私人
 
 　　[Packaging Python Projects — Python Packaging User Guide](https://packaging.python.org/en/latest/tutorials/packaging-projects/#description)
 
-　　[redis-py/setup.py at master · redis/redis-py](https://github.com/redis/redis-py/blob/master/setup.py)
+　　[redis-py 4.5.5 的 setup.py](https://github.com/redis/redis-py/blob/v4.5.5/setup.py)
 
 　　[Python - 包( 模块)分发](https://www.cnblogs.com/Neeo/articles/10272780.html)
 
