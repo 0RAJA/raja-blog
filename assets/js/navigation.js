@@ -1,5 +1,10 @@
 (() => {
   function initNavigation() {
+    // DoIt opens mobile search on input focus, but its icon has no click handler.
+    document.getElementById('search-toggle-mobile')?.addEventListener('click', () => {
+      document.getElementById('search-input-mobile')?.focus();
+    });
+
     const groups = [...document.querySelectorAll('.nav-group')];
     const closeAll = except => groups.forEach(group => { if (group !== except) group.open = false; });
     groups.forEach(group => {

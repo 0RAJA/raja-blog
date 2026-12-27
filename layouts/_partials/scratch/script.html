@@ -1,0 +1,10 @@
+{{- $this := .Scratch.Get "this" -}}
+{{- $script := $this.script | default slice -}}
+{{- $data := .Data -}}
+{{- /* DoIt passes the compiled theme as a Link, bypassing its Source fingerprint. */ -}}
+{{- if and $data.Fingerprint (eq $data.Link "/js/theme.min.js") -}}
+    {{- $version := (resources.Get "js/theme.ts").Content | sha256 | first 16 -}}
+    {{- $data = merge $data (dict "Link" (printf "%s?v=%s" $data.Link $version)) -}}
+{{- end -}}
+{{- $script = $script | append (slice $data) -}}
+{{- .Scratch.SetInMap "this" "script" $script -}}

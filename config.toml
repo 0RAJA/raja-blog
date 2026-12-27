@@ -165,7 +165,7 @@ isPlainText = true
 isHTML = false
 
 # 用于 Hugo 输出文档的设置
-# 由 scripts/hugo.mjs 从锁定的 DoIt 主题生成，仅修正搜索结果链接。
+# 由 scripts/hugo.mjs 从锁定的 DoIt 主题生成，修正搜索结果链接和首次索引加载。
 [[module.mounts]]
 source = ".tools/doit/theme.ts"
 target = "assets/js/theme.ts"
