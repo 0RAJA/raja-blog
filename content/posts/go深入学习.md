@@ -1,6 +1,6 @@
 ---
 title: "Go深入学习总结" # 标题
-subtitle: "总结学习Go的一些至知识" # 副标题
+subtitle: "总结学习Go的一些知识" # 副标题
 description: "深入学习Go的一些总结" # 文章内容描述
 date: 2022-11-20T18:10:02+08:00 # 时间
 lastmod: 2022-11-20T18:10:02+08:00 # 上次修改时间
@@ -14,7 +14,7 @@ hiddenFromHomePage: false # 私人
 <!--more-->
 # Go 深入学习
 
-参考<u>《Go 语言设计与实现》</u> <u>《Go 专家编程》</u> 等资料的简单总结
+参考[《Go 语言设计与实现》](https://draveness.me/golang/)、《Go 专家编程》等资料的简单总结。
 
 > 这份笔记用 [feishu2md](https://github.com/Wsine/feishu2md) 从飞书导出，部分格式可能有出入。可以直接查看[本站 Markdown 版](./index.md)，也可以对照[飞书原稿](https://xupt-sta.feishu.cn/docx/BlsVdnzCYoX7KkxY6zec8ZGbnzt)（可能需要登录和访问权限）。
 
@@ -22,40 +22,43 @@ hiddenFromHomePage: false # 私人
 
 ### 概念
 
-1. 抽象语法树(AST)-
+1. 抽象语法树(AST)
 
-一种用来表示编译语言的语法结构的树形结构，用于辅助编译器进行语法分析。
+   一种用来表示编译语言的语法结构的树形结构，用于辅助编译器进行语法分析。
 
-1. 静态单赋值(SSA)
+2. 静态单赋值(SSA)
 
-是一种中间代码的特性，即每个变量只赋值一次。
+   是一种中间代码的特性，即每个变量只赋值一次。
 
-1. 指令集架构(CPU 中用来计算和控制计算机系统的一套指令的集合)
+3. 指令集架构(CPU 中用来计算和控制计算机系统的一套指令的集合)
 
-分为复杂指令集体系（CISC）和精简指令集体系（RISC）
+   分为复杂指令集体系（CISC）和精简指令集体系（RISC）
 
-1. 复杂指令集：
-2. 特点：指令数量多长度不等，有额外损失性能。
-3. 常用的是 AMD64(x86_64/x64) 指令集
-4. 精简指令集：
-5. 特点：指令精简长度相等
-6. 常用有 ARM
+   复杂指令集：
 
-### <strong>编译四阶段</strong>
+   1. 特点：指令数量多长度不等，有额外损失性能。
+   2. 常用的是 AMD64(x86_64/x64) 指令集
+
+   精简指令集：
+
+   1. 特点：指令精简长度相等
+   2. 常用有 ARM
+
+### 编译四阶段
 
 ![](/images/go/figure-01.png)
 
 ![](/images/go/figure-02.png)
 
-#### <strong>词法分析 + 语法分析</strong>
+#### 词法分析 + 语法分析
 
 1. 词法分析(词法分析器)作用：将源文件转换为一个不包含空格，回车，换行等的 Token 序列。
 
-通过 `cmd/compile/internal/syntax/scanner.go` 扫描数据源文件来匹配对应的字符，跳过空格和换行等空白字符。
+   通过 `cmd/compile/internal/syntax/scanner.go` 扫描数据源文件来匹配对应的字符，跳过空格和换行等空白字符。
 
-1. 语法分析(语法分析器)作用：将 Token 序列转为具有意义的结构体所组成的抽象语法树。
+2. 语法分析(语法分析器)作用：将 Token 序列转为具有意义的结构体所组成的抽象语法树。
 
-使用 `LALR(1)` 文法解析 Token，
+   使用 `LALR(1)` 文法解析 Token，
 
 #### 类型检查
 
@@ -64,38 +67,41 @@ hiddenFromHomePage: false # 私人
 拓展：
 
 1. 强弱类型
-2. 强类型：类型错误在编译期间会被指出。`Go,Java`
-3. 弱类型：在运行时将类型错误进行隐式转换。`Js,PHP`
-4. 静态类型检查和动态类型检查
-5. 静态类型检查：对源代码的分析来确定程序类型安全的过程，可以减少运行时的类型检查。
-6. 动态类型检查：编译时为所有对象添加类型标签之类的信息。运行时根据这些类型信息进行动态派发，向下转型，反射等特性。
-7. `Go Java` 等都是两者相结合。比如接口像具体类型的转换等。。。
-8. 执行过程
-9. 切片 `OTARRAY`
+   1. 强类型：类型错误在编译期间会被指出。`Go,Java`
+   2. 弱类型：在运行时将类型错误进行隐式转换。`Js,PHP`
 
-先对元素类型进行检查，再根据操作类型(`[]int,[...]int,[3]int`)的不同更新节点类型。
+2. 静态类型检查和动态类型检查
+   1. 静态类型检查：对源代码的分析来确定程序类型安全的过程，可以减少运行时的类型检查。
+   2. 动态类型检查：编译时为所有对象添加类型标签之类的信息。运行时根据这些类型信息进行动态派发，向下转型，反射等特性。
 
-1. 哈希表 `OTMAP`
+   `Go Java` 等都是两者相结合。比如接口像具体类型的转换等。。。
 
-创建 `TMAP` 结构，存储哈希表的键值类型并检查是否存在类型不匹配的错误。
+3. 执行过程
+   1. 切片 `OTARRAY`
 
-1. 关键字 `OMAKE`
+      先对元素类型进行检查，再根据操作类型(`[]int,[...]int,[3]int`)的不同更新节点类型。
 
-根据 `make` 的第一个参数的类型进入不同的分支，然后更改当前节点的 Op 属性
+   2. 哈希表 `OTMAP`
 
-1. 切片:
+      创建 `TMAP` 结构，存储哈希表的键值类型并检查是否存在类型不匹配的错误。
 
-长度参数必须被传入，长度必须小于等于切片的容量。
+   3. 关键字 `OMAKE`
 
-1. 哈希表:
+      根据 `make` 的第一个参数的类型进入不同的分支，然后更改当前节点的 Op 属性
 
-检查哈希表的可选初始容量大小
+      1. 切片:
 
-1. Channel
+         长度参数必须被传入，长度必须小于等于切片的容量。
 
-检查可选 Channel 初识缓冲大小
+      2. 哈希表:
 
-#### <strong>中间代码生成</strong>
+         检查哈希表的可选初始容量大小
+
+      3. Channel
+
+         检查可选 Channel 初识缓冲大小
+
+#### 中间代码生成
 
 经过类型检查后，编译器并发编译所有 go 项目的函数生成中间代码，中间会对 AST 做一些替换工作。
 
@@ -109,7 +115,7 @@ go 编译器中间代码使用 `SSA` 特性，会对无用的变量和片段进�
 
 ![](/images/go/figure-04.png)
 
-#### <strong>机器码生成</strong>
+#### 机器码生成
 
 Go 语言将 SSA 中间代码生成对应的目标机器码。
 
@@ -126,7 +132,7 @@ Go 语言将 SSA 中间代码生成对应的目标机器码。
 
 go 语言支持的架构：`AMD64,ARM,ARM64,MIPS,MIPS64,ppc64,s390x,x86,Wasm`
 
-## <strong>类型系统</strong>
+## 类型系统
 
 ![](/images/go/figure-05.png)
 
@@ -144,32 +150,32 @@ go 语言数据类型分为 `命名类型` 和 `未命名类型`
 1. `预声明类型` 和 `类型字面量` 的底层类型是自身
 2. `自定义类型` 的底层类型需要逐层向下查找
 
-```go
-type new old // new 的底层类型和old的底层类型相同
-```
+   ```go
+   type new old // new 的底层类型和old的底层类型相同
+   ```
 
 ![](/images/go/figure-06.png)
 
-<u>仔细研究 Go(golang) 类型系统 - 知乎 (</u><u>zhihu.com</u><u>)</u>
+> [仔细研究 Go(golang) 类型系统 - 知乎](https://zhuanlan.zhihu.com/p/269025588)
 
-### <strong>类型相同</strong>
+### 类型相同
 
 1. 两个 `命名类型`：两个类型声明语句相同
 
-```go
-var a int
-var b int
-//a 和 b类型相同
-var c A
-var d A
-//c 和 d类型相同
-```
+   ```go
+   var a int
+   var b int
+   //a 和 b类型相同
+   var c A
+   var d A
+   //c 和 d类型相同
+   ```
 
-1. 两个 `未命名` 类型：声明时的 `类型字面量` 相同且 `内部元素类型` 相同
-2. 别名：永远相同 `type myInt2 = int//起别名--myInt1和int完全相同`
-3. `命名类型` 和 `未命名类型`：永远不同
+2. 两个 `未命名` 类型：声明时的 `类型字面量` 相同且 `内部元素类型` 相同
+3. 别名：永远相同 `type myInt2 = int//起别名--myInt1和int完全相同`
+4. `命名类型` 和 `未命名类型`：永远不同
 
-#### <strong>类型赋值</strong>
+### 类型赋值
 
 ```go
 var a T1        //a的类型是T1
@@ -182,27 +188,27 @@ b = a           //如果成功说明a可以直接赋值b
 1. T1 和 T2 类型相同
 2. T1 和 T2 具有相同的底层类型，且其中至少有一个是 `未命名类型`
 
-```go
-type mySlice []int
-var list1 mySlice     //mySlice 命名类型
-var list2 []int       //[]int   未命名类型
-list1 = list2         //可以直接赋值
-```
+   ```go
+   type mySlice []int
+   var list1 mySlice     //mySlice 命名类型
+   var list2 []int       //[]int   未命名类型
+   list1 = list2         //可以直接赋值
+   ```
 
-1. 接口类型看方法集，只要实现了就能赋值。
-2. T1 和 T2 的底层类型都是 chan 类型，且 T1 和 T2 至少有一个是 `未命名类型`
+3. 接口类型看方法集，只要实现了就能赋值。
+4. T1 和 T2 的底层类型都是 chan 类型，且 T1 和 T2 至少有一个是 `未命名类型`
 
-```go
-type T chan int // 相同元素类型
-var t1 chan int // 未命名类型
-var t2 T        // 命名类型
-t2 = t1         // 成功赋值
-```
+   ```go
+   type T chan int // 相同元素类型
+   var t1 chan int // 未命名类型
+   var t2 T        // 命名类型
+   t2 = t1         // 成功赋值
+   ```
 
-1. `nil` 可以赋值给 `pointer,func,slice,map,chan,interface`
-2. `a` 是可以表示类型 `T1` 的 `常量值`
+5. `nil` 可以赋值给 `pointer,func,slice,map,chan,interface`
+6. `a` 是可以表示类型 `T1` 的 `常量值`
 
-### <strong>类型强制转换</strong>
+### 类型强制转换
 
 Go 是强类型语言,如果不满足自动类型转换的条件,则必须强制类型转换.
 
@@ -214,31 +220,31 @@ Go 是强类型语言,如果不满足自动类型转换的条件,则必须强制
 2. `相同底层类型`.
 3. x 的类型和 T 都是 `未命名的指针类型`，并且指针指向的类型具有 `相同的底层类型`。
 
-```go
-type T1 int
-        type T2 T1
-        var p1 *T2      // *T2
-        var p2 *int     // *int
-        p2 = (*int)(p1) // 指针指向的底层类型都是int
-```
+   ```go
+   type T1 int
+   type T2 T1
+   var p1 *T2      // *T2
+   var p2 *int     // *int
+   p2 = (*int)(p1) // 指针指向的底层类型都是int
+   ```
 
-1. x 的类型和 T `都是整型，或者都是浮点型`。
-2. x 的类型和 T `都是复数类型`。
-3. x 是 `整数值` 或 `[]byte` 类型的值，T 是 `string` 类型。
+4. x 的类型和 T `都是整型，或者都是浮点型`。
+5. x 的类型和 T `都是复数类型`。
+6. x 是 `整数值` 或 `[]byte` 类型的值，T 是 `string` 类型。
 
-```go
-s := string(123)
-        fmt.Println([]byte(s)) // [123]
-```
+   ```go
+   s := string(123)
+   fmt.Println([]byte(s)) // [123]
+   ```
 
-1. x 是一个 `字符串`，T 是 `[]byte或[]rune`。
-2. `浮点型,整型` 之间可以强制类型转换(可能会损失数据精度)
+7. x 是一个 `字符串`，T 是 `[]byte或[]rune`。
+8. `浮点型,整型` 之间可以强制类型转换(可能会损失数据精度)
 
-### <strong>类型方法</strong>
+### 类型方法
 
 <strong>只有命名类型才有方法，且只能给当前包下的类型添加方法</strong>
 
-#### <strong>自定义类型</strong>
+#### 自定义类型
 
 ```go
 struct {//这是一个未命名结构体类型
@@ -257,7 +263,7 @@ type name interface {//name是一个命名接口类型
 }
 ```
 
-#### <strong>方法</strong>
+#### 方法
 
 Go 语言类型方法是对类型行为的封装,<strong>GO 语言的方法其实是特殊的函数,其将方法接收者作为函数第一个参数</strong>
 
@@ -272,68 +278,68 @@ func (t *typeName)methodName(paramList)(ReturnList){
 }
 ```
 
-#### <strong>方法调用</strong>
+#### 方法调用
 
 1. 一般调用:`实例.方法名(参数)`
 
-```go
-s := Student{name: "张三", age: 19}//Student类型对象的创建和初始化
-s.eat()//调用方法
-```
+   ```go
+   s := Student{name: "张三", age: 19}//Student类型对象的创建和初始化
+   s.eat()//调用方法
+   ```
 
-1. 类型字面量调用:`类型.方法(实例,参数)`
+2. 类型字面量调用:`类型.方法(实例,参数)`
 
-```go
-Student.eat(s)//因为方法其实就是特殊的函数
-func eat(s Student){ // eat()方法转为函数
-    fmt.Println(s.name, "正在吃饭")
-}
-```
+   ```go
+   Student.eat(s)//因为方法其实就是特殊的函数
+   func eat(s Student){ // eat()方法转为函数
+       fmt.Println(s.name, "正在吃饭")
+   }
+   ```
 
 #### 方法调用时的类型转换
 
 1. `一般调用` 会根据 `接受者类型` 自动转换。`值->指针,指针->值`
 
-```go
-type T struct {
-        a int
-}
-func (t T) VSet(n int) {
-        t.a = n
-}
-func (t *T) PointSet(n int) {
-        t.a = n
-}
-func method() {
-        t1 := T{a: 0}
-        t2 := T{a: 0}
-        (&t1).VSet(1)
-        fmt.Println(t1.a) // 0
-        t2.PointSet(1)
-        fmt.Println(t2.a) // 1
-}
-```
+   ```go
+   type T struct {
+           a int
+   }
+   func (t T) VSet(n int) {
+           t.a = n
+   }
+   func (t *T) PointSet(n int) {
+           t.a = n
+   }
+   func method() {
+           t1 := T{a: 0}
+           t2 := T{a: 0}
+           (&t1).VSet(1)
+           fmt.Println(t1.a) // 0
+           t2.PointSet(1)
+           fmt.Println(t2.a) // 1
+   }
+   ```
 
-1. `类型字面量` 调用不自动转换
+2. `类型字面量` 调用不自动转换
 
-```go
-pointer := &Data{"张三"}
-        value := Data{"张三"}
-        pointer := &Data{"张三"}
-        value := Data{"张三"}
-        (*Data).testPointer(pointer, 3) // 类型字面量 显式调用
-        (*Data).testValue(pointer, 3)   // 正常
-        Data.testValue(value, 3)
-        // Data.testPointer(pointer, 3) // 类型检查错误
-        // Data.testPointer(value, 3)   // 类型检查错误
-        // Data.testPointer(pointer, 3) // 类型检查错误
-```
+   ```go
+   pointer := &Data{"张三"}
+   value := Data{"张三"}
+   pointer := &Data{"张三"}
+   value := Data{"张三"}
+   (*Data).testPointer(pointer, 3) // 类型字面量 显式调用
+   (*Data).testValue(pointer, 3)   // 正常
+   Data.testValue(value, 3)
+   // Data.testPointer(pointer, 3) // 类型检查错误
+   // Data.testPointer(value, 3)   // 类型检查错误
+   // Data.testPointer(pointer, 3) // 类型检查错误
+   ```
 
-### <strong>类型断言</strong>
+### 类型断言
 
 `i.(TypeName)`
 
-<strong>i</strong><strong>必须是接口变量</strong>，`TypeName` 可以是 `具体类型名` 或者 `接口类型名`
+<strong>i必须是接口变量</strong>，`TypeName` 可以是 `具体类型名` 或者 `接口类型名`
 
 1. 若 `TypeName` 是具体类型名：判断 `i` 所绑定的实例类型是否就是具体类型 `TypeName`
 2. 若 `TypeName` 是接口类型名：判断 i 所绑定的实例对象是否同时实现了 `TypeName` 接口
@@ -342,13 +348,13 @@ pointer := &Data{"张三"}
 
 1. `o := i.(TypeName) //不安全， 会panic()`
 
-会进行值拷贝，保存的是副本
+   会进行值拷贝，保存的是副本
 
-1. `o, ok := i.(TypeName) //安全`
+2. `o, ok := i.(TypeName) //安全`
 
-如果上述两个都不满足，则 ok 为 false(满足一个就是 true), 变量 o 是 TypeName 类型的“零值”，此种条件分支下程序逻辑不应该再去引用 o，因为此时的 o 没有意义。
+   如果上述两个都不满足，则 ok 为 false(满足一个就是 true), 变量 o 是 TypeName 类型的“零值”，此种条件分支下程序逻辑不应该再去引用 o，因为此时的 o 没有意义。
 
-### <strong>接口类型查询</strong>
+### 接口类型查询
 
 `i` 必须是接口类型,如果 case 后面是一个接口类型名，且接口变量 `i` 绑定的实例类型实现了该接口类型的方法,则匹配成功，v 的类型是接口类型，`v底层绑定的实例是i绑定具体类型实例的副本.`
 
@@ -362,11 +368,11 @@ case type2:
 }
 ```
 
-## <strong>数据结构</strong>
+## 数据结构
 
-#### 数组
+### 数组
 
-##### <strong>初始化</strong>
+#### 初始化
 
 ```go
 [5]int{1,2,3} //显式指定大小
@@ -375,36 +381,36 @@ case type2:
 
 1. <strong>上限推导</strong>：编译器在编译时就会会确定元素个数来确定类型，所以两者在运行时没有区别。
 2. <strong>语句转换：由字面量组成的数组根据元素个数编译器在类型检查期间会做出两种优化（不考虑逃逸分析）</strong>
-3. 元素个数 `n<=4`:直接在栈上赋值初始化
+   1. 元素个数 `n<=4`:直接在栈上赋值初始化
 
-```go
-var arr [3]int
-arr[0] = 1
-arr[1] = 2
-arr[2] = 3
-```
+      ```go
+      var arr [3]int
+      arr[0] = 1
+      arr[1] = 2
+      arr[2] = 3
+      ```
 
-1. 元素个数 `n>4` :先在<strong>静态存储区</strong>初始化数组元素，并将临时变量赋值给数组（栈）。
+   2. 元素个数 `n>4` :先在<strong>静态存储区</strong>初始化数组元素，并将临时变量赋值给数组（栈）。
 
-```go
-var arr [5]int
-statictmp_0[0] = 1
-statictmp_0[1] = 2
-statictmp_0[2] = 3
-statictmp_0[3] = 4
-statictmp_0[4] = 5
-arr = statictmp_0
-```
+      ```go
+      var arr [5]int
+      statictmp_0[0] = 1
+      statictmp_0[1] = 2
+      statictmp_0[2] = 3
+      statictmp_0[3] = 4
+      statictmp_0[4] = 5
+      arr = statictmp_0
+      ```
 
-##### <strong>访问和赋值</strong>
+#### 访问和赋值
 
 使用<strong>常量或整数</strong>直接访问数组会在类型检查期间进行数组越界分析，使用变量会在运行时检查。
 
-#### 切片
+### 切片
 
 动态数组，长度不固定，可以追加元素，它会在容量不足的情况下自动扩容。
 
-##### <strong>数据结构</strong>
+#### 数据结构
 
 ```go
 type SliceHeader struct {
@@ -414,7 +420,7 @@ type SliceHeader struct {
 }
 ```
 
-##### <strong>初始化</strong>
+#### 初始化
 
 ```go
 arr[0:3] or slice[0:3]     //使用下标
@@ -424,40 +430,41 @@ slice := make([]int, 10)   //关键字
 
 1. 使用下标
 
-创建一个<strong>指向底层数组</strong>的切片结构体。<strong>修改数据会影响底层数组。</strong>
+   创建一个<strong>指向底层数组</strong>的切片结构体。<strong>修改数据会影响底层数组。</strong>
 
-1. 字面量
+2. 字面量
 
-创建数组进行赋值然后通过下标进行初始化
+   创建数组进行赋值然后通过下标进行初始化
 
-```go
-var vstat [3]int //先创建数组
-vstat[0] = 1
-vstat[1] = 2
-vstat[2] = 3
-var vauto *[3]int = new([3]int)
-*vauto = vstat
-slice := vauto[:] //最后使用下标创建切片
-```
+   ```go
+   var vstat [3]int //先创建数组
+   vstat[0] = 1
+   vstat[1] = 2
+   vstat[2] = 3
+   var vauto *[3]int = new([3]int)
+   *vauto = vstat
+   slice := vauto[:] //最后使用下标创建切片
+   ```
 
-1. 关键字
-2. 切片很小且不会发生逃逸，直接通过下标在 `栈` 或 `静态存储区` 创建，然后通过下标进行初始化。
+3. 关键字
+   1. 切片很小且不会发生逃逸，直接通过下标在 `栈` 或 `静态存储区` 创建，然后通过下标进行初始化。
 
-```go
-// make([]int,3,4)
-var arr [4]int
-n := arr[:3]
-```
+      ```go
+      // make([]int,3,4)
+      var arr [4]int
+      n := arr[:3]
+      ```
 
-1. 切片较大或逃逸：在堆上初始化切片再初始化。
-2. `new` 相当于 `nil`
+   2. 切片较大或逃逸：在堆上初始化切片再初始化。
 
-```go
-a := *new([]int)
-// var a []int
-```
+4. `new` 相当于 `nil`
 
-##### <strong>追加和扩容</strong>
+   ```go
+   a := *new([]int)
+   // var a []int
+   ```
+
+#### 追加和扩容
 
 `append` 会在编译时期被当成一个 `TOKEN` 直接编译成汇编代码，因此 `append` 并不是在运行时调用的一个函数,如果发生扩容则会调用 `growslice()` 函数。
 
@@ -499,9 +506,9 @@ func growslice(et *_type, old slice, cap int) slice {
 
 1. `new_cap <= old_cap` 直接向后覆盖
 2. 超过则扩容：<strong>为切片重新分配新的空间并复制原数组内容。</strong>
-3. 期望容量 `new_cap > 2*old_cap` : 直接使用 `new_cap` 进行分配
-4. `old_cap<1024`:直接分配 `2*old_cap`
-5. `old_cap>=1024`:每次增加 `old_cap*1.25` 直到大于为止
+   1. 期望容量 `new_cap > 2*old_cap` : 直接使用 `new_cap` 进行分配
+   2. `old_cap<1024`:直接分配 `2*old_cap`
+   3. `old_cap>=1024`:每次增加 `old_cap*1.25` 直到大于为止
 
 然后<strong>根据切片中的元素大小对齐内存</strong>。如果元素所占字节大小为 `1,2或8` 的倍数时会根据 `class_to_size数组` 向上取整来<strong>提高内存分配效率减少碎片</strong>。
 
@@ -516,13 +523,13 @@ fmt.Println(len(arr), cap(arr)) // 经过对齐分配48字节， cap为48/8=6
 //5 6
 ```
 
-##### 复制切片
+#### 复制切片
 
 `copy(a,b)` 将 b 切片内容复制到 a 切片
 
 使用 `memmove()` 进行内存复制
 
-##### <strong>拓展表达式</strong>
+#### 拓展表达式
 
 `arr2 := arr1[start:end:max]`
 
@@ -530,41 +537,38 @@ fmt.Println(len(arr), cap(arr)) // 经过对齐分配48字节， cap为48/8=6
 
 ```go
 arr := make([]int, 0, 5)//len=0 cap=5
-        arr1 := arr[2:3] //len=1 cap=3 默认max=5
-        arr2 := arr[2:3:4] //len=1 cap=2
-        arr3 := arr[5:5:5] //len=0 cap=0
+arr1 := arr[2:3] //len=1 cap=3 默认max=5
+arr2 := arr[2:3:4] //len=1 cap=2
+arr3 := arr[5:5:5] //len=0 cap=0
 ```
 
-#### Map
+### Map
 
-##### <strong>设计原理</strong>
+#### 设计原理
 
 1. 哈希函数
 
-输出范围大于输入范围且结果需较为均匀
+   输出范围大于输入范围且结果需较为均匀
 
-1. 处理哈希冲突
-2. 开放寻址法：退化为 `O(N)`
+2. 处理哈希冲突
+   1. 开放寻址法：退化为 `O(N)`
 
-依次探测和比较数组中的元素来判断目标是否存在于哈希表中，冲突了就继续往后找位置
+      依次探测和比较数组中的元素来判断目标是否存在于哈希表中，冲突了就继续往后找位置
 
-![](/images/go/figure-07.png)
+      ![](/images/go/figure-07.png)
 
-1. 拉链法
+   2. 拉链法
 
-```
-1. 找到键相同的键值对 — 更新键对应的值；
+      1. 找到键相同的键值对 — 更新键对应的值；
+      2. 没有找到键相同的键值对 — 在链表的末尾追加新的键值对；
 
-1. 没有找到键相同的键值对 — 在链表的末尾追加新的键值对；
-```
+      ![](/images/go/figure-08.png)
 
-![](/images/go/figure-08.png)
+      在一般情况下使用拉链法的哈希表装载因子都不会超过 1
 
-在一般情况下使用拉链法的哈希表装载因子都不会超过 1
+      装载因子：元素个数 / 桶个数
 
-装载因子：元素个数 / 桶个数
-
-##### <strong>数据结构</strong>
+#### 数据结构
 
 ```go
 // map数据结构 runtime/map.go/hmap
@@ -600,94 +604,91 @@ type bmap struct {
 `tophash`：用于快速查找
 
 1. `<5`：存储状态
-2. `empetyRest`：判空
-3. `emptyOne`：当前为空
-4. `ex,ey`：扩容相关时新的位置
-5. evacuatedEmpty：迁移完毕
-6. `>5`：存储 `hash值高8位`
+   1. `empetyRest`：判空
+   2. `emptyOne`：当前为空
+   3. `ex,ey`：扩容相关时新的位置
+   4. evacuatedEmpty：迁移完毕
+2. `>5`：存储 `hash值高8位`
 
 当计算的哈希值小于 minTopHash 时，会直接在原有哈希值基础上加上 minTopHash，确保哈希值一定大于 minTopHash。
 
-##### <strong>初始化</strong>
+#### 初始化
 
 1. 字面量
 
-```go
-//hash := map[string]int{
-//    "1": 1,
-//    "2": 2,
-//    "3": 3,
-//}
+   ```go
+   //hash := map[string]int{
+   //    "1": 1,
+   //    "2": 2,
+   //    "3": 3,
+   //}
 
-hash := make(map[string]int,3)
-hash["1"] = 1
-...
-```
+   hash := make(map[string]int,3)
+   hash["1"] = 1
+   ...
+   ```
 
-1. 元素个数 `n<=25`：先 `make` 再挨个赋值
-2. 元素个数 `n>25` ：先 `make` 再创建两个数组保存 `k,v` 然后使用 for 循环进行赋值
-3. 运行时 `make`
-4. 当 `hash被分配在栈上` 且 `容量n<8` 则使用 `快速初始化` hash 表
+   1. 元素个数 `n<=25`：先 `make` 再挨个赋值
+   2. 元素个数 `n>25` ：先 `make` 再创建两个数组保存 `k,v` 然后使用 for 循环进行赋值
+2. 运行时 `make`
+   1. 当 `hash被分配在栈上` 且 `容量n<8` 则使用 `快速初始化` hash 表
 
-```go
-func makemap_small() *hmap {
-        h := new(hmap)
-        h.hash0 = fastrand()
-        return h
-}
-```
+      ```go
+      func makemap_small() *hmap {
+              h := new(hmap)
+              h.hash0 = fastrand()
+              return h
+      }
+      ```
 
-1. 否则由传参元素个数 `n` 确定 `B`
+   2. 否则由传参元素个数 `n` 确定 `B`
 
-```go
-1. 如果桶数`x = 2^B < 24` 不创建溢出桶
+      1. 如果桶数`x = 2^B < 24` 不创建溢出桶
+      2. 否则创建`2^(B-4)`个溢出桶
 
-1. 否则创建`2^(B-4)`个溢出桶
-```
-
-##### <strong>读写操作</strong>
+#### 读写操作
 
 1. 查找
-2. 判断 map 是否为空，空则直接返回零值；判断当前是否并发读写 map，若是则抛出异常
-3. 根据 key 值算出 hash 值，取<strong>hash 值低 8 位</strong>与 hmap.B 取模确定 bucket 位置
-4. 判断是否正在发生扩容（`h.oldbuckets` 是否为 nil），若正在扩容，则到老的 buckets 中查找（因为 buckets 中可能还没有值，搬迁未完成），若该 bucket 已经搬迁完毕。则到 buckets 中继续查找
-5. 取<strong>hash 值高 8 位</strong>在 tophash 数组中查询
-6. 如果 tophash 匹配成功，则计算 key 的所在位置，正式对比两个 key 是否一致
-7. 当前 bucket 没有找到，则继续从下个 overflow 的 bucket 中查找。
+   1. 判断 map 是否为空，空则直接返回零值；判断当前是否并发读写 map，若是则抛出异常
+   2. 根据 key 值算出 hash 值，取<strong>hash 值低 8 位</strong>与 hmap.B 取模确定 bucket 位置
+   3. 判断是否正在发生扩容（`h.oldbuckets` 是否为 nil），若正在扩容，则到老的 buckets 中查找（因为 buckets 中可能还没有值，搬迁未完成），若该 bucket 已经搬迁完毕。则到 buckets 中继续查找
+   4. 取<strong>hash 值高 8 位</strong>在 tophash 数组中查询
+   5. 如果 tophash 匹配成功，则计算 key 的所在位置，正式对比两个 key 是否一致
+   6. 当前 bucket 没有找到，则继续从下个 overflow 的 bucket 中查找。
 
-<strong>注：如果查找不到，也不会返回空值，而是返回相应类型的 0 值。</strong>
+   <strong>注：如果查找不到，也不会返回空值，而是返回相应类型的 0 值。</strong>
 
-1. 插入
-2. 判断 `hmap` 是否已经初始化（是否为 `nil`），根据 key 值算出哈希值；判断是否并发读写 `map`，若是则抛出异常，标记并发标记位。
-3. 取 `hash值低8位` 与 `hmap.B` 取模确定 `bucket` 位置,并判断是否正在扩容，<strong>若正在扩容中则先迁移再接着处理</strong>
-4. 迭代 `buckets` 中的每一个 `bucket`（共 8 个），对比 `bucket.tophash` 与 <strong>top（高八位）</strong>是否一致。
-5. 若不一致，判断是否为空槽。若是空槽（有两种情况，第一种是<strong>没有插入过</strong>。第二种是<strong>插入后被删除</strong>），则把该位置标识为可插入 tophash 位置。注意，这里就是第一个可以插入数据的地方。
-6. <strong>若 key 与当前 k 不匹配则跳过。但若是匹配（也就是原本已经存在），则进行更新。最后跳出并返回 value 的内存地址。</strong>
-7. 判断是否迭代完毕，若是则结束迭代 buckets 并更新当前桶位置
-8. 若满足三个条件：触发最大<strong>负载因子</strong> 、存在过多<strong>溢出桶</strong> `overflow buckets`、没有正在进行扩容。就会进行扩容动作（以确保后续的动作）
+2. 插入
+   1. 判断 `hmap` 是否已经初始化（是否为 `nil`），根据 key 值算出哈希值；判断是否并发读写 `map`，若是则抛出异常，标记并发标记位。
+   2. 取 `hash值低8位` 与 `hmap.B` 取模确定 `bucket` 位置,并判断是否正在扩容，<strong>若正在扩容中则先迁移再接着处理</strong>
+   3. 迭代 `buckets` 中的每一个 `bucket`（共 8 个），对比 `bucket.tophash` 与 <strong>top（高八位）</strong>是否一致。
+   4. 若不一致，判断是否为空槽。若是空槽（有两种情况，第一种是<strong>没有插入过</strong>。第二种是<strong>插入后被删除</strong>），则把该位置标识为可插入 tophash 位置。注意，这里就是第一个可以插入数据的地方。
+   5. <strong>若 key 与当前 k 不匹配则跳过。但若是匹配（也就是原本已经存在），则进行更新。最后跳出并返回 value 的内存地址。</strong>
+   6. 判断是否迭代完毕，若是则结束迭代 buckets 并更新当前桶位置
+   7. 若满足三个条件：触发最大<strong>负载因子</strong> 、存在过多<strong>溢出桶</strong> `overflow buckets`、没有正在进行扩容。就会进行扩容动作（以确保后续的动作）
 
-如果当前 bucket 已满则使用预先创建的溢出桶或者新创建一个溢出桶来保存数据，溢出桶不仅会被追加到已有桶的末尾，还会增加 `noverflow` 的数量
+   如果当前 bucket 已满则使用预先创建的溢出桶或者新创建一个溢出桶来保存数据，溢出桶不仅会被追加到已有桶的末尾，还会增加 `noverflow` 的数量
 
-最后返回内存地址。这是因为隐藏的最后一步写入动作（将值拷贝到指定内存区域）是通过底层汇编配合来完成的，在 runtime 中只完成了绝大部分的动作
+   最后返回内存地址。这是因为隐藏的最后一步写入动作（将值拷贝到指定内存区域）是通过底层汇编配合来完成的，在 runtime 中只完成了绝大部分的动作
 
-##### <strong>扩容</strong>
+#### 扩容
 
 1. 装载因子 `n > 6.5` 引发增量扩容
 
-预分配 `2` 倍原 `bucket` 大小的 `newbucket` 放到 `bucket` 上，原 `bucket` 放到 `oldbucket` 上。
+   预分配 `2` 倍原 `bucket` 大小的 `newbucket` 放到 `bucket` 上，原 `bucket` 放到 `oldbucket` 上。
 
-1. 溢出桶数量 `n > 2^15` 引发等量扩容
+2. 溢出桶数量 `n > 2^15` 引发等量扩容
 
-和增量扩容的区别就是创建和原 `bucket` 等大小的新桶，最后清空旧桶和旧的溢出桶
+   和增量扩容的区别就是创建和原 `bucket` 等大小的新桶，最后清空旧桶和旧的溢出桶
 
 如果处于扩容状态，<strong>每次写操作时</strong>，就先搬迁 `bmap` 数据到新桶（增量扩容分到两个桶，等量扩容分到一个桶）再继续，<strong>读会优先从旧桶读。</strong>
 
-##### <strong>为什么字符串不可修改</strong>
+#### 为什么字符串不可修改
 
 1. string 通常指向字符串字面量存储在<strong>只读段</strong>，不可修改
 2. map 中可以使用 string 作为 key，如果 key 可变则其实现会变得复杂
 
-##### 为什么 map 随机遍历？
+#### 为什么 map 随机遍历？
 
 - hash 随机写入
 - 成倍扩容迫使元素顺序变化（分流到两个桶）
@@ -695,9 +696,9 @@ func makemap_small() *hmap {
 
 所以可以说「Go 的 Map 是无序的」。
 
-#### 字符串
+### 字符串
 
-##### <strong>概念</strong>
+#### 概念
 
 `type string string`
 
@@ -705,7 +706,7 @@ func makemap_small() *hmap {
 2. `string` 可以为空（长度为 0），但不会是 `nil`
 3. `string` 对象不可以修改。
 
-##### <strong>数据结构</strong>
+#### 数据结构
 
 ```go
 type StringHeader struct {
@@ -716,11 +717,11 @@ type StringHeader struct {
 
 <strong>字符串分配到只读内存，所有的修改操作都是复制到切片然后修改</strong>
 
-##### <strong>拼接</strong>
+#### 拼接
 
 拼接会先获取长度，然后开辟空间最后复制数据
 
-##### <strong>类型转换</strong>
+#### 类型转换
 
 一般两者之间直接转换会复制一遍，但 `[]byte 转为 string` 在某些情况下不会复制
 
@@ -728,7 +729,7 @@ type StringHeader struct {
 2. 字符串临时拼接时
 3. 字符串比较时
 
-##### 反射转换
+#### 反射转换
 
 <strong>使用反射不需要开辟新空间(使用有风险)</strong>
 
@@ -751,19 +752,47 @@ func UnsafeBytesToString(bs []byte) string {
 
 为什么字符串不能修改：只读字段，map 中的键
 
-#### iota
+### iota
 
 `iota` 代表了 `const` 声明块的行索引（下标从 0 开始）
 
 `const` 块中每一行在 `Go` 中使用 `spec` 数据结构描述，`spec` 声明如下：
 
-## <strong>语言特色</strong>
+```go
+// A ValueSpec node represents a constant or variable declaration
+// (ConstSpec or VarSpec production).
+//
+ValueSpec struct {
+    Doc     *CommentGroup // associated documentation; or nil
+    Names   []*Ident      // value names (len(Names) > 0)
+    Type    Expr          // value type; or nil
+    Values  []Expr        // initial values; or nil
+    Comment *CommentGroup // line comments; or nil
+}
+```
 
-### <strong>函数调用</strong>
+这里我们只关注 `ValueSpec.Names`，这个切片中保存了一行中定义的常量。如果一行定义 N 个常量，那么 `ValueSpec.Names` 的长度即为 N。
+
+`const` 块实际上是 `spec` 类型的切片，用于表示 `const` 中的多行。下面是示意代码。
+
+```go
+for iota, spec := range ValueSpecs {
+    for i, name := range spec.Names {
+        obj := NewConst(name, iota...) //此处将iota传入，用于构造常量
+        ...
+    }
+}
+```
+
+所以 `iota` 就是 `const` 的行索引。
+
+## 语言特色
+
+### 函数调用
 
 #### C
 
-```go
+```c
 int func(int a1,int a2,...) int
 {
     return ...;
@@ -776,15 +805,15 @@ int func(int a1,int a2,...) int
 
 Go 语言完全使用栈来传递参数和返回值并由调用者负责清栈，通过栈传递返回值使得 Go 函数能支持多返回值，调用者清栈则可以实现可变参数的函数。Go 使用值传递的模式传递参数，因此传递数组和结构体时，应该尽量使用指针作为参数来避免大量数据拷贝从而提升性能。
 
-　　Go 方法调用的时候是将接收者作为参数传递给了 callee，接收者分值接收者和指针接收者。
+Go 方法调用的时候是将接收者作为参数传递给了 callee，接收者分值接收者和指针接收者。
 
-　　当传递匿名函数的时候，传递的实际上是函数的入口指针。当使用闭包的时候，Go 通过逃逸分析机制将变量分配到堆内存，变量地址和函数入口地址组成一个存在堆上的结构体，传递闭包的时候，传递的就是这个结构体的地址。
+当传递匿名函数的时候，传递的实际上是函数的入口指针。当使用闭包的时候，Go 通过逃逸分析机制将变量分配到堆内存，变量地址和函数入口地址组成一个存在堆上的结构体，传递闭包的时候，传递的就是这个结构体的地址。
 
-　　Go 的数据类型分为值类型和引用类型，但 Go 的参数传递是值传递。当传递的是值类型的时候，是完全的拷贝，callee 里对参数的修改不影响原值；当传递的是引用类型的时候，callee 里的修改会影响原值。
+Go 的数据类型分为值类型和引用类型，但 Go 的参数传递是值传递。当传递的是值类型的时候，是完全的拷贝，callee 里对参数的修改不影响原值；当传递的是引用类型的时候，callee 里的修改会影响原值。
 
-　　<strong>带返回值的 return 语句对应的是多条机器指令，首先是将返回值写入到 caller 在栈上为返回值分配的空间，然后执行 ret 指令。有 defer 语句的时候，defer 语句里的函数就在 ret 指令之前执行。</strong>
+<strong>带返回值的 return 语句对应的是多条机器指令，首先是将返回值写入到 caller 在栈上为返回值分配的空间，然后执行 ret 指令。有 defer 语句的时候，defer 语句里的函数就在 ret 指令之前执行。</strong>
 
-### <strong>闭包</strong>
+### 闭包
 
 当函数引用外部作用域的变量时，我们称之为闭包。在底层实现上，<strong>闭包由函数地址和引用到的变量的地址组成</strong>，并存储在一个结构体里，在闭包被传递时，实际是该结构体的地址被传递。因为栈帧上的值在该帧的函数退出后就失效了，<strong>因此闭包引用的外部作用域的变量会被分配到堆上。</strong>
 
@@ -794,7 +823,7 @@ Go 语言完全使用栈来传递参数和返回值并由调用者负责清栈�
 
 但是 defer 函数里使用非参数传入的外部函数的变量，将使用到该变量在外部函数生命周期内最终的值。
 
-### <strong>接口</strong>
+### 接口
 
 一组方法签名的集合。其存在静态类型（绑定的实例的类型）动态类型（方法签名）。
 
@@ -802,7 +831,7 @@ Go 语言完全使用栈来传递参数和返回值并由调用者负责清栈�
 
 类型自身实现接口，类型自身和类型指针均可初始化接口，且因为在调用方法时会对接受者进行复制，所以推荐指针接受者实现接口。
 
-#### <strong>数据结构</strong>
+#### 数据结构
 
 ```go
 //src/runtime/runtime2.go 
@@ -843,13 +872,13 @@ type _type struct {
 }
 ```
 
-### <strong>反射</strong>
+### 反射
 
 反射是指在程序运行期对程序本身进行访问和修改的能力
 
 ```go
 reflect.TypeOf //能获取类型信息；
-   reflect.ValueOf //能获取数据的运行时表示；
+reflect.ValueOf //能获取数据的运行时表示；
 ```
 
 #### 三大法则
@@ -941,30 +970,30 @@ fmt.Println(reflect.TypeOf(x), reflect.ValueOf(x))
 
 ```go
 //函数调用
-   /*
-      1.通过 reflect.ValueOf 获取函数 Add 对应的反射对象；
-      2.调用 reflect.rtype.NumIn 获取函数的入参个数；
-      3.多次调用 reflect.ValueOf 函数逐一设置 argv 数组中的各个参数；
-      4.调用反射对象 Add 的 reflect.Value.Call 方法并传入参数列表；
-      5.获取返回值数组、验证数组的长度以及类型并打印其中的数据；
-   */
-   v := reflect.ValueOf(Add) //反射对象
-   if v.Kind() != reflect.Func {
+/*
+   1.通过 reflect.ValueOf 获取函数 Add 对应的反射对象；
+   2.调用 reflect.rtype.NumIn 获取函数的入参个数；
+   3.多次调用 reflect.ValueOf 函数逐一设置 argv 数组中的各个参数；
+   4.调用反射对象 Add 的 reflect.Value.Call 方法并传入参数列表；
+   5.获取返回值数组、验证数组的长度以及类型并打印其中的数据；
+*/
+v := reflect.ValueOf(Add) //反射对象
+if v.Kind() != reflect.Func {
+   return
+}
+t := v.Type()
+argv := make([]reflect.Value, t.NumIn()) //入参个数
+for i := range argv {
+   if t.In(i).Kind() != reflect.Int {
       return
    }
-   t := v.Type()
-   argv := make([]reflect.Value, t.NumIn()) //入参个数
-   for i := range argv {
-      if t.In(i).Kind() != reflect.Int {
-         return
-      }
-      argv[i] = reflect.ValueOf(i) //填充参数
-   }
-   result := v.Call(argv) //调用方法
-   if len(result) != 1 || result[0].Kind() != reflect.Int {
-      return
-   }
-   fmt.Println(result[0].Int()) // #=> 1
+   argv[i] = reflect.ValueOf(i) //填充参数
+}
+result := v.Call(argv) //调用方法
+if len(result) != 1 || result[0].Kind() != reflect.Int {
+   return
+}
+fmt.Println(result[0].Int()) // #=> 1
 ```
 
 #### 获取匿名字段
@@ -1100,23 +1129,23 @@ fmt.Printf("type of ws:%T\n", ws)
 
 1. 定义泛型类型时，基础类型不能只有类型形参
 
-`type CommonType[T int | string | float64] T` <strong>错误</strong>
+   `type CommonType[T int | string | float64] T` <strong>错误</strong>
 
-1. 当类型约束的一些写法会被编译器误认为是表达式时会报错。
+2. 当类型约束的一些写法会被编译器误认为是表达式时会报错。
 
-```go
-type NewT[T *int] []T //T *int会被编译器误认为是表达式 T乘以int，而不是int指针
-type NewType2[T *int|*float64] []T // 和上面一样，这里不光*被会认为是乘号，| 还会被认为是按位或操作
-type NewType3 [T (int)] []T
-```
+   ```go
+   type NewT[T *int] []T //T *int会被编译器误认为是表达式 T乘以int，而不是int指针
+   type NewType2[T *int|*float64] []T // 和上面一样，这里不光*被会认为是乘号，| 还会被认为是按位或操作
+   type NewType3 [T (int)] []T
+   ```
 
-为了避免这种误解，解决办法就是给类型约束包上 `interface{}` 或 `加上逗号` 消除歧义
+   为了避免这种误解，解决办法就是给类型约束包上 `interface{}` 或 `加上逗号` 消除歧义
 
-```go
-type NewT1[T interface{ *int | *float32 }] []T
-type NewT2[T *int,] []T
-type NewT3[T *int | *float32,] []T
-```
+   ```go
+   type NewT1[T interface{ *int | *float32 }] []T
+   type NewT2[T *int,] []T
+   type NewT3[T *int | *float32,] []T
+   ```
 
 ##### 泛型类型的套娃
 
@@ -1370,109 +1399,109 @@ type StringProcessor interface {
 
 1. 用 `|` 连接多个类型的时候，类型之间不能有相交的部分(即必须是不交集)：
 
-```go
-type MyInt int
+   ```go
+   type MyInt int
 
-// 错误，MyInt的底层类型是int,和 ~int 有相交的部分
-type _ interface {
-    ~int | MyInt
-}
-```
+   // 错误，MyInt的底层类型是int,和 ~int 有相交的部分
+   type _ interface {
+       ~int | MyInt
+   }
+   ```
 
-但是相交的类型中是接口的话，则不受这一限制：
+   但是相交的类型中是接口的话，则不受这一限制：
 
-```go
-type MyInt int
+   ```go
+   type MyInt int
 
-type _ interface {
-    ~int | interface{ MyInt }  // 正确
-}
+   type _ interface {
+       ~int | interface{ MyInt }  // 正确
+   }
 
-type _ interface {
-    interface{ ~int } | MyInt // 也正确
-}
+   type _ interface {
+       interface{ ~int } | MyInt // 也正确
+   }
 
-type _ interface {
-    interface{ ~int } | interface{ MyInt }  // 也正确
-}
-```
+   type _ interface {
+       interface{ ~int } | interface{ MyInt }  // 也正确
+   }
+   ```
 
-1. 类型的并集中不能有类型形参
+2. 类型的并集中不能有类型形参
 
-```go
-type MyInf[T ~int | ~string] interface {
-    ~float32 | T  // 错误。T是类型形参
-}
+   ```go
+   type MyInf[T ~int | ~string] interface {
+       ~float32 | T  // 错误。T是类型形参
+   }
 
-type MyInf2[T ~int | ~string] interface {
-    T  // 错误
-}
-```
+   type MyInf2[T ~int | ~string] interface {
+       T  // 错误
+   }
+   ```
 
-1. 接口不能直接或间接地并入自己
+3. 接口不能直接或间接地并入自己
 
-```go
-type Bad interface {
-    Bad // 错误，接口不能直接并入自己
-}
+   ```go
+   type Bad interface {
+       Bad // 错误，接口不能直接并入自己
+   }
 
-type Bad2 interface {
-    Bad1
-}
-type Bad1 interface {
-    Bad2 // 错误，接口Bad1通过Bad2间接并入了自己
-}
+   type Bad2 interface {
+       Bad1
+   }
+   type Bad1 interface {
+       Bad2 // 错误，接口Bad1通过Bad2间接并入了自己
+   }
 
-type Bad3 interface {
-    ~int | ~string | Bad3 // 错误，通过类型的并集并入了自己
-}
-```
+   type Bad3 interface {
+       ~int | ~string | Bad3 // 错误，通过类型的并集并入了自己
+   }
+   ```
 
-1. 接口的并集成员个数大于一的时候不能直接或间接并入 `comparable` 接口
+4. 接口的并集成员个数大于一的时候不能直接或间接并入 `comparable` 接口
 
-```go
-type OK interface {
-    comparable // 正确。只有一个类型的时候可以使用 comparable
-}
+   ```go
+   type OK interface {
+       comparable // 正确。只有一个类型的时候可以使用 comparable
+   }
 
-type Bad1 interface {
-    []int | comparable // 错误，类型并集不能直接并入 comparable 接口
-}
+   type Bad1 interface {
+       []int | comparable // 错误，类型并集不能直接并入 comparable 接口
+   }
 
-type CmpInf interface {
-    comparable
-}
-type Bad2 interface {
-    chan int | CmpInf  // 错误，类型并集通过 CmpInf 间接并入了comparable
-}
-type Bad3 interface {
-    chan int | interface{comparable}  // 理所当然，这样也是不行的
-}
-```
+   type CmpInf interface {
+       comparable
+   }
+   type Bad2 interface {
+       chan int | CmpInf  // 错误，类型并集通过 CmpInf 间接并入了comparable
+   }
+   type Bad3 interface {
+       chan int | interface{comparable}  // 理所当然，这样也是不行的
+   }
+   ```
 
-1. 带方法的接口(无论是基本接口还是一般接口)，都不能写入接口的并集中
+5. 带方法的接口(无论是基本接口还是一般接口)，都不能写入接口的并集中
 
-```go
-type _ interface {
-    ~int | ~string | error // 错误，error是带方法的接口(一般接口) 不能写入并集中
-}
+   ```go
+   type _ interface {
+       ~int | ~string | error // 错误，error是带方法的接口(一般接口) 不能写入并集中
+   }
 
-type DataProcessor[T any] interface {
-    ~string | ~[]byte
+   type DataProcessor[T any] interface {
+       ~string | ~[]byte
 
-    Process(data T) (newData T)
-    Save(data T) error
-}
+       Process(data T) (newData T)
+       Save(data T) error
+   }
 
-// 错误，实例化之后的 DataProcessor[string] 是带方法的一般接口，不能写入类型并集
-type _ interface {
-    ~int | ~string | DataProcessor[string] 
-}
+   // 错误，实例化之后的 DataProcessor[string] 是带方法的一般接口，不能写入类型并集
+   type _ interface {
+       ~int | ~string | DataProcessor[string]
+   }
 
-type Bad[T any] interface {
-    ~int | ~string | DataProcessor[T]  // 也不行
-}
-```
+   type Bad[T any] interface {
+       ~int | ~string | DataProcessor[T]  // 也不行
+   }
+   ```
 
 泛型的加入，无疑增加了复杂度。我个人认为，能不用泛型就不用泛型。在演讲中，两位大佬提到，在以下场景可以考虑使用泛型：
 
@@ -1482,9 +1511,9 @@ type Bad[T any] interface {
 
 注意，目前 Go 方法不支持类型参数，所以，如果方法有需要泛型的场景，可以转为函数的形式。
 
-## <strong>常见关键字</strong>
+## 常见关键字
 
-### <strong>for range</strong>
+### for range
 
 使用 `for range` 最终都会转换为普通的 `for` 循环
 
@@ -1492,19 +1521,19 @@ type Bad[T any] interface {
 
 1. 遍历数组时同时修改数组的元素（追加）,不会造成无限循环
 
-```go
-func testSliceRange() {
-        nums := []int{1, 2, 3, 4}
-        for i := range nums {
-                nums = append(nums, 1)
-                fmt.Println(nums[i])
-        }
-}
-```
+   ```go
+   func testSliceRange() {
+           nums := []int{1, 2, 3, 4}
+           for i := range nums {
+                   nums = append(nums, 1)
+                   fmt.Println(nums[i])
+           }
+   }
+   ```
 
-1. `for _,v := range nums` 的 `v` 是同一个变量
-2. 遍历清空数组，切片，哈希表这些地址连续的结构时会直接选择清空这一片的内容
-3. 使用 `for range` 遍历 `map` 时被引入随机性，强调不要依赖 `map` 的遍历顺序
+2. `for _,v := range nums` 的 `v` 是同一个变量
+3. 遍历清空数组，切片，哈希表这些地址连续的结构时会直接选择清空这一片的内容
+4. 使用 `for range` 遍历 `map` 时被引入随机性，强调不要依赖 `map` 的遍历顺序
 
 #### 循环结构
 
@@ -1517,53 +1546,53 @@ for Ninit ; Left ; Right {
 
 编译器会在编译期间把所有 `for range` 转换为经典循环。
 
-##### <strong>数组和切片</strong>
+##### 数组和切片
 
 1. 遍历数组或者切片清空元素
 
-直接调用 `runtime.memclrNoHeapPointers` 清空全部数据并更新遍历数组的索引
+   直接调用 `runtime.memclrNoHeapPointers` 清空全部数据并更新遍历数组的索引
 
-1. `for range a {}` 直接转换为下列形式
+2. `for range a {}` 直接转换为下列形式
 
-```go
-ha := a // 复制数组
-hv1 := 0
-hn := len(ha) // 获取长度
-v1 := hv1
-for ; hv1 < hn; hv1++ {
-    ...
-}
-```
+   ```go
+   ha := a // 复制数组
+   hv1 := 0
+   hn := len(ha) // 获取长度
+   v1 := hv1
+   for ; hv1 < hn; hv1++ {
+       ...
+   }
+   ```
 
-1. `for i := range a {}` 在循环体中添加了 `v1 = hv1` 语句，传递遍历数组时的索引
+3. `for i := range a {}` 在循环体中添加了 `v1 = hv1` 语句，传递遍历数组时的索引
 
-```go
-ha := a
-hv1 := 0
-hn := len(ha)
-v1 := hv1
-for ; hv1 < hn; hv1++ {
-    v1 = hv1
-    ...
-}
-```
+   ```go
+   ha := a
+   hv1 := 0
+   hn := len(ha)
+   v1 := hv1
+   for ; hv1 < hn; hv1++ {
+       v1 = hv1
+       ...
+   }
+   ```
 
-1. `for i,v := range a {}`  循环使用 `v` 变量
+4. `for i,v := range a {}`  循环使用 `v` 变量
 
-```go
-ha := a
-hv1 := 0
-hn := len(ha)
-v1 := hv1 // 下标
-v2 := nil // 值
-for ; hv1 < hn; hv1++ {
-    tmp := ha[hv1]
-    v1, v2 = hv1, tmp
-    ...
-}
-```
+   ```go
+   ha := a
+   hv1 := 0
+   hn := len(ha)
+   v1 := hv1 // 下标
+   v2 := nil // 值
+   for ; hv1 < hn; hv1++ {
+       tmp := ha[hv1]
+       v1, v2 = hv1, tmp
+       ...
+   }
+   ```
 
-##### <strong>哈希表</strong>
+##### 哈希表
 
 编译器会根据 `range` 返回值的数量在循环体中插入需要的赋值语句：
 
@@ -1586,7 +1615,7 @@ for ; hit.key != nil; mapiternext(&hit) {
 
 注意：hash 表的遍历时插入是随机的，不保证是否会被遍历到。
 
-##### <strong>字符串</strong>
+##### 字符串
 
 遍历时会获取字符串的索引对应字节转换为 `rune` 类型，并更新索引。
 
@@ -1604,7 +1633,7 @@ for hv1 := 0; hv1 < len(ha); {
 }
 ```
 
-##### <strong>channel</strong>
+##### channel
 
 `for v := range ch {}` 会被转换为下列，(channel 关闭了会结束,没数据会阻塞)
 
@@ -1618,19 +1647,19 @@ for ; hb != false; hv1, hb = <-ha { // 会判断是否close
 }
 ```
 
-### <strong>select</strong>
+### select
 
 #### 现象
 
 1. 非阻塞收发操作
 
-如果存在可收发的 channel 时会直接处理该 channel 对应的操作
+   如果存在可收发的 channel 时会直接处理该 channel 对应的操作
 
-如果不存在上述情况，且存在 `default` 则执行 `default` 语句
+   如果不存在上述情况，且存在 `default` 则执行 `default` 语句
 
-1. 多个 channel 同时响应会随机选一个执行
+2. 多个 channel 同时响应会随机选一个执行
 
-为了避免饥饿问题发生
+   为了避免饥饿问题发生
 
 #### 实现原理
 
@@ -1640,87 +1669,83 @@ for ; hb != false; hv1, hb = <-ha { // 会判断是否close
 
 1. 空 `select`
 
-直接调用 `runtime.block()` 阻塞
+   直接调用 `runtime.block()` 阻塞
 
-1. `select` 中只有一个 `case`
+2. `select` 中只有一个 `case`
 
-转换为 `if` 语句，如果 `chan` 为 `nil` 则直接阻塞
+   转换为 `if` 语句，如果 `chan` 为 `nil` 则直接阻塞
 
-```go
-if ch == nil { // nil 直接阻塞
-    block()
-}
-v, ok := <-ch // case ch <- v
-```
+   ```go
+   if ch == nil { // nil 直接阻塞
+       block()
+   }
+   v, ok := <-ch // case ch <- v
+   ```
 
-1. `select` 存在两个 `case`，其中一个 `case` 是 `default`
+3. `select` 存在两个 `case`，其中一个 `case` 是 `default`
 
-非阻塞接发消息。
+   非阻塞接发消息。
 
-1. `select` 存在多个 `case`
-2. 编译期间将所有的 `case` 转换成包含 `Channel` 以及类型等信息的 <u>scase</u> 结构体并展开 `select` 为 `selectgo`。
-3. 通过 `selectgo` 从多个就绪的 `channel` 中返回一个可执行的 `channel` 返回对应的 `case索引`
+4. `select` 存在多个 `case`
+   1. 编译期间将所有的 `case` 转换成包含 `Channel` 以及类型等信息的 `scase` 结构体并展开 `select` 为 `selectgo`。
+   2. 通过 `selectgo` 从多个就绪的 `channel` 中返回一个可执行的 `channel` 返回对应的 `case索引`
 
-```go
-type scase struct {
-        c    *hchan //操作的chan         
-        elem unsafe.Pointer //读取或者写入的数据
-}
-```
+   ```go
+   type scase struct {
+           c    *hchan //操作的chan
+           elem unsafe.Pointer //读取或者写入的数据
+   }
+   ```
 
 `selectgo` 函数：初始化（确认加锁和轮训顺序），循环（查找就绪 Channel，没有就绪的就写入收发队列并阻塞，唤醒后找到对应 channel）
 
 1. 随机生成一个遍历的<strong>轮询顺序</strong> `pollOrder` (防止饥饿)并根据 Channel 地址排序生成<strong>锁定顺序</strong> `lockOrder`(排序去重，防止重复加锁)；
 
-<strong>注意如果尝试写入数据到已经关闭的 channel 则会 panic</strong>
+   <strong>注意如果尝试写入数据到已经关闭的 channel 则会 panic</strong>
 
-1. 根据 `pollOrder` 遍历所有的 `case` 查看是否有可以立刻处理的 Channel；
+2. 根据 `pollOrder` 遍历所有的 `case` 查看是否有可以立刻处理的 Channel；
 
-```go
-1. 如果存在，直接获取 `case` 对应的索引并返回，解锁所有channel；
+   1. 如果存在，直接获取 `case` 对应的索引并返回，解锁所有channel；
+   2. 如果不存在，但存在`default`，解锁并返回。
+   3. 如果不存在，则将当前go程加入到所有`channel`的收发队列<strong>并等待唤醒</strong>
 
-1. 如何不存在，但存在`default`，解锁并返回。
+3. 当调度器唤醒当前 Goroutine 时，会再次按照 `lockOrder` 遍历所有的 `case`，从中对比找到需要被处理的 `case` 的索引。
 
-1. 如果不存在，则将当前go程加入到所有`channel`的收发队列<strong>并等待唤醒</strong>
-```
-
-1. 当调度器唤醒当前 Goroutine 时，会再次按照 `lockOrder` 遍历所有的 `case`，从中对比找到需要被处理的 `case` 的索引。
-
-### <strong>Defer</strong>
+### Defer
 
 <strong>延迟调用</strong>：使用 defer 的最常见场景是在函数调用结束后完成一些收尾工作，例如在 defer 中回滚数据库的事务或者文件描述符的关闭。
 
 #### 规则
 
-1. <strong>作用域</strong>：<strong>向 </strong><strong>defer</strong><strong> 关键字传入的函数会在函数返回之前按照栈的顺序执行。</strong>
+1. <strong>作用域</strong>：<strong>向 defer 关键字传入的函数会在函数返回之前按照栈的顺序执行。</strong>
 
-定义 `defer` 类似于入栈操作，执行 defer 类似于出栈操作。
+   定义 `defer` 类似于入栈操作，执行 defer 类似于出栈操作。
 
-1. <strong>预计算参数：延迟函数的参数在 defer 语句出现时就已经确定下来了</strong>
+2. <strong>预计算参数：延迟函数的参数在 defer 语句出现时就已经确定下来了</strong>
 
-```go
-func deferFuncParameter() {
-    var aInt = 1
-    defer fmt.Println(aInt)
-    aInt = 2
-    return
-}
-// output: 1
-```
+   ```go
+   func deferFuncParameter() {
+       var aInt = 1
+       defer fmt.Println(aInt)
+       aInt = 2
+       return
+   }
+   // output: 1
+   ```
 
-1. <strong>延迟函数可能操作主函数的具名返回值</strong>
+3. <strong>延迟函数可能操作主函数的具名返回值</strong>
 
-```go
-func deferFuncReturn() (ret int) {
-    i := 1
-    defer func() {
-       result++
-    }()
-    return i
-}
-// output: 2
-// ret = i ; defer ; return
-```
+   ```go
+   func deferFuncReturn() (ret int) {
+       i := 1
+       defer func() {
+          result++
+       }()
+       return i
+   }
+   // output: 2
+   // ret = i ; defer ; return
+   ```
 
 #### 数据结构
 
@@ -1742,44 +1767,44 @@ type _defer struct {
 
 根据条件不同，存在三种机制处理 `defer`
 
-##### <strong>堆中分配 [兜底方案] 1.1 ~ 1.12，</strong>
+##### 堆中分配 [兜底方案] 1.1 ~ 1.12，
 
-- 编译期将 `defer` 关键字转换成 <u>deferproc</u> 函数并在调用 `defer` 关键字的函数返回之前插入 <u>deferreturn</u><u>函数</u>；
-- 运行时调用 <u>deferproc</u> 会将一个新的 <u>defer</u> 结构体追加到当前 `Goroutine` 的链表头；
-- 运行时调用 <u>deferreturn</u> 会从 `Goroutine` 的链表中取出 <u>_defer</u> 结构并依次执行；
+- 编译期将 `defer` 关键字转换成 `deferproc` 函数并在调用 `defer` 关键字的函数返回之前插入 `deferreturn` 函数；
+- 运行时调用 `deferproc` 会将一个新的 `defer` 结构体追加到当前 `Goroutine` 的链表头；
+- 运行时调用 `deferreturn` 会从 `Goroutine` 的链表中取出 `_defer` 结构并依次执行；
 
-##### <strong>栈中分配 [函数中出现最多一次] 1.13</strong>
+##### 栈中分配 [函数中出现最多一次] 1.13
 
 编译器会将 `runtime._defer` 分配到栈上
 
-##### <strong>开放编码 [defer <= 8，return * defer <=15] 1.14</strong>
+##### 开放编码 [defer <= 8，return * defer <=15] 1.14
 
 使用<strong>代码内联</strong>优化 `defer` 关键字.
 
 1. 编译期间判断 `defer`(`<8`)和 `return` 数量来确定是否开启代码优化。
 2. 编译期间在栈上创建 `8bit` 的 `延迟比特` 数组。每一位表示对应的 defer 是否需要被执行。
-3. 执行：如果 `defer` 的执行可以在编译时确定则直接插入到返回语句前，否则在运行中通过 <u>deferreturn</u> 和 `延迟比特` 判断。
+3. 执行：如果 `defer` 的执行可以在编译时确定则直接插入到返回语句前，否则在运行中通过 `deferreturn` 和 `延迟比特` 判断。
 
-### <strong>panic 和 recover</strong>
+### panic 和 recover
 
 - `panic` 能够改变程序的控制流，调用 `panic` 后会立刻停止执行当前函数的剩余代码，并在当前 Goroutine 中递归执行调用方的 `defer`；
 - `recover` 可以中止 `panic` 造成的程序崩溃。它是一个只能在 `defer` 中发挥作用的函数，在其他作用域中调用不会发挥作用；
 
-#### <strong>现象</strong>
+#### 现象
 
 1. <strong>跨协程失败</strong>
 
-`panic` 只会触发当前函数的 `延迟调用`，如果没有被捕获，最后结束程序。
+   `panic` 只会触发当前函数的 `延迟调用`，如果没有被捕获，最后结束程序。
 
-1. 无效的崩溃恢复
+2. 无效的崩溃恢复
 
-`recover` 必须在 `defer` 中使用才可以捕获后续的 `panic`
+   `recover` 必须在 `defer` 中使用才可以捕获后续的 `panic`
 
-1. 嵌套崩溃
+3. 嵌套崩溃
 
-可以在 `defer` 中 `panic`，但可以被 `recovery` 捕获。
+   可以在 `defer` 中 `panic`，但可以被 `recovery` 捕获。
 
-### <strong>make 和 new</strong>
+### make 和 new
 
 `make` 初始化内置的数据结构，`chan，map，slice` 。
 
@@ -1791,7 +1816,7 @@ type _defer struct {
 
 <strong>都会先进行逃逸分析，然后再进行内存分配。</strong>
 
-## <strong>并发</strong><strong>编程</strong>
+## 并发编程
 
 ### Goroutine
 
@@ -1800,7 +1825,7 @@ type _defer struct {
 1. 对于 进程、线程，都是有内核进行调度，有 CPU 时间片的概念，进行 抢占式调度（有多种调度算法）
 2. 对于 协程(用户级线程)，这是对内核透明的，也就是系统并不知道有协程的存在，是完全由用户自己的程序进行调度的，因为是由用户程序自己控制，那么就很难像抢占式调度那样做到强制的 CPU 控制权切换到其他进程/线程，通常只能进行 协作式调度，需要协程自己主动把控制权转让出去之后，其他协程才能被执行到。
 
-#### goroutine 和协程区别　　
+#### goroutine 和协程区别
 
 1. 本质上，goroutine 就是协程。 对 goroutine 调度进行了封装和处理，当遇到长时间执行或者进行系统调用时，会主动把当前 goroutine 的 CPU (P) 转让出去，让其他 goroutine 能被调度并执行，也就是 Golang 从语言层面支持了协程。
 2. Go 的一大特色就是从语言层面原生支持协程，在函数或者方法前面加 go 关键字就可创建一个协程。
@@ -1821,7 +1846,7 @@ goroutine 远比线程小
 1. 线程：涉及模式切换(从用户态切换到内核态)、16 个寄存器、PC、SP...等寄存器的刷新等。
 2. goroutine：只有三个寄存器的值修改 - PC / SP / DX.
 
-### <strong>乐观锁，悲观锁</strong>
+### 乐观锁，悲观锁
 
 存在共享资源 X 需要被多个线程修改：
 
@@ -1841,7 +1866,7 @@ goroutine 远比线程小
 
 #### CAS
 
-<strong>CAS</strong><strong>用来确保在乐观锁下对某一共享变量的操作没有被其他线程修改过。</strong>
+<strong>CAS用来确保在乐观锁下对某一共享变量的操作没有被其他线程修改过。</strong>
 
 CAS（V，A，B）：内存位置（V）、预期原值（A）和新值 (B)，如果内存地址里面的值和 A 的值是一样的，那么就将内存里面的值更新成 B。CAS 是通过无限循环来获取数据的，如果在第一轮循环中，a 线程获取地址里面的值被 b 线程修改了，那么 a 线程需要自旋，到下次循环才有可能机会执行。
 
@@ -1880,7 +1905,7 @@ func (a *ABA) CompareAndSwap(old *value, new interface{}) bool {
 }
 ```
 
-### <strong>死锁</strong>
+### 死锁
 
 发生的必要条件，打破任意一个即可。
 
@@ -1897,7 +1922,7 @@ func (a *ABA) CompareAndSwap(old *value, new interface{}) bool {
 
 [go 排查死锁](https://blog.csdn.net/u013536232/article/details/107868474)
 
-### <strong>并发</strong><strong>哲学</strong>
+### 并发哲学
 
 CSP 通信顺序进程（在进程之间正确通信）作为 Go 的核心思想之一，让并发程序更容易被编写和理解。
 
@@ -1907,7 +1932,7 @@ CSP 通信顺序进程（在进程之间正确通信）作为 Go 的核心思想
 
 ![](/images/go/figure-13.png)
 
-### <strong>atomic</strong>
+### atomic
 
 #### 基本操作
 
@@ -1967,7 +1992,7 @@ func StorePointer(addr *unsafe.Pointer, val unsafe.Pointer)
 // https://juejin.cn/post/6907091130039894023
 ```
 
-#### <strong>atomic.Value</strong>
+#### atomic.Value
 
 内部第一次通过禁用调度器并通过 CAS 来存储值和类型，否则通过原子操作存储值。
 
@@ -2038,11 +2063,11 @@ func (v *Value) Load() (val interface{}) {
 }
 ```
 
-### <strong>context</strong>
+### context
 
 在 go 程构建的树形结构中同步信号来减少计算资源浪费。
 
-建议直接看这个<u>《go 专家编程》context 实现</u>
+建议直接看这个[《Go 专家编程》Context 实现](https://www.bookstack.cn/read/GoExpertProgramming/chapter05-5.3-context.md)
 
 #### Context
 
@@ -2085,90 +2110,90 @@ type cancelCtx struct {
 
 1. `Done()` 返回 `errchan`
 
-```go
-func (c *cancelCtx) Done() <-chan struct{} {
-   d := c.done.Load()
-   if d != nil {
+   ```go
+   func (c *cancelCtx) Done() <-chan struct{} {
+      d := c.done.Load()
+      if d != nil {
+         return d.(chan struct{})
+      }
+      c.mu.Lock()
+      defer c.mu.Unlock()
+      d = c.done.Load()
+      if d == nil {
+         d = make(chan struct{}) // 懒汉模式创建
+         c.done.Store(d)
+      }
       return d.(chan struct{})
    }
-   c.mu.Lock()
-   defer c.mu.Unlock()
-   d = c.done.Load()
-   if d == nil {
-      d = make(chan struct{}) // 懒汉模式创建
-      c.done.Store(d)
-   }
-   return d.(chan struct{})
-}
-```
+   ```
 
-1. `Err()` 返回错误
+2. `Err()` 返回错误
 
-```go
-func (c *cancelCtx) Err() error {
-   c.mu.Lock()
-   err := c.err
-   c.mu.Unlock()
-   return err
-}
-```
-
-1. `cancel ()` 取消当前上下文
-2. 判断是否取消 `ctx`
-3. 关闭通知 `channel`
-4. `cancel` 下游
-5. 删除下游节点
-6. 把自己从上游移除
-
-```go
-func (c *cancelCtx) cancel(removeFromParent bool, err error) {
-   if err == nil {
-      panic("context: internal error: missing cancel error")
-   }
-   c.mu.Lock()
-   // 判断是否取消
-   if c.err != nil {
+   ```go
+   func (c *cancelCtx) Err() error {
+      c.mu.Lock()
+      err := c.err
       c.mu.Unlock()
-      return // already canceled
+      return err
    }
-   c.err = err
-   // 关闭channel
-   d, _ := c.done.Load().(chan struct{})
-   if d == nil {
-      c.done.Store(closedchan) // 放入关闭的channel
-   } else {
-      close(d) // 关闭channel
-   }
-   // cancel下游
-   for child := range c.children {
-      // NOTE: acquiring the child's lock while holding parent's lock.
-      child.cancel(false, err)
-   }
-   // 删除下游节点
-   c.children = nil
-   c.mu.Unlock()
+   ```
 
-   // 把自己从上游移除
-   if removeFromParent {
-      removeChild(c.Context, c)
+3. `cancel ()` 取消当前上下文
+   1. 判断是否取消 `ctx`
+   2. 关闭通知 `channel`
+   3. `cancel` 下游
+   4. 删除下游节点
+   5. 把自己从上游移除
+
+   ```go
+   func (c *cancelCtx) cancel(removeFromParent bool, err error) {
+      if err == nil {
+         panic("context: internal error: missing cancel error")
+      }
+      c.mu.Lock()
+      // 判断是否取消
+      if c.err != nil {
+         c.mu.Unlock()
+         return // already canceled
+      }
+      c.err = err
+      // 关闭channel
+      d, _ := c.done.Load().(chan struct{})
+      if d == nil {
+         c.done.Store(closedchan) // 放入关闭的channel
+      } else {
+         close(d) // 关闭channel
+      }
+      // cancel下游
+      for child := range c.children {
+         // NOTE: acquiring the child's lock while holding parent's lock.
+         child.cancel(false, err)
+      }
+      // 删除下游节点
+      c.children = nil
+      c.mu.Unlock()
+
+      // 把自己从上游移除
+      if removeFromParent {
+         removeChild(c.Context, c)
+      }
    }
-}
-```
+   ```
 
-1. `WithCancel()`
+4. `WithCancel()`
 
-主动调用 `Cancel()` 会从父节点移除
+   主动调用 `Cancel()` 会从父节点移除
 
-```go
-func WithCancel(parent Context) (ctx Context, cancel CancelFunc) {
-   if parent == nil {
-      panic("cannot create context from nil parent")
+   ```go
+   func WithCancel(parent Context) (ctx Context, cancel CancelFunc) {
+      if parent == nil {
+         panic("cannot create context from nil parent")
+      }
+      c := newCancelCtx(parent) // 初始化cancel实例
+      propagateCancel(parent, &c) // 将 cancelCtx 实例添加到其父节点的 children 中 (如果父节点也可以被 cancel 的话)
+      return &c, func() { c.cancel(true, Canceled) } // 返回 cancelCtx 实例和 cancel () 方法
    }
-   c := newCancelCtx(parent) // 初始化cancel实例
-   propagateCancel(parent, &c) // 将 cancelCtx 实例添加到其父节点的 children 中 (如果父节点也可以被 cancel 的话)
-   return &c, func() { c.cancel(true, Canceled) } // 返回 cancelCtx 实例和 cancel () 方法
-}
-```
+   ```
 
 #### timerCtx
 
@@ -2189,30 +2214,30 @@ type timerCtx struct {
 
 1. `cancel()`
 
-和 `cancelCtx` 差不多，但是最后需要停止 `timer`
+   和 `cancelCtx` 差不多，但是最后需要停止 `timer`
 
-```go
-func (c *timerCtx) cancel(removeFromParent bool, err error) {
-   c.cancelCtx.cancel(false, err)
-   if removeFromParent {
-      removeChild(c.cancelCtx.Context, c)
+   ```go
+   func (c *timerCtx) cancel(removeFromParent bool, err error) {
+      c.cancelCtx.cancel(false, err)
+      if removeFromParent {
+         removeChild(c.cancelCtx.Context, c)
+      }
+      c.mu.Lock()
+      if c.timer != nil {
+         c.timer.Stop()
+         c.timer = nil
+      }
+      c.mu.Unlock()
    }
-   c.mu.Lock()
-   if c.timer != nil {
-      c.timer.Stop()
-      c.timer = nil
-   }
-   c.mu.Unlock()
-}
-```
+   ```
 
-1. `WithTimeout()`
+2. `WithTimeout()`
 
-- 判断当前截止日期是否比新的早
-- 初始化一个 `timerCtx` 实例
-- 将 `timerCtx` 实例添加到其父节点的 `children` 中 (如果父节点也可以被 `cancel` 的话)
-- <strong>启动定时器，定时器到期后会自动 cancel 本 context，然后从父节点删除</strong>
-- 返回 `timerCtx` 和 `cancel ()` 方法
+   - 判断当前截止日期是否比新的早
+   - 初始化一个 `timerCtx` 实例
+   - 将 `timerCtx` 实例添加到其父节点的 `children` 中 (如果父节点也可以被 `cancel` 的话)
+   - <strong>启动定时器，定时器到期后会自动 cancel 本 context，然后从父节点删除</strong>
+   - 返回 `timerCtx` 和 `cancel ()` 方法
 
 #### valueCtx
 
@@ -2222,39 +2247,39 @@ func (c *timerCtx) cancel(removeFromParent bool, err error) {
 
 1. `WithValue()`
 
-```go
-func WithValue(parent Context, key, val interface{}) Context {
-   if parent == nil {
-      panic("cannot create context from nil parent")
+   ```go
+   func WithValue(parent Context, key, val interface{}) Context {
+      if parent == nil {
+         panic("cannot create context from nil parent")
+      }
+      if key == nil {
+         panic("nil key")
+      }
+      if !reflectlite.TypeOf(key).Comparable() {
+         panic("key is not comparable")
+      }
+      return &valueCtx{parent, key, val}
    }
-   if key == nil {
-      panic("nil key")
+   ```
+
+2. `Value()`
+
+   当前 `ctx` 没有则去 `上游ctx` 寻找
+
+   ```go
+   func (c *valueCtx) Value(key interface{}) interface{} {
+           if c.key == key {
+                   return c.val
+           }
+           return c.Context.Value(key)
    }
-   if !reflectlite.TypeOf(key).Comparable() {
-      panic("key is not comparable")
-   }
-   return &valueCtx{parent, key, val}
-}
-```
+   ```
 
-1. `Value()`
-
-当前 `ctx` 没有则去 `上游ctx` 寻找
-
-```go
-func (c *valueCtx) Value(key interface{}) interface{} {
-        if c.key == key {
-                return c.val
-        }
-        return c.Context.Value(key)
-}
-```
-
-### <strong>同步原语和锁（SYNC）</strong>
+### 同步原语和锁（SYNC）
 
 #### 互斥锁
 
-##### <strong>数据结构</strong>
+##### 数据结构
 
 ```go
 type Mutex struct {
@@ -2270,7 +2295,7 @@ type Mutex struct {
 
 ![](/images/go/figure-14.png)
 
-##### <strong>加锁</strong>
+##### 加锁
 
 ```go
 func (m *Mutex) Lock() {
@@ -2288,7 +2313,7 @@ func (m *Mutex) Lock() {
 3. 可以自旋就将 `woken` 置为 `1`,然后 `空转` 尝试获取锁
 4. 否则就直接阻塞等待被唤醒
 
-##### <strong>解锁</strong>
+##### 解锁
 
 ```go
 func (m *Mutex) Unlock() {
@@ -2305,20 +2330,20 @@ func (m *Mutex) Unlock() {
 1. `饥饿模式` 下会直接把锁给下一个等待者
 2. `普通模式` 下如果没有等待的协程，就选择 `唤醒等待者`（有的话）或者 `直接返回`
 
-##### <strong>自旋</strong>
+##### 自旋
 
 1. 好处
 
-更充分的利用 `CPU`，尽量避免协程切换
+   更充分的利用 `CPU`，尽量避免协程切换
 
-1. 自旋条件;
-2. 多 CPU
-3. 当前协程为了获取此锁进入自旋数量 `<4`
-4. 当前机器上 `至少存在一个正在运行的处理器P` 且 `其运行队列为空`
+2. 自旋条件;
+   1. 多 CPU
+   2. 当前协程为了获取此锁进入自旋数量 `<4`
+   3. 当前机器上 `至少存在一个正在运行的处理器P` 且 `其运行队列为空`
 
 总结：当 CPU 闲着的时候可以让它忙一下。
 
-##### <strong>饥饿模式</strong>
+##### 饥饿模式
 
 当自旋的协程每次都抢到锁，为了防止正常阻塞的等待锁的协程不被饿死，当协程等待时间超过 `1ms` 时就会启动饥饿模式，处于饥饿模式下，不会启动自旋过程，也即一旦有协程释放了锁，那么一定会唤醒协程，被唤醒的协程将会成功获取锁，同时也会把等待计数减 1。
 
@@ -2326,7 +2351,7 @@ func (m *Mutex) Unlock() {
 
 #### 读写锁
 
-##### <strong>数据结构</strong>
+##### 数据结构
 
 ```go
 type RWMutex struct {
@@ -2345,7 +2370,7 @@ const rwmutexMaxReaders = 1 << 30
 3. `readerCount`：正在读协程的个数，<strong>用于阻塞读者</strong>
 4. `readerWait`：阻塞写的读协程的个数，<strong>用于读解锁时唤醒写协程</strong>
 
-##### <strong>写锁</strong>
+##### 写锁
 
 先将 `readerCount` 变为<strong>负值</strong>阻止之后的读然后等待现有的读结束。同时将当前的读数量记录到 `readerWait`
 
@@ -2362,7 +2387,7 @@ func (rw *RWMutex) Lock() {
 }
 ```
 
-##### <strong>写解锁</strong>
+##### 写解锁
 
 先将 `readerCount`<strong>变正</strong>然后释放信号量唤醒阻塞的读，然后解锁
 
@@ -2379,7 +2404,7 @@ func (rw *RWMutex) Unlock() {
 }
 ```
 
-##### <strong>读锁</strong>
+##### 读锁
 
 将 `readerCount+1` 同时判断如果小于 0 说明在此之前有写操作就阻塞，否则就执行阻塞等待信号量
 
@@ -2393,7 +2418,7 @@ func (rw *RWMutex) RLock() {
 }
 ```
 
-##### <strong>读解锁</strong>
+##### 读解锁
 
 将 `readerCount-1` 同时判断如果 `小于0` 说明有写锁，之后将 `readerWait-1` 同时判断如果自己是最后一个阻塞写的读就唤醒写。
 
@@ -2489,7 +2514,7 @@ WaitGroup
 
 `WaitGroup` 可以等待一组协程结束
 
-<u>Add</u> 可以更新 <u>WaitGroup</u> 中的计数器 `counter`。虽然 <u>Add</u> 方法传入的参数可以为负数，但是计数器只能是非负数，一旦出现负数就会发生程序崩溃。当调用计数器归零，即所有任务都执行完成时，才会通过 <u>Semrelease</u> 唤醒处于等待状态的 `Goroutine`。
+`Add` 可以更新 `WaitGroup` 中的计数器 `counter`。虽然 `Add` 方法传入的参数可以为负数，但是计数器只能是非负数，一旦出现负数就会发生程序崩溃。当调用计数器归零，即所有任务都执行完成时，才会通过 `Semrelease` 唤醒处于等待状态的 `Goroutine`。
 
 ```go
 type WaitGroup struct {
@@ -2515,7 +2540,7 @@ func (wg *WaitGroup) Add(delta int) {
 }
 ```
 
-<u>Wait</u> 会在计数器 `大于0` 并且不存在等待的 `Goroutine` 时，调用<u>Semacquire</u> 陷入睡眠。
+`Wait` 会在计数器 `大于0` 并且不存在等待的 `Goroutine` 时，调用`Semacquire` 陷入睡眠。
 
 ```go
 func (wg *WaitGroup) Wait() {
@@ -2577,11 +2602,11 @@ func (o *Once) doSlow(f func()) {
 
 Cond 让一组 `goroutine` 在特定条件下被唤醒
 
-<u>Cond</u> 不是一个常用的同步机制，但是在条件长时间无法满足时，与使用 `for {}` 进行忙碌等待相比，<u>Cond</u> 能够让出处理器的使用权，提高 CPU 的利用率。使用时我们也需要注意以下问题：
+`Cond` 不是一个常用的同步机制，但是在条件长时间无法满足时，与使用 `for {}` 进行忙碌等待相比，`Cond` 能够让出处理器的使用权，提高 CPU 的利用率。使用时我们也需要注意以下问题：
 
-- <u>Cond.Wait</u> 在调用之前一定要使用获取互斥锁，否则会触发程序崩溃；
-- <u>Cond.Signal</u> 唤醒的 Goroutine 都是队列最前面、等待最久的 Goroutine；
-- <u>Cond.Broadcast</u> 会按照一定顺序广播通知等待的全部 Goroutine；
+- `Cond.Wait` 在调用之前一定要使用获取互斥锁，否则会触发程序崩溃；
+- `Cond.Signal` 唤醒的 Goroutine 都是队列最前面、等待最久的 Goroutine；
+- `Cond.Broadcast` 会按照一定顺序广播通知等待的全部 Goroutine；
 
 ```go
 type Cond struct {
@@ -2598,36 +2623,37 @@ type Cond struct {
 
 1. `Wait()`
 
-```go
-func (c *Cond) Wait() {
-   c.checker.check()
-   t := runtime_notifyListAdd(&c.notify)
-   c.L.Unlock()
-   runtime_notifyListWait(&c.notify, t) 
-   c.L.Lock()
-}
-```
+   ```go
+   func (c *Cond) Wait() {
+      c.checker.check()
+      t := runtime_notifyListAdd(&c.notify)
+      c.L.Unlock()
+      runtime_notifyListWait(&c.notify, t)
+      c.L.Lock()
+   }
+   ```
 
-1. 调用 <u>notifyListAdd</u> 将等待计数器加一并解锁；
-2. 调用 <u>notifyListWait</u> 等待其他 Goroutine 的唤醒并加锁：
-3. `Signal()`,`Broadcast`
+   1. 调用 `notifyListAdd` 将等待计数器加一并解锁；
+   2. 调用 `notifyListWait` 等待其他 Goroutine 的唤醒并加锁：
 
-```go
-func (c *Cond) Signal() {
-   c.checker.check()
-   runtime_notifyListNotifyOne(&c.notify)
-}
+2. `Signal()`,`Broadcast`
 
-func (c *Cond) Broadcast() {
-        c.checker.check()
-        runtime_notifyListNotifyAll(&c.notify)
-}
-```
+   ```go
+   func (c *Cond) Signal() {
+      c.checker.check()
+      runtime_notifyListNotifyOne(&c.notify)
+   }
 
-1. <u>Signal</u> 方法会唤醒队列最前面的 Goroutine；
-2. <u>Broadcast</u> 方法会唤醒队列中全部的 Goroutine；
+   func (c *Cond) Broadcast() {
+           c.checker.check()
+           runtime_notifyListNotifyAll(&c.notify)
+   }
+   ```
 
-#### <strong>sync.Map</strong>
+   1. `Signal` 方法会唤醒队列最前面的 Goroutine；
+   2. `Broadcast` 方法会唤醒队列中全部的 Goroutine；
+
+#### sync.Map
 
 内置 map 不支持并发读写
 
@@ -2662,9 +2688,9 @@ type Map struct {
 
 <strong>内存模型：</strong>描述的是并发环境中多 goroutine 读相同变量的时候，变量的可见性条件。
 
-由于<strong> </strong><strong>CPU</strong><strong> 指令重排</strong>和<strong>多级 </strong><strong>Cache</strong><strong> </strong>的存在，<strong>保证多核访问同一个变量这件事儿变得非常复杂</strong>
+由于<strong> CPU 指令重排</strong>和<strong>多级 Cache </strong>的存在，<strong>保证多核访问同一个变量这件事儿变得非常复杂</strong>
 
-<strong>不同 </strong><strong>CPU</strong><strong> 架构</strong>的处理方式也不一样，再加上<strong>编译器的优化</strong>也可能对指令进行重排。
+<strong>不同 CPU 架构</strong>的处理方式也不一样，再加上<strong>编译器的优化</strong>也可能对指令进行重排。
 
 所以编程语言需要一个规范，<strong>来明确多线程同时访问同一个变量的可见性和顺序，在编程语言中，这个规范被叫做内存模型。</strong>
 
@@ -2690,7 +2716,7 @@ go func(){
 
 ##### happens-before
 
-<strong>在一个 goroutine 内部，程序的执行顺序和它们的代码指定的顺序是一样的，即使编译器或者 </strong><strong>CPU</strong><strong> 重排了读写顺序，从行为上来看，也和代码指定的顺序一样。</strong>
+<strong>在一个 goroutine 内部，程序的执行顺序和它们的代码指定的顺序是一样的，即使编译器或者 CPU 重排了读写顺序，从行为上来看，也和代码指定的顺序一样。</strong>
 
 <strong>对于另一个 go 程而言，则都有可能。</strong>
 
@@ -2739,9 +2765,9 @@ go func(){
 1. 第 n 次的 m.Unlock 一定 happens before 第 n+1 m.Lock 方法的返回；
 2. 对于读写锁 RWMutex m，如果它的第 n 个 m.Lock 方法的调用已返回，那么它的第 n 个 m.Unlock 的方法调用一定 happens before 任何一个 m.RLock 方法调用的返回，只要这些 m.RLock 方法调用 happens after 第 n 次 m.Lock 的调用的返回。
 
-<strong>这就可以保证，只有释放了持有的写锁，那些等待的读请求才能请求到读锁。</strong>
+   <strong>这就可以保证，只有释放了持有的写锁，那些等待的读请求才能请求到读锁。</strong>
 
-1. 对于读写锁 RWMutex m，如果它的第 n 个 m.RLock 方法的调用已返回，那么它的第 k （k<=n）个成功的 m.RUnlock 方法的返回一定 happens before 任意的 m.RUnlockLock 方法调用，只要这些 m.Lock 方法调用 happens after 第 n 次 m.RLock。
+3. 对于读写锁 RWMutex m，如果它的第 n 个 m.RLock 方法的调用已返回，那么它的第 k （k<=n）个成功的 m.RUnlock 方法的返回一定 happens before 任意的 m.RUnlockLock 方法调用，只要这些 m.Lock 方法调用 happens after 第 n 次 m.RLock。
 
 也就是说： 对于 Mutex，在锁已被持有时，新的 Lock 请求必须等旧的 Unlock 返回才返回，否则将阻塞。 这样阻塞等待就安排了 happens-before 关系，相当于实现了两个线程间的同步。 类似的 RWMutex，则是写锁优先，后来的写锁必须等原读锁释放。
 
@@ -2765,11 +2791,11 @@ go func(){
 
 #### 拓展原语
 
-##### <strong>ErrGroup</strong>
+##### ErrGroup
 
 为我们在一组 `Goroutine` 中提供了<strong>同步、错误传播以及上下文取消</strong>的功能
 
-<u>errgroup.Group.Go</u> 方法能够创建一个 Goroutine 并在其中执行传入的函数，而 <u>errgroup.Group.Wait</u> 会等待所有 `Goroutine` 全部返回，该方法的不同返回结果也有不同的含义：
+`errgroup.Group.Go` 方法能够创建一个 Goroutine 并在其中执行传入的函数，而 `errgroup.Group.Wait` 会等待所有 `Goroutine` 全部返回，该方法的不同返回结果也有不同的含义：
 
 - 如果返回错误 — 这一组 Goroutine 最少返回一个错误；
 - 如果返回空值 — 所有 Goroutine 都成功执行；
@@ -2807,7 +2833,7 @@ type Group struct {
 }
 ```
 
-1. `cancel`— 创建 <u>context.Context</u>时返回的取消函数，用于在多个 `Goroutine` 之间同步取消信号；
+1. `cancel`— 创建 `context.Context`时返回的取消函数，用于在多个 `Goroutine` 之间同步取消信号；
 2. `wg`—用于等待一组 Goroutine 完成子任务的同步原语；
 3. `errOnce`— 用于保证只接收一个子任务返回的错误；
 
@@ -2815,17 +2841,17 @@ type Group struct {
 
 1. `WithContext()` 传入 `ctx` 控制时长，在出现错误时会 `cancel()`
 
-```go
-func WithContext(ctx context.Context) (*Group, context.Context) {
-        ctx, cancel := context.WithCancel(ctx)
-        return &Group{cancel: cancel}, ctx
-}
-```
+   ```go
+   func WithContext(ctx context.Context) (*Group, context.Context) {
+           ctx, cancel := context.WithCancel(ctx)
+           return &Group{cancel: cancel}, ctx
+   }
+   ```
 
-1. `Go()` 方法能够创建一个 `Goroutine` 并在其中执行传入的函数，并返回第一个出错的 `go程`
-2. `Wait()` 会等待所有 `Goroutine` 全部返回，然后调用 `cancel()`
+2. `Go()` 方法能够创建一个 `Goroutine` 并在其中执行传入的函数，并返回第一个出错的 `go程`
+3. `Wait()` 会等待所有 `Goroutine` 全部返回，然后调用 `cancel()`
 
-##### <strong>Semaphore</strong>
+##### Semaphore
 
 信号量是在并发编程中常见的一种同步机制，在需要控制访问资源的进程数量时就会用到信号量，它会保证持有的计数器在 `0` 到 `初始化的权重` 之间波动。
 
@@ -2834,24 +2860,25 @@ func WithContext(ctx context.Context) (*Group, context.Context) {
 
 1. `Acquire()`
 
-<u>Acquire</u> 方法能用于获取指定权重的资源，其中包含三种不同情况：
+   `Acquire` 方法能用于获取指定权重的资源，其中包含三种不同情况：
 
-1. 当信号量中剩余的资源大于获取的资源并且没有等待的 `Goroutine` 时，会直接获取信号量；
-2. 如果超过上限，会等待 `ctx` 被 `cancel()`
-3. 遇到其他情况时会将当前 Goroutine 加入到等待列表并通过 `select` 等待调度器唤醒当前 Goroutine，Goroutine 被唤醒后会获取信号量；
-4. `TryAcquire()`
+   1. 当信号量中剩余的资源大于获取的资源并且没有等待的 `Goroutine` 时，会直接获取信号量；
+   2. 如果超过上限，会等待 `ctx` 被 `cancel()`
+   3. 遇到其他情况时会将当前 Goroutine 加入到等待列表并通过 `select` 等待调度器唤醒当前 Goroutine，Goroutine 被唤醒后会获取信号量；
 
-只会非阻塞地判断当前信号量是否有充足的资源，如果有充足的资源会直接立刻返回 `true`，否则会返回 `false`：
+2. `TryAcquire()`
 
-1. `Release()`
+   只会非阻塞地判断当前信号量是否有充足的资源，如果有充足的资源会直接立刻返回 `true`，否则会返回 `false`：
 
-当我们要释放信号量时，<u>Release</u> 方法会从头到尾遍历 `waiters` 列表中全部的等待者，如果释放资源后的信号量有充足的剩余资源就会通过 `Channel` 唤起指定的 `Goroutine`。
+3. `Release()`
 
-##### <strong>SingleFlight</strong>
+   当我们要释放信号量时，`Release` 方法会从头到尾遍历 `waiters` 列表中全部的等待者，如果释放资源后的信号量有充足的剩余资源就会通过 `Channel` 唤起指定的 `Goroutine`。
+
+##### SingleFlight
 
 <strong>它能够在一个服务中抑制对下游的多次重复请求。</strong>一个比较常见的使用场景是：我们在使用 Redis 对数据库中的数据进行缓存，发生缓存击穿时，大量的流量都会打到数据库上进而影响服务的尾延时。
 
-<u>Group</u> 能有效地解决这个问题，它能够限制对同一个键值对的多次重复请求，减少对下游的瞬时流量。
+`Group` 能有效地解决这个问题，它能够限制对同一个键值对的多次重复请求，减少对下游的瞬时流量。
 
 结构：
 
@@ -2876,36 +2903,41 @@ type call struct {
 
 1. `Do` 同步等待
 
-先查看是否有相同的 `key` 在执行，如果没有把自己加入 `map` 中，然后执行 `func`
+   先查看是否有相同的 `key` 在执行，如果没有把自己加入 `map` 中，然后执行 `func`
 
-否则就等待并返回前面的请求的结果。
+   否则就等待并返回前面的请求的结果。
 
-1. `DoChan` 异步等待
+2. `DoChan` 异步等待
 
-开新协程处理数据，返回 `缓冲chan`
+   开新协程处理数据，返回 `缓冲chan`
 
-### <strong>计时器</strong>
+### 计时器
 
 采用四叉堆
 
 1. 上推节点的操作更快。假如最下层某个节点的值被修改为最小，同样上推到堆顶的操作，N 叉堆需要的比较次数只有二叉堆的 logv2 倍。
 2. 对缓存更友好。二叉堆对数组的访问范围更大，更加随机，而 N 叉堆则更集中于数组的上部，这就对缓存更加友好，有利于提高性能。
-3. Go1.10 之前由全局唯一四叉堆维护
 
-所有 go 程对计时器操作都会争夺互斥锁，性能消耗大
+计时器的演进：
 
-1. Go1.10 之后将全局四叉堆分为 64 个小的四叉堆
+1. Go1.10 之前由全局唯一四叉堆维护
 
-理想情况下，堆数和处理器数量相同，但是如果处理器数量超过 64,则可能多个处理器上的计时器就在一个桶中，每个桶由一个 go 程去处理。但是这个 go 程造成处理器和线程之间频繁切换引起性能问题
+   所有 go 程对计时器操作都会争夺互斥锁，性能消耗大
 
-1. Go1.13 之后采用网络轮训器方式
+2. Go1.10 之后将全局四叉堆分为 64 个小的四叉堆
 
-所有计时器都采用最小四叉堆的形式存放在处理器 `P` 中，计时器都交给处理器的网络轮训器和调度器来触发。
+   理想情况下，堆数和处理器数量相同，但是如果处理器数量超过 64,则可能多个处理器上的计时器就在一个桶中，每个桶由一个 go 程去处理。但是这个 go 程造成处理器和线程之间频繁切换引起性能问题
+
+3. Go1.13 之后采用网络轮训器方式
+
+   所有计时器都采用最小四叉堆的形式存放在处理器 `P` 中，计时器都交给处理器的网络轮训器和调度器来触发。
+
+常用类型：
 
 1. `Ticker`：返回 `只读chan` 定时发送信息，最后需要 `stop`
 2. `Timer`：单次延时触发。
 
-### <strong>Chan</strong><strong>nel </strong>
+### Channel
 
 #### 设计原则
 
@@ -2915,47 +2947,29 @@ type call struct {
 
 1. 先进先出，队列特性
 2. 读取或写入
-3. 读取：
+   1. 读取：
 
-```
-1. `nil`：阻塞
+      1. `nil`：阻塞
+      2. `open`非空：值
+      3. `open`空：阻塞
+      4. `close`：默认值，false
+      5. `只写`：编译错误
 
-1. `open`非空：值
+   2. 写入：
 
-1. `open`空：阻塞
+      1. `nil`：阻塞
+      2. `满`：阻塞
+      3. 未满：写入值
+      4. <strong>关闭：panic</strong>
+      5. `只读`：编译错误
 
-1. `close`：默认值，false
+   3. `close`：
 
-1. `只写`：编译错误
-```
-
-1. 写入：
-
-```
-1. `nil`：阻塞
-
-1. `满`：阻塞
-
-1. 未满：写入值
-
-1. <strong>关闭</strong><strong>：panic</strong>
-
-1. `只读`：编译错误
-```
-
-1. close
-
-```
-1. <strong>nil</strong><strong>：panic</strong>
-
-1. `open`未空：关闭chan，直到通道耗尽，然后读取默认值
-
-1. `open`空：关闭chan，读取默认值
-
-1. `关闭`：panic
-
-1. `只读`：编译错误
-```
+      1. <strong>nil：panic</strong>
+      2. `open`未空：关闭chan，直到通道耗尽，然后读取默认值
+      3. `open`空：关闭chan，读取默认值
+      4. `关闭`：panic
+      5. `只读`：编译错误
 
 #### 结构
 
@@ -2994,19 +3008,19 @@ type waitq struct {
 
 1. <strong>存在等待的接收者：直接发送</strong>
 
-拷贝数据，唤醒接受方
+   拷贝数据，唤醒接受方
 
-1. <strong>存在可用缓冲：写入缓冲区</strong>
+2. <strong>存在可用缓冲：写入缓冲区</strong>
 
-创建的 `channel` 有缓冲区且没有满
+   创建的 `channel` 有缓冲区且没有满
 
-1. <strong>无缓冲区或满了且没有接受者：阻塞发送</strong>
+3. <strong>无缓冲区或满了且没有接受者：阻塞发送</strong>
 
 #### 接收数据
 
 ![](/images/go/figure-17.png)
 
-`i<-ch`，编译期间最终都会调用 <u>chanrecv</u>函数，从 `nil` 阻塞接收数据会直接让出处理器。
+`i<-ch`，编译期间最终都会调用 `chanrecv`函数，从 `nil` 阻塞接收数据会直接让出处理器。
 
 1. <strong>存在等待的发送者：直接获取数据</strong>
 2. <strong>缓冲区不为空：从缓冲区读</strong>
@@ -3018,7 +3032,7 @@ type waitq struct {
 
 关闭 `chan` 会通知所有阻塞读该 `chan` 的协程，返回默认值。
 
-### <strong>控制协程数量</strong>
+### 控制协程数量
 
 #### `缓冲chan`+`WaitGroup`
 
@@ -3101,7 +3115,7 @@ func main() {
 
 ### 并发组件
 
-#### 无锁队列（<strong>lock-free</strong>）
+#### 无锁队列（lock-free）
 
 [原文](https://colobu.com/2020/08/14/lock-free-queue-in-go/)
 
@@ -3182,7 +3196,7 @@ func (q *LKQueue) Dequeue() interface{} {
 }
 ```
 
-### <strong>GMP</strong>
+### GMP
 
 [推荐阅读](https://go.cyub.vip/gmp/gmp-model.html)
 
@@ -3196,7 +3210,7 @@ func (q *LKQueue) Dequeue() interface{} {
 
 #### 映射关系
 
-##### <strong>N：1</strong>
+##### N：1
 
 优点：<strong>协程在用户态线程即完成切换，不会陷入到内核态，这种切换非常的轻量快速</strong>。
 
@@ -3207,7 +3221,7 @@ func (q *LKQueue) Dequeue() interface{} {
 
 ![](/images/go/figure-18.png)
 
-##### <strong>1：1</strong>
+##### 1：1
 
 1 个协程绑定 1 个线程，这种最容易实现。协程的调度都由 CPU 完成了，不存在 N:1 缺点，
 
@@ -3215,7 +3229,7 @@ func (q *LKQueue) Dequeue() interface{} {
 
 协程的创建、删除和切换的代价都由内核态完成，有点略显昂贵了。
 
-##### <strong>N：N</strong>
+##### N：N
 
 M 个协程绑定 N 个内核线程，是 N:1 和 1:1 类型的结合，克服了以上 2 种模型的缺点，但实现起来最为复杂。
 
@@ -3243,7 +3257,7 @@ G：协程 M：线程
 
 G：go 程，M：线程，P：<strong>协程处理器包含了运行 goroutine 的资源</strong>，
 
-##### <strong>GMP 模型</strong>
+##### GMP 模型
 
 Go 调度本质是把大量的 `goroutine` 分配到少量线程上去执行，并利用多核并行，实现更强大的并发。
 
@@ -3254,45 +3268,45 @@ Go 调度本质是把大量的 `goroutine` 分配到少量线程上去执行，�
 3. P 列表：所有的 P 都在程序启动时创建，并保存在数组中，最多有 `GOMAXPROCS`(可配置)个。
 4. M：线程运行任务需要获取 P，从 P 的本地队列获取 G，P 空 M 就尝试去全局拿一批 G 放本地，或者去其他 P 本地偷一半。M 执行本地队列的 G。
 
-<strong>Goroutine 调度器和 OS 调度器是通过 M 结合起来的，每个 M 都代表了 1 个内核线程，OS 调度器负责把内核线程分配到</strong><strong>CPU</strong><strong>的核上执行</strong>。
+<strong>Goroutine 调度器和 OS 调度器是通过 M 结合起来的，每个 M 都代表了 1 个内核线程，OS 调度器负责把内核线程分配到CPU的核上执行</strong>。
 
-##### <strong>P 和 M</strong>
+##### P 和 M
 
 1. 数量
-2. P 数量
+   1. P 数量
 
-由启动时环境变量 `$GOMAXPROCS` 或者是由 `runtime` 的方法 `GOMAXPROCS()` 决定。这意味着在程序执行的任意时刻都只有 `$GOMAXPROCS` 个 `goroutine` 在同时运行。
+      由启动时环境变量 `$GOMAXPROCS` 或者是由 `runtime` 的方法 `GOMAXPROCS()` 决定。这意味着在程序执行的任意时刻都只有 `$GOMAXPROCS` 个 `goroutine` 在同时运行。
 
-1. M 的数量:
+   2. M 的数量:
 
-- go 语言本身的限制：go 程序启动时，会设置 M 的最大数量，默认 10000.但是内核很难支持这么多的线程数，所以这个限制可以忽略。
+      - go 语言本身的限制：go 程序启动时，会设置 M 的最大数量，默认 10000.但是内核很难支持这么多的线程数，所以这个限制可以忽略。
 
-  - runtime/debug 中的 SetMaxThreads 函数，设置 M 的最大数量
-  - 一个 M 阻塞了，会创建新的 M。
+      - runtime/debug 中的 SetMaxThreads 函数，设置 M 的最大数量
+      - 一个 M 阻塞了，会创建新的 M。
 
-<strong>M 和 P 没绝对关系，一个 M 阻塞 P 去创建或切换其他 M。</strong>
+      <strong>M 和 P 没绝对关系，一个 M 阻塞 P 去创建或切换其他 M。</strong>
 
-1. 创建时间
-2. P 何时创建：运行时就会根据最大数量来创建
-3. M 何时创建：没有 M 来关联 P，P 就会去寻找或者创建新的 M。
+2. 创建时间
+   1. P 何时创建：运行时就会根据最大数量来创建
+   2. M 何时创建：没有 M 来关联 P，P 就会去寻找或者创建新的 M。
 
-##### <strong>调度器设计策略</strong>
+##### 调度器设计策略
 
 <strong>复用线程：避免频繁的创建，销毁。 </strong>
 
 1. `work stealing` 机制
 
-当<strong>本地队列或者全局队列</strong>无可运行的 G 时，尝试从其他线程绑定的 P 偷取 G，而不是销毁线程。
+   当<strong>本地队列或者全局队列</strong>无可运行的 G 时，尝试从其他线程绑定的 P 偷取 G，而不是销毁线程。
 
-1. `hand off` 机制
+2. `hand off` 机制
 
-当本线程因为 G 进行系统调用阻塞时，线程释放绑定的 P，把 P 转移给其他空闲的线程执行。
+   当本线程因为 G 进行系统调用阻塞时，线程释放绑定的 P，把 P 转移给其他空闲的线程执行。
 
 <strong>利用并行</strong>：`GOMAXPROCS` 设置 P 的数量，最多有 `GOMAXPROCS` 个线程分布在多个 CPU 上同时运行。`GOMAXPROCS` 也限制了并发的程度，比如 `GOMAXPROCS = 核数/2`，则最多利用了一半的 CPU 核进行并行。
 
 <strong>抢占</strong>：在 `coroutine` 中要等待一个协程主动让出 CPU 才执行下一个协程，在 Go 中，一个 `goroutine` 最多占用 CPU <strong>10ms</strong>，防止其他 `goroutine` 被饿死，这就是 `goroutine` 不同于 `coroutine` 的一个地方。
 
-##### <strong>go func() 调度流程</strong>
+##### go func() 调度流程
 
 ![](/images/go/figure-22.png)
 
@@ -3302,7 +3316,7 @@ Go 调度本质是把大量的 `goroutine` 分配到少量线程上去执行，�
 4. 当 M 执行一个 G 时如果发生了 IO 或者其他阻塞操作，M 会阻塞。然后 P 就会被脱离 M，寻找其他空闲的 M 或者新建 M 去执行。
 5. M 恢复后会尝试绑定 P，如果没有 P 则 M 会休眠加入空闲线程，然后 G 会放入全局队列。
 
-##### <strong>调度器生命周期</strong>
+##### 调度器生命周期
 
 ![](/images/go/figure-23.png)
 
@@ -3340,45 +3354,45 @@ func main() {
 
 ###### 用户态阻塞
 
-当 `goroutine` 因为 `channel` 操作或者 `network I/O` 而阻塞时，对应的 `G` 会被放置到某个 `wait` 队列(如 channel 的 waitq)，该 G 的状态由_Gruning 变为_Gwaitting，<strong>而</strong><strong>M</strong><strong>会跳过该 G 尝试获取并执行下一个 G</strong>，如果此时没有 `runnable` 的 `G` 供 `M` 运行，那么 `M` 将解绑 `P`，并进入 `sleep` 状态；当阻塞的 `G` 被另一端的 `G2` 唤醒时（比如 `channel` 的可读/写通知），G 被标记为 `runnable`，尝试加入 `G2` 所在 `P` 的 `runnext`，然后再是 `P` 的 `Local` 队列和 `Global` 队列。
+当 `goroutine` 因为 `channel` 操作或者 `network I/O` 而阻塞时，对应的 `G` 会被放置到某个 `wait` 队列(如 channel 的 waitq)，该 G 的状态由_Gruning 变为_Gwaitting，<strong>而M会跳过该 G 尝试获取并执行下一个 G</strong>，如果此时没有 `runnable` 的 `G` 供 `M` 运行，那么 `M` 将解绑 `P`，并进入 `sleep` 状态；当阻塞的 `G` 被另一端的 `G2` 唤醒时（比如 `channel` 的可读/写通知），G 被标记为 `runnable`，尝试加入 `G2` 所在 `P` 的 `runnext`，然后再是 `P` 的 `Local` 队列和 `Global` 队列。
 
 ###### 系统调用阻塞
 
 当 G 被阻塞在某个系统调用上时，此时 G 会阻塞在_Gsyscall 状态，M 也处于 block on syscall 状态，此时的 M 可被抢占调度：<strong>执行该 G 的 M 会与 P 解绑</strong>，而 P 则尝试与其它 idle 的 M 绑定，继续执行其它 G。如果没有其它 idle 的 M，但 P 的 Local 队列中仍然有 G 需要执行，则创建一个新的 M；<strong>当系统调用完成后，G 会重新尝试获取一个 idle 的 P 进入它的 Local 队列恢复执行，如果没有 idle 的 P，G 会被标记为 runnable 加入到 Global 队列。</strong>
 
-##### <strong>Go 调度场景</strong>
+##### Go 调度场景
 
 1. 新建协程：优先加到本地队列
 
-`P1` 拥有 `G1`，`G1` 创建 `G2`,为了局部性，`G2` 优先加入到 `P1` 的本地队列
+   `P1` 拥有 `G1`，`G1` 创建 `G2`,为了局部性，`G2` 优先加入到 `P1` 的本地队列
 
-1. 协程切换：`G0` 负责从本地队列获取 `G` 来执行
+2. 协程切换：`G0` 负责从本地队列获取 `G` 来执行
 
-`G1` 完成后，`M` 上 `G` 切换到 `G0`,`G0` 负责协程的调度。从 `P` 本地队列获取 `G2`,然后切换到 `G2` 运行。
+   `G1` 完成后，`M` 上 `G` 切换到 `G0`,`G0` 负责协程的调度。从 `P` 本地队列获取 `G2`,然后切换到 `G2` 运行。
 
-1. 本地队列满：将本地队列的一半 G 放到全局队列
+3. 本地队列满：将本地队列的一半 G 放到全局队列
 
-假设每个 P 的本地队列只能存 3 个 G。G2 要创建了 6 个 G，前 3 个 G（G3, G4, G5）已经加入 p1 的本地队列，p1 本地队列满了。此时创建 G7,则需要<strong>负载均衡</strong>（把 P1 中前一半 G 和新的 G 打乱后移动到全局队列）
+   假设每个 P 的本地队列只能存 3 个 G。G2 要创建了 6 个 G，前 3 个 G（G3, G4, G5）已经加入 p1 的本地队列，p1 本地队列满了。此时创建 G7,则需要<strong>负载均衡</strong>（把 P1 中前一半 G 和新的 G 打乱后移动到全局队列）
 
-1. 唤醒 M：在创建 G 时，运行的 G 会尝试唤醒其他空闲的 P 和 M 组合
+4. 唤醒 M：在创建 G 时，运行的 G 会尝试唤醒其他空闲的 P 和 M 组合
 
-假定 G2 唤醒了 M2，M2 绑定了 P2，并运行 G0，但 P2 本地队列没有 G，M2 此时为自旋线程，寻找 G
+   假定 G2 唤醒了 M2，M2 绑定了 P2，并运行 G0，但 P2 本地队列没有 G，M2 此时为自旋线程，寻找 G
 
-1. 从全局队列获取：本地没有了就从全局队列中获取
+5. 从全局队列获取：本地没有了就从全局队列中获取
 
-至少从全局队列取 1 个 g，但每次不要从全局队列移动太多的 g 到 p 本地队列，给其他 p 留点。
+   至少从全局队列取 1 个 g，但每次不要从全局队列移动太多的 g 到 p 本地队列，给其他 p 留点。
 
-这是<strong>从全局队列到 P 本地队列的</strong><strong>负载均衡</strong><strong>。</strong>
+   这是<strong>从全局队列到 P 本地队列的负载均衡。</strong>
 
-1. 窃取 G：全局和本地队列都没有 G 了，M 会从其他有 G 的队列中窃取一半的 G 到本地
-2. 自旋 M：全局和本地都没 G 可运行，M 则处于自旋状态来寻找 G
+6. 窃取 G：全局和本地队列都没有 G 了，M 会从其他有 G 的队列中窃取一半的 G 到本地
+7. 自旋 M：全局和本地都没 G 可运行，M 则处于自旋状态来寻找 G
 
-创建和销毁 M，CPU 也会浪费时间，我们<strong>希望当有新 goroutine 创建时，立刻能有 M 运行它</strong>，如果销毁再新建就增加了时延，降低了效率。当然也考虑了过多的自旋线程是浪费 CPU，所以系统中最多有 `GOMAXPROCS` 个自旋的线程(当前例子中的 `GOMAXPROCS`=4，所以一共 4 个 P)，多余的没事做线程会让他们休眠。
+   创建和销毁 M，CPU 也会浪费时间，我们<strong>希望当有新 goroutine 创建时，立刻能有 M 运行它</strong>，如果销毁再新建就增加了时延，降低了效率。当然也考虑了过多的自旋线程是浪费 CPU，所以系统中最多有 `GOMAXPROCS` 个自旋的线程(当前例子中的 `GOMAXPROCS`=4，所以一共 4 个 P)，多余的没事做线程会让他们休眠。
 
-1. M 阻塞系统调用：P 会脱离 M 并寻找可用的 M 来绑定（如果本地有 G）
-2. M 非阻塞系统调用：M 会和 P 解绑，但之后会优先和先前的 P 绑定。
+8. M 阻塞系统调用：P 会脱离 M 并寻找可用的 M 来绑定（如果本地有 G）
+9. M 非阻塞系统调用：M 会和 P 解绑，但之后会优先和先前的 P 绑定。
 
-### <strong>网络轮训器</strong>
+### 网络轮训器
 
 [原文](https://draveness.me/golang/docs/part3-runtime/ch06-concurrency/golang-netpoller/#%E7%AD%89%E5%BE%85%E4%BA%8B%E4%BB%B6)
 
@@ -3392,8 +3406,8 @@ IO 即数据的读取（接收）或写入（发送）操作。
 
 通常用户进程中的一个完整 IO 分为两阶段：
 
-1. <strong>用户进程空间 <--> 内核空间</strong>
-2. <strong>内核空间 <--> 设备空间（磁盘、网络等）</strong>。
+1. <strong>用户进程空间 ↔ 内核空间</strong>
+2. <strong>内核空间 ↔ 设备空间（磁盘、网络等）</strong>。
 
 IO 有<strong>内存 IO、网络 IO 和磁盘 IO</strong> 三种，通常我们说的 IO 指的是后两者。
 
@@ -3404,13 +3418,13 @@ IO 有<strong>内存 IO、网络 IO 和磁盘 IO</strong> 三种，通常我们�
 1. <strong>等待网络数据到达网卡 → 读取到内核缓冲区，数据准备好；</strong>
 2. <strong>从内核缓冲区复制数据到进程空间。</strong>
 
-##### <strong>阻塞</strong><strong>IO</strong><strong>模型</strong>
+##### 阻塞IO模型
 
 进程发起 IO 系统调用后，进程被阻塞，转到内核空间处理，整个 IO 处理完毕后返回进程。操作成功则进程获取到数据。
 
 ![](/images/go/figure-24.png)
 
-##### <strong>非阻塞</strong><strong>IO</strong><strong>模型</strong>
+##### 非阻塞IO模型
 
 进程发起 IO 系统调用后，如果内核缓冲区没有数据，需要到 IO 设备中读取，进程返回一个错误而不会被阻塞；
 
@@ -3418,7 +3432,7 @@ IO 有<strong>内存 IO、网络 IO 和磁盘 IO</strong> 三种，通常我们�
 
 ![](/images/go/figure-25.png)
 
-##### <strong>IO</strong><strong>多路复用模型</strong>
+##### IO多路复用模型
 
 ![](/images/go/figure-26.png)
 
@@ -3428,33 +3442,34 @@ IO 有<strong>内存 IO、网络 IO 和磁盘 IO</strong> 三种，通常我们�
 
 1. `select`,`poll`
 
-`Poll` 无数量限制
+   `Poll` 无数量限制
 
-1. `select` 实现多路复用的方式是，<strong>将已连接的</strong><strong>Socket</strong><strong>都放到一个文件描述符集合，然后调用</strong><strong>select</strong><strong>函数将文件描述符集合拷贝到内核里，让内核来检查是否有网络事件产生</strong>，检查的方式很粗暴，就是通过遍历文件描述符集合的方式<strong>，当检查到有事件产生后，将此</strong><strong>Socket</strong><strong>标记为可读或可写， 接着再把整个文件描述符集合拷贝回用户态里</strong>，然后用户态还需要再<strong>通过遍历的方法</strong>找到可读或可写的 `Socket`，然后再对其处理。
+   1. `select` 实现多路复用的方式是，<strong>将已连接的Socket都放到一个文件描述符集合，然后调用select函数将文件描述符集合拷贝到内核里，让内核来检查是否有网络事件产生</strong>，检查的方式很粗暴，就是通过遍历文件描述符集合的方式<strong>，当检查到有事件产生后，将此Socket标记为可读或可写， 接着再把整个文件描述符集合拷贝回用户态里</strong>，然后用户态还需要再<strong>通过遍历的方法</strong>找到可读或可写的 `Socket`，然后再对其处理。
 
-所以，对于 select 这种方式，需要进行 2 次「遍历」文件描述符集合，一次是在内核态里，一个次是在用户态里 ，而且还会发生 2 次「拷贝」文件描述符集合，先从用户空间传入内核空间，由内核修改后，再传出到用户空间中。
+      所以，对于 select 这种方式，需要进行 2 次「遍历」文件描述符集合，一次是在内核态里，一个次是在用户态里 ，而且还会发生 2 次「拷贝」文件描述符集合，先从用户空间传入内核空间，由内核修改后，再传出到用户空间中。
 
-select 使用固定长度的 `BitsMap`，表示文件描述符集合，而且所支持的文件描述符的个数是有限制的，在 Linux 系统中，由内核中的 FD_SETSIZE 限制， 默认最大值为 `1024`，只能监听 0~1023 的文件描述符。
+      select 使用固定长度的 `BitsMap`，表示文件描述符集合，而且所支持的文件描述符的个数是有限制的，在 Linux 系统中，由内核中的 FD_SETSIZE 限制， 默认最大值为 `1024`，只能监听 0~1023 的文件描述符。
 
-1. `poll` 不再用 `BitsMap` 来存储所关注的文件描述符，取而代之用动态数组，以链表形式来组织，突破了 select 的文件描述符个数限制，当然还会受到系统文件描述符限制。
+   2. `poll` 不再用 `BitsMap` 来存储所关注的文件描述符，取而代之用动态数组，以链表形式来组织，突破了 select 的文件描述符个数限制，当然还会受到系统文件描述符限制。
+
 2. `epoll`
-3. `epoll` 在内核里使用<strong>红黑树来跟踪进程所有待检测的文件描述字</strong>（增删改一般时间复杂度是 `O(logn)`）。
-4. `epoll` 使用<strong>事件驱动</strong>的机制，内核里<strong>维护了一个链表来记录就绪事件</strong>，当某个 `socket` 有事件发生时，通过<strong>回调函数</strong>内核会将其加入到这个就绪事件列表中，接受者从就绪链表中获取事件。
+   1. `epoll` 在内核里使用<strong>红黑树来跟踪进程所有待检测的文件描述字</strong>（增删改一般时间复杂度是 `O(logn)`）。
+   2. `epoll` 使用<strong>事件驱动</strong>的机制，内核里<strong>维护了一个链表来记录就绪事件</strong>，当某个 `socket` 有事件发生时，通过<strong>回调函数</strong>内核会将其加入到这个就绪事件列表中，接受者从就绪链表中获取事件。
 
-![](/images/go/figure-27.png)
+   ![](/images/go/figure-27.png)
 
 `epoll` 支持<strong>边缘触发</strong>和<strong>水平触发</strong>
 
 1. 边缘触发：有事件来了内核只通知一次，程序要保证一次性将内核缓冲区的数据读取完；
 2. 水平触发：服务器端不断地从 epoll_wait 中苏醒，直到内核缓冲区数据被 read 函数读完才结束
 
-##### <strong>信号驱动</strong><strong>IO</strong><strong>模型</strong>
+##### 信号驱动IO模型
 
 当进程发起一个 IO 操作，会向内核注册一个信号处理函数，然后进程返回不阻塞；当内核数据就绪时会发送一个信号给进程，进程便在信号处理函数中调用 IO 读取数据。
 
 ![](/images/go/figure-28.png)
 
-##### <strong>异步</strong><strong>IO</strong><strong>模型</strong>
+##### 异步IO模型
 
 当进程发起一个 IO 操作，进程返回（不阻塞），但也不能返回结果；内核把整个 IO 处理完后，会通知进程结果。如果 IO 操作成功则进程直接获取到数据。
 
@@ -3462,7 +3477,7 @@ select 使用固定长度的 `BitsMap`，表示文件描述符集合，而且所
 
 所以， 阻塞 IO 模型、非阻塞 IO 模型、IO 复用模型、信号驱动的 IO 模型者为同步 IO 模型，只有异步 IO 模型是异步 IO。
 
-<strong>同步和异步</strong><strong>IO</strong>
+<strong>同步和异步IO</strong>
 
 主要是指访问数据的机制 (即实际 I/O 操作的完成方式)
 
@@ -3470,9 +3485,9 @@ select 使用固定长度的 `BitsMap`，表示文件描述符集合，而且所
 
 <strong>异步：</strong>是指用户进程触发 IO 操作以后便开始做自己的事情，而当 IO 操作已经完成的时候会得到 IO 完成的通知（异步的特点就是通知）, 这可以使进程在数据读写时也不阻塞。
 
-<strong>阻塞或者非阻塞 </strong><strong>I/O</strong> 说白了是一种读取或者写入操作函数的实现方式，<strong>阻塞方式下读取或者写入函数将一直等待</strong>，<strong>而非阻塞方式下，读取或者写入函数会立即返回一个状态值。</strong>
+<strong>阻塞或者非阻塞 I/O</strong> 说白了是一种读取或者写入操作函数的实现方式，<strong>阻塞方式下读取或者写入函数将一直等待</strong>，<strong>而非阻塞方式下，读取或者写入函数会立即返回一个状态值。</strong>
 
-## <strong>内存管理</strong>
+## 内存管理
 
 [刘丹冰 yyds！](https://www.yuque.com/aceld/golang/qzyivn#cDuEt)
 
@@ -3488,10 +3503,10 @@ select 使用固定长度的 `BitsMap`，表示文件描述符集合，而且所
 
 1. 物理内存无法被最大化利用。
 
-读共享，写拷贝，可以将一个物理地址映射到多个逻辑地址，写时进行拷贝重新映射。
+   读共享，写拷贝，可以将一个物理地址映射到多个逻辑地址，写时进行拷贝重新映射。
 
-1. 程序逻辑内存空间使用独立。
-2. 内存不够，继续虚拟磁盘空间。
+2. 程序逻辑内存空间使用独立。
+3. 内存不够，继续虚拟磁盘空间。
 
 可以将磁盘挂在虚拟地址上。
 
@@ -3523,7 +3538,7 @@ CPU 把虚拟地址给 MMU，MMU 去物理内存中查询页表，得到实际�
 
 ![](/images/go/figure-31.png)
 
-### <strong>TCMalloc</strong>
+### TCMalloc
 
 Golang 的内存管理就是基于 TCMalloc 的核心思想来构建的。
 
@@ -3541,6 +3556,12 @@ TCMalloc 则为每个线程预分配一块缓存，每个线程在申请内存�
 
 <strong>内存对象划分</strong>：
 
+| **对象** | **容量** |
+| --- | --- |
+| 小对象 | (0,256KB] |
+| 中对象 | (256KB, 1MB] |
+| 大对象 | (1MB, +∞) |
+
 而对于<strong>中，大对象</strong>的内存申请，TCMalloc 提供一个全局共享的内存堆<strong>PageHeap</strong>。当然对其进行操作需要进行加锁。
 
 页堆主要时当中心缓存没空间时向其申请，过多时退还，以及线程在申请大对象超过 Cache 的内存单元块单元大小时也会直接向页堆申请。
@@ -3553,7 +3574,7 @@ TCMalloc 将虚拟内存划分为多份同等大小的 `Page`，每个 Page 默�
 
 ![](/images/go/figure-34.png)
 
-##### <strong>Span</strong>
+##### Span
 
 多个连续的 `Page` 称之为是一个 `Span`，其定义含义有操作系统的管理的页表相似。
 
@@ -3562,7 +3583,7 @@ TCMalloc 是以 Span 为单位向操作系统申请内存的。<strong>每个 Sp
 
 ![](/images/go/figure-35.png)
 
-##### <strong>Size Class</strong>
+##### Size Class
 
 在<strong>256KB 以内的小对象</strong>会被 TCMalloc 划分为多个内存刻度，同一个刻度下的内存集合称为<strong>Size Class</strong>.
 
@@ -3570,7 +3591,7 @@ TCMalloc 是以 Span 为单位向操作系统申请内存的。<strong>每个 Sp
 
 ![](/images/go/figure-36.png)
 
-##### <strong>ThreadCache</strong>
+##### ThreadCache
 
 `ThreadCache` 即线程自己的缓存。其对于每个 `SizeClass` 都有一个对应的 `FreeList`，表示当前缓存中还有多少空闲的内存可用。
 
@@ -3578,7 +3599,7 @@ TCMalloc 是以 Span 为单位向操作系统申请内存的。<strong>每个 Sp
 
 ![](/images/go/figure-37.png)
 
-##### <strong>CentralCache</strong>
+##### CentralCache
 
 `CentralCache` 是所有线程共用的。其结构和 `ThreadCache` 相似，各个刻度的 `span` 链表被放置在 `CentralFreeList` 之中。
 
@@ -3586,9 +3607,9 @@ TCMalloc 是以 Span 为单位向操作系统申请内存的。<strong>每个 Sp
 
 ![](/images/go/figure-38.png)
 
-##### <strong>PageHeap</strong>
+##### PageHeap
 
-`Heap` 与 `CentralCache` 不同的是 `CentralCache` 是与 `ThreadCache` 布局一模一样的缓存，主要是起到针对 `ThreadCache` 的一层二级缓存作用，<strong>且只支持小对象内存分配</strong>。<strong>而</strong><strong>PageHeap</strong><strong>则是针对</strong><strong>CentralCache</strong><strong>的三级缓存,弥补对于中对象内存和大对象内存的分配</strong>，`PageHeap` 也是直接和操作系统虚拟内存衔接的一层缓存。
+`Heap` 与 `CentralCache` 不同的是 `CentralCache` 是与 `ThreadCache` 布局一模一样的缓存，主要是起到针对 `ThreadCache` 的一层二级缓存作用，<strong>且只支持小对象内存分配</strong>。<strong>而PageHeap则是针对CentralCache的三级缓存,弥补对于中对象内存和大对象内存的分配</strong>，`PageHeap` 也是直接和操作系统虚拟内存衔接的一层缓存。
 
 当一二级缓存都无法分配对应的内存时，三次缓存则通过系统调用来从虚拟内存的堆区中获取内存来填充。
 
@@ -3643,13 +3664,13 @@ TCMalloc 是以 Span 为单位向操作系统申请内存的。<strong>每个 Sp
 
 （5）将从 Large Span Set 集合得到的 N 个 Page 组成的 Span 拆分成两个 Span，K 个 Page 的 Span 直接返回给 Thread 用户逻辑，N-K 个 Span 退还给 PageHeap。其中如果 N-K 大于 128 则退还到 Large Span Set 集合中，如果 N-K 小于 128，则退还到 Page 链表中。
 
-### <strong>Go 堆内存管理</strong>
+### Go 堆内存管理
 
 #### 层级模型
 
 ![](/images/go/figure-43.png)
 
-<strong>其中</strong><strong>协程逻辑层</strong><strong>与</strong><strong>MCache</strong><strong>的内存交换单位是</strong><strong>Object</strong><strong>，</strong><strong>MCache</strong><strong>与</strong><strong>MCentral</strong><strong>的内存交换单位是</strong><strong>Span</strong><strong>，而</strong><strong>MCentral</strong><strong>与</strong><strong>MHeap</strong><strong>的内存交换单位是</strong><strong>Page</strong><strong>。</strong>
+<strong>其中协程逻辑层与MCache的内存交换单位是Object，MCache与MCentral的内存交换单位是Span，而MCentral与MHeap的内存交换单位是Page。</strong>
 
 ![](/images/go/figure-44.png)
 
@@ -3669,23 +3690,23 @@ golang 内存管理模型延续了 TCMalloc 的概念，一个 Page 的大小依
 
 1. `Object Size`：指协程应用逻辑一次向 Golang 内存申请的对象 `Object` 大小。
 
-`Object` 是 Go 内存管理模块更细化的管理单元。一个 `span` 在初始化时会被分为多个 `Object`。逻辑层向 Go 内存模型取内存实际是获取 `Object`。
+   `Object` 是 Go 内存管理模块更细化的管理单元。一个 `span` 在初始化时会被分为多个 `Object`。逻辑层向 Go 内存模型取内存实际是获取 `Object`。
 
-<strong>注意： Page 是 Golang 内存管理与操作系统交互衡量内存容量的基本单元，Golang 内存管理内部本身用来给对象存储内存的基本单元是 Object。</strong>
+   <strong>注意： Page 是 Golang 内存管理与操作系统交互衡量内存容量的基本单元，Golang 内存管理内部本身用来给对象存储内存的基本单元是 Object。</strong>
 
-![](/images/go/figure-45.png)
+   ![](/images/go/figure-45.png)
 
-1. `Size Class`：表示一块内存的所属规格或者刻度
+2. `Size Class`：表示一块内存的所属规格或者刻度
 
-Golang 内存管理中的 `Size Class` 是针对 `Object Size` 来划分内存的。也是划分 `Object` 大小的级别。比如 `Object Size` 在 `1Byte~8Byte` 之间 `的Object` 属于 `Size Class 1` 级别，`Object Size` 在 `8B~16Byte` 之间的属于 `Size Class 2` 级别。
+   Golang 内存管理中的 `Size Class` 是针对 `Object Size` 来划分内存的。也是划分 `Object` 大小的级别。比如 `Object Size` 在 `1Byte~8Byte` 之间 `的Object` 属于 `Size Class 1` 级别，`Object Size` 在 `8B~16Byte` 之间的属于 `Size Class 2` 级别。
 
-1. `Span Class`：表示一块内存的所属规格或者刻度，也是划分 Object 大小的级别。
+3. `Span Class`：表示一块内存的所属规格或者刻度，也是划分 Object 大小的级别。
 
-其中一个 `Span` 为存放需要 GC 扫描的对象（包含指针的对象）
+   其中一个 `Span` 为存放需要 GC 扫描的对象（包含指针的对象）
 
-另一个 `Span` 为存放不需要 GC 扫描的对象（不包含指针的对象）
+   另一个 `Span` 为存放不需要 GC 扫描的对象（不包含指针的对象）
 
-![](/images/go/figure-46.png)
+   ![](/images/go/figure-46.png)
 
 ```
 // 标题Title解释：
@@ -3707,7 +3728,7 @@ Golang 内存管理中的 `Size Class` 是针对 `Object Size` 来划分内存�
 //     8        112        8192       73          16        13.56%
 ```
 
-##### <strong>MCache：协程缓存</strong>
+##### MCache：协程缓存
 
 类似于 TCMalloc 的 `ThreadCache`，协程访问不需要加锁。`MCache` 绑定在 `处理器P` 中，因为实际可运行的 M 数量和 `P` 相同。
 
@@ -3719,7 +3740,7 @@ Golang 内存管理中的 `Size Class` 是针对 `Object Size` 来划分内存�
 
 注：申请大小时是 0 则返回固定地址表示 `nil`。
 
-##### <strong>MCentral</strong>
+##### MCentral
 
 当 `MCache` 中某个 `Size Class` 对应的 `Span` 被一次次 Object 被上层取走后，如果出现当前 `Size Class` 的 `Span` 空缺情况，`MCache` 则会向 `MCentral` 申请对应的 `Span`。
 
@@ -3727,17 +3748,17 @@ Golang 内存管理中的 `Size Class` 是针对 `Object Size` 来划分内存�
 
 ![](/images/go/figure-48.png)
 
-<strong>注意：MCentral 是表示一层抽象的概念，实际上每个 Span Class 对应的内存数据结构是一个 mcentral，即在 MCentral 这层数据管理中，实际上有 </strong><strong>Span Class</strong><strong> 个 </strong><strong>mcentral</strong><strong> 小内存管理单元。</strong>
+<strong>注意：MCentral 是表示一层抽象的概念，实际上每个 Span Class 对应的内存数据结构是一个 mcentral，即在 MCentral 这层数据管理中，实际上有 Span Class 个 mcentral 小内存管理单元。</strong>
 
 1. NonEmpty Span List（非空，退还的 span 放里面）
 
-表示还有可用空间的 `Span` 链表。链表中的所有 `Span` 都至少有 1 个空闲的 `Object` 空间。如果 `MCentral` 上游 `MCache` 退还 `Span`，会将退还的 `Span` 加入到 `NonEmpty Span List` 链表中。
+   表示还有可用空间的 `Span` 链表。链表中的所有 `Span` 都至少有 1 个空闲的 `Object` 空间。如果 `MCentral` 上游 `MCache` 退还 `Span`，会将退还的 `Span` 加入到 `NonEmpty Span List` 链表中。
 
-1. Empty Span List（可能为空，分配的 span 放这里）
+2. Empty Span List（可能为空，分配的 span 放这里）
 
-表示没有可用空间的 Span 链表。该链表上的 `Span` 都不确定是否还有空闲的 `Object` 空间。如果 `MCentral` 提供给一个 `Span` 给到上游 `MCache`，那么被提供的 `Span` 就会加入到 `Empty List` 链表中。
+   表示没有可用空间的 Span 链表。该链表上的 `Span` 都不确定是否还有空闲的 `Object` 空间。如果 `MCentral` 提供给一个 `Span` 给到上游 `MCache`，那么被提供的 `Span` 就会加入到 `Empty List` 链表中。
 
-<strong>注意：go1.16+ 将链表更改为集合，两个集合元素为了</strong><strong>GC</strong><strong>，一个已扫描，一个未扫描。</strong>
+<strong>注意：go1.16+ 将链表更改为集合，两个集合元素为了GC，一个已扫描，一个未扫描。</strong>
 
 ```go
 type mcentral struct {
@@ -3748,7 +3769,7 @@ full     [2]spanSet // 维护存在非空闲的Span集合
 }
 ```
 
-##### <strong>MHeap</strong>
+##### MHeap
 
 `MHeap` 是对内存块的管理对象，是通过 Page 为内存单元进行管理。用 `HeapArena` 详细管理每一系列 Page 结构。
 
@@ -3776,6 +3797,12 @@ full     [2]spanSet // 维护存在非空闲的Span集合
 ![](/images/go/figure-50.png)
 
 #### 分配流程
+
+| TCMalloc | Golang |
+| --- | --- |
+| 小对象 | Tiny 对象 |
+| 中对象 | 小对象 |
+| 大对象 | 大对象 |
 
 ##### `Tiny` 对象（小于 16B）
 
@@ -3812,7 +3839,7 @@ full     [2]spanSet // 维护存在非空闲的Span集合
 1. MHeap 根据对象所需的空间计算得到需要多少个 `Page`。
 2. 如果 `Arenas` 中没有 `Heap` 可提供合适的 `Pages` 内存，则向操作系统的虚拟内存申请，且填充至 `Arenas` 中。
 
-### <strong>Go 栈内存管理</strong>
+### Go 栈内存管理
 
 栈区的内存一般由编译器自动分配和释放，其中存储着函数的入参以及局部变量，<strong>这些参数会随着函数的创建而创建，函数的返回而消亡</strong>，一般不会在程序中长期存在，这种线性的内存分配策略有着极高地效率。
 
@@ -3827,7 +3854,7 @@ go 语言编译器会自动决定把一个变量放在栈还是放在堆，编�
 
 可以在函数定义时添加 `//go:noinline` 编译指令来阻止编译器内联函数
 
-##### <strong>逃逸规则</strong>
+##### 逃逸规则
 
 ###### 引用对象的引用类型赋值
 
@@ -3843,7 +3870,7 @@ Go 语言中的引用类型有 `func（函数类型），interface（接口类�
 
 ###### 闭包
 
-##### <strong>逃逸案例</strong>
+##### 逃逸案例
 
 ```go
 // 1. slice 为引用类型，interface{} 为引用类型，所以 二次访问 造成后者逃逸
@@ -3891,7 +3918,7 @@ Go 语言使用用户态线程 `Goroutine` 作为执行上下文，它的额外�
 
 从 4KB 提升到 8KB 是临时的解决方案，其目的是为了减轻分段栈中的栈分裂对程序的性能影响
 
-##### <strong>分段栈</strong>
+##### 分段栈
 
 所有 Go 程在初始化时会分配一块固定内存空间。
 
@@ -3906,7 +3933,7 @@ Go 语言使用用户态线程 `Goroutine` 作为执行上下文，它的额外�
 1. 如果当前 Goroutine 的栈几乎充满，<strong>那么任意的函数调用都会触发栈扩容，当函数返回后又会触发栈的收缩</strong>，<strong>如果在一个循环中调用函数，栈的分配和释放就会造成巨大的额外开销</strong>，这被称为<strong>热分裂问题</strong>；
 2. 一旦 `Goroutine` 使用的内存<strong>越过</strong>了分段栈的扩缩容阈值，运行时会触发栈的扩容和缩容，带来额外的工作量；
 
-##### <strong>连续栈</strong>
+##### 连续栈
 
 其核心原理是<strong>每当程序的栈空间不足时，初始化一片更大的栈空间并将原栈中的所有值都迁移到新栈中</strong>，新的局部变量或者函数调用就有充足的内存空间。
 
@@ -3922,15 +3949,17 @@ Go 语言使用用户态线程 `Goroutine` 作为执行上下文，它的额外�
 
 在 GC 期间如果 Goroutine <strong>使用了栈内存的四分之一，那就将其内存减少一半</strong>，这样在栈内存几乎充满时也只会扩容一次，不会因为函数调用频繁扩缩容。
 
-### <strong>Go </strong><strong>GC</strong>
+### Go GC
 
-<u>刘丹冰 yyds</u> [Draven 也是](https://draveness.me/golang/docs/part3-runtime/ch07-memory/golang-garbage-collector/) <u>这位也是</u>
+> [刘丹冰 yyds](https://github.com/aceld/golang/blob/main/5、Golang三色标记+混合写屏障GC模式全分析.md)，[Draven 也是](https://draveness.me/golang/docs/part3-runtime/ch07-memory/golang-garbage-collector/)。
+
+<!-- 飞书导出稿在这里还有“这位也是”，旧版没有对应的第三个链接。 -->
 
 垃圾回收是编程语言中提供的自动的内存管理机制，自动释放不需要的对象，让出存储器资源，无需程序员手动执行。
 
 #### GC 回收的是什么？
 
-在应用程序中会使用到两种内存，分别为堆（Heap）和栈（Stack），<strong>GC</strong><strong>负责回收堆内存，而不负责回收栈中的内存。</strong>
+在应用程序中会使用到两种内存，分别为堆（Heap）和栈（Stack），<strong>GC负责回收堆内存，而不负责回收栈中的内存。</strong>
 
 #### GC 算法的种类
 
@@ -3941,7 +3970,7 @@ Go 语言使用用户态线程 `Goroutine` 作为执行上下文，它的额外�
 Go 的垃圾收集器从一开始到现在一直在演进，
 
 1. <strong>V1.3 标记清除</strong>算法
-2. 从 v1.5 版本 Go 实现了基于<strong>三色标记清除的</strong><strong>并发</strong>垃圾收集器，大幅度降低垃圾收集的延迟从几百 ms 降低至 10ms 以下
+2. 从 v1.5 版本 Go 实现了基于<strong>三色标记清除的并发</strong>垃圾收集器，大幅度降低垃圾收集的延迟从几百 ms 降低至 10ms 以下
 3. 在 v1.8 又使用<strong>混合写屏障</strong>将垃圾收集的时间缩短至 0.5ms 以内。
 
 #### GC 触发时机
@@ -3959,7 +3988,7 @@ Go 的垃圾收集器从一开始到现在一直在演进，
 
 ![](/images/go/figure-55.png)
 
-##### <strong>缺点</strong>
+##### 缺点
 
 1. 全程 STW，程序卡顿
 2. 标记需要扫描整个堆
@@ -3975,7 +4004,7 @@ Go 的垃圾收集器从一开始到现在一直在演进，
 - 黑色对象 — 活跃的对象，包括不存在任何引用外部指针的对象以及从根对象可达的对象，垃圾回收器不会扫描这些对象的子对象；
 - 灰色对象 — 活跃的对象，因为存在指向白色对象的外部指针，垃圾收集器会扫描这些对象的子对象；
 
-##### <strong>普通三色</strong><strong>并发</strong><strong>标记流程</strong>
+##### 普通三色并发标记流程
 
 1. GC 开始时会从根节点遍历所有对象，标记为灰色
 2. 按顺序遍历灰色节点，将其引用的白色节点标记为灰色，最后此灰色节点标记为黑色
@@ -3985,53 +4014,53 @@ Go 的垃圾收集器从一开始到现在一直在演进，
 
 Eg：<strong>灰断开白且黑指向白</strong>：导致被引用对象被清除（这个白色如果有下游，也会被清除）
 
-##### <strong>三色不变性</strong>
+##### 三色不变性
 
 想让并发或者增量算法中保证正确性，需要满足<strong>两种三色不变性中的一种</strong>
 
 1. <strong>强三色不变性</strong>：<strong>黑不能指向白</strong>
 
-![](/images/go/figure-57.png)
+   ![](/images/go/figure-57.png)
 
-1. <strong>弱三色不变性：黑指向的白必须被灰间接或直接引用</strong>
+2. <strong>弱三色不变性：黑指向的白必须被灰间接或直接引用</strong>
 
-![](/images/go/figure-58.png)
+   ![](/images/go/figure-58.png)
 
-##### <strong>内存屏障</strong>
+##### 内存屏障
 
 为了遵循上述的两个方式,Go 团队初步得到了两种屏障方式“插入屏障”, “删除屏障”.
 
-##### <strong>插入写屏障：满足强三色不变性(黑引用白色)</strong>
+##### 插入写屏障：满足强三色不变性(黑引用白色)
 
 <strong>在更新和新增节点时，被引用的白色对象会被标记为灰色。</strong>
 
 - 栈空间的特点是容量小,但是要求相应速度快,因为函数调用弹出频繁使用, 所以“插入屏障”机制,在栈空间的对象操作中不使用.
 - 但是如果栈不添加,当全部三色标记扫描之后,栈上有可能依然存在白色对象被引用的情况（GC 过程中栈中新连接了一个）
 
-##### <strong>删除写屏障：满足弱三色不变性(灰到白断开)</strong>
+##### 删除写屏障：满足弱三色不变性(灰到白断开)
 
 <strong>被删除的对象，如果自身为白色，那么被标记为灰色。</strong>
 
 但是这样会导致一个节点即使被删除了最后一个指向它的指针也可以活过这一轮 GC。
 
-<strong>所以</strong><strong>并发</strong><strong>标记清除整个流程就是全部节点并发三色标记一遍，堆空间增加写屏障，然后栈空间 STW 重新标记一遍，最后清除白色节点。</strong>
+<strong>所以并发标记清除整个流程就是全部节点并发三色标记一遍，堆空间增加写屏障，然后栈空间 STW 重新标记一遍，最后清除白色节点。</strong>
 
-##### <strong>缺点</strong>
+##### 缺点
 
 插入写屏障和删除写屏障的短板：
 
 - 插入写屏障：<strong>结束时需要 STW 来重新扫描栈，标记栈上引用的白色对象的存活；</strong>
-- 删除写屏障：<strong>回收精度低，一个对象即使被删除了最后一个指向它的指针也依旧可以活过这一轮，在下一轮</strong><strong>GC</strong><strong>中被清理掉。</strong>
+- 删除写屏障：<strong>回收精度低，一个对象即使被删除了最后一个指向它的指针也依旧可以活过这一轮，在下一轮GC中被清理掉。</strong>
 
 #### Go1.8 混合写屏障
 
 Go V1.8 版本引入了混合写屏障机制，避免了对栈 `re-scan` 的过程，极大的减少了 STW 的时间。结合了插入写和删除写的优点。
 
-##### <strong>规则</strong>
+##### 规则
 
-1、<strong>GC</strong><strong>开始将栈上的可达对象标记为黑色(之后不再进行第二次重复扫描，无需 STW)，</strong>
+1、<strong>GC开始将栈上的可达对象标记为黑色(之后不再进行第二次重复扫描，无需 STW)，</strong>
 
-2、<strong>GC</strong><strong>期间，任何在栈上创建的新对象，均为黑色</strong>。
+2、<strong>GC期间，任何在栈上创建的新对象，均为黑色</strong>。
 
 3、<strong>删除写：被删除的对象标记为灰色</strong>。
 
@@ -4045,25 +4074,25 @@ GC 开始，扫描栈，将所有可达对象标记为黑。
 
 1. 对象被一个堆对象删除引用，成为栈对象的下游（灰色删除，黑色添加）
 
-触发删除写，标记白色对象为灰
+   触发删除写，标记白色对象为灰
 
-1. 对象被一个栈对象删除引用，成为另一个栈对象的下游（栈空间无屏障）
+2. 对象被一个栈对象删除引用，成为另一个栈对象的下游（栈空间无屏障）
 
-反正也是黑色节点，无影响
+   反正也是黑色节点，无影响
 
-1. 对象被一个堆对象删除引用，成为另一个堆对象的下游（灰色删除，黑色添加）
+3. 对象被一个堆对象删除引用，成为另一个堆对象的下游（灰色删除，黑色添加）
 
-触发屏障，标记白色对象为灰
+   触发屏障，标记白色对象为灰
 
-1. 对象从一个栈对象删除引用，成为另一个堆对象的下游（灰色断开）
+4. 对象从一个栈对象删除引用，成为另一个堆对象的下游（灰色断开）
 
-触发插入写屏障，白色对象标记为灰
+   触发插入写屏障，白色对象标记为灰
 
 ##### 总结
 
 只需要在开始时并发扫描各个 `goroutine` 的栈，使其变黑并一直保持，这个过程不需要 STW，而标记结束后，因为栈在扫描后始终是黑色的，也无需再进行 `re-scan` 操作了，减少了 STW 的时间。
 
-### <strong>Go 内存管理和优化</strong>
+### Go 内存管理和优化
 
 #### 分块
 
@@ -4081,9 +4110,9 @@ GC 开始，扫描栈，将所有可达对象标记为黑。
 
 ![](/images/go/figure-62.png)
 
-## <strong>元编程</strong>
+## 元编程
 
-### <strong>插件系统</strong>
+### 插件系统
 
 #### 设计原理
 
@@ -4096,7 +4125,7 @@ Go 语言的插件系统基于 C 语言动态库实现的，所以它也继承�
 
   - 可以在多个可执行文件之间共享，减少内存占用，一般在运行期间装载。
 
-##### <strong>插件系统</strong>
+##### 插件系统
 
 <strong>通过在主程序和共享库直接定义一系列的约定或者接口</strong>，我们可以通过以下的代码动态加载其他人编译的 Go 语言共享对象，这样做的好处是主程序和共享库的开发者不需要共享代码，只要双方的约定不变，修改共享库后也不需要重新编译主程序。
 
@@ -4122,9 +4151,9 @@ func main() {
 }
 ```
 
-定义一个接口，并且动态库实现了它，当我们通过 <u>plugin.Open</u> 读取包含 Go 语言插件的共享库后，获取文件中的 `NewDriver` 符号并转换成正确的函数类型，可以通过该函数初始化新的 `Driver` 并获取它的名字了。
+定义一个接口，并且动态库实现了它，当我们通过 `plugin.Open` 读取包含 Go 语言插件的共享库后，获取文件中的 `NewDriver` 符号并转换成正确的函数类型，可以通过该函数初始化新的 `Driver` 并获取它的名字了。
 
-##### <strong>操作系统</strong>
+##### 操作系统
 
 Linux 中的共享对象会使用 `ELF` 格式并提供了一组操作动态链接器的接口
 
@@ -4139,11 +4168,11 @@ int dlclose(void *handle);
 
 #### 动态库
 
-Go 语言插件系统的全部实现都包含在 <u>plugin</u> 中，这个包实现了符号系统的加载和决议。插件是一个带有公开函数和变量的包，我们需要使用下面的命令编译插件：
+Go 语言插件系统的全部实现都包含在 `plugin` 中，这个包实现了符号系统的加载和决议。插件是一个带有公开函数和变量的包，我们需要使用下面的命令编译插件：
 
 `go build -buildmode=plugin ...`
 
-该命令会生成一个共享对象 `.so` 文件，当该文件被加载到 Go 语言程序时会使用下面的结构体 <u>plugin.Plugin</u> 表示，该结构体中包含文件的路径以及包含的符号等信息：
+该命令会生成一个共享对象 `.so` 文件，当该文件被加载到 Go 语言程序时会使用下面的结构体 `plugin.Plugin` 表示，该结构体中包含文件的路径以及包含的符号等信息：
 
 ```go
 type Plugin struct {
@@ -4153,11 +4182,11 @@ type Plugin struct {
 }
 ```
 
-与插件系统相关的两个核心方法分别是用于加载共享文件的 <u>plugin.Open</u> 和在插件中查找符号的 <u>plugin.Plugin.Lookup</u>
+与插件系统相关的两个核心方法分别是用于加载共享文件的 `plugin.Open` 和在插件中查找符号的 `plugin.Plugin.Lookup`
 
-##### <strong>CGO</strong>
+##### CGO
 
-包中使用的两个 C 语言函数 <u>plugin.pluginOpen</u> 和 <u>plugin.pluginLookup</u>；<u>plugin.pluginOpen</u> 只是简单包装了一下标准库中的 `dlopen` 和 `dlerror` 函数并在加载成功后返回指向动态库的句柄：
+包中使用的两个 C 语言函数 `plugin.pluginOpen` 和 `plugin.pluginLookup`；`plugin.pluginOpen` 只是简单包装了一下标准库中的 `dlopen` 和 `dlerror` 函数并在加载成功后返回指向动态库的句柄：
 
 ```go
 static uintptr_t pluginOpen(const char* path, char** err) {
@@ -4169,7 +4198,7 @@ static uintptr_t pluginOpen(const char* path, char** err) {
 }
 ```
 
-<u>plugin.pluginLookup</u> 使用了标准库中的 `dlsym` 和 `dlerror` 获取动态库句柄中的特定符号：
+`plugin.pluginLookup` 使用了标准库中的 `dlsym` 和 `dlerror` 获取动态库句柄中的特定符号：
 
 ```go
 static void* pluginLookup(uintptr_t h, const char* name, char** err) {
@@ -4181,9 +4210,9 @@ static void* pluginLookup(uintptr_t h, const char* name, char** err) {
 }
 ```
 
-##### <strong>加载过程</strong>
+##### 加载过程
 
-用于加载共享对象的函数 <u>plugin.Open</u> 会将共享对象文件的路径作为参数并返回 <u>plugin.Plugin</u> 结构
+用于加载共享对象的函数 `plugin.Open` 会将共享对象文件的路径作为参数并返回 `plugin.Plugin` 结构
 
 ```go
 func Open(path string) (*Plugin, error) {
@@ -4191,16 +4220,16 @@ func Open(path string) (*Plugin, error) {
 }
 ```
 
-上述函数会调用私有的函数 <u>plugin.open</u> 加载插件，它是插件加载过程的核心函数，我们可以将该函数拆分成以下几个步骤：
+上述函数会调用私有的函数 `plugin.open` 加载插件，它是插件加载过程的核心函数，我们可以将该函数拆分成以下几个步骤：
 
-1. 准备 C 语言函数 <u>plugin.pluginOpen</u> 的参数；
-2. 通过 cgo 调用 <u>plugin.pluginOpen</u> 并初始化加载的模块；
+1. 准备 C 语言函数 `plugin.pluginOpen` 的参数；
+2. 通过 cgo 调用 `plugin.pluginOpen` 并初始化加载的模块；
 3. 查找加载模块中的 `init` 函数并调用该函数；
-4. 通过插件的文件名和符号列表构建 <u>plugin.Plugin</u> 结构；
+4. 通过插件的文件名和符号列表构建 `plugin.Plugin` 结构；
 
-<u>推荐阅读</u>
+> 推荐阅读[《Go 语言设计与实现》中的插件系统](https://draveness.me/golang/docs/part4-advanced/ch08-metaprogramming/golang-plugin/)
 
-### <strong>代码生成</strong>
+### 代码生成
 
 元编程：使用代码生成代码
 
@@ -4235,9 +4264,9 @@ const (
 1. 扫描 Go 语言源文件，查找待执行的 `//go:generate` 预编译指令；
 2. 执行预编译指令，再次扫描源文件并根据源文件中的代码生成代码；
 
-## <strong>包管理</strong>
+## 包管理
 
-### <strong>Go Modules</strong>
+### Go Modules
 
 [https://learnku.com/docs/go-mod/1.17/intro/11438](https://learnku.com/docs/go-mod/1.17/intro/11438)
 
@@ -4249,9 +4278,9 @@ Go moudles 目前集成在 Go 的工具链中，只要安装了 Go，自然而�
 2. “淘汰”现有的 GOPATH 的使用模式。
 3. 统一社区中的其它的依赖管理工具（提供迁移功能）。
 
-### <strong>GOPATH 模式</strong>
+### GOPATH 模式
 
-```shell
+```text
 // GOPATH下
 go
 ├── bin // 存储所编译生成的二进制文件。
@@ -4266,11 +4295,24 @@ go
 
 - <strong>A. 无版本控制概念.</strong> 在执行 `go get` 的时候，你无法传达任何的版本信息的期望，也就是说你也无法知道自己当前更新的是哪一个版本，也无法通过指定来拉取自己所期望的具体版本。
 - <strong>B.无法同步一致第三方版本号.</strong> 在运行 Go 应用程序的时候，你无法保证其它人与你所期望依赖的第三方库是相同的版本，也就是说在项目依赖库的管理上，你无法保证所有人的依赖版本都一致。
-- <strong>C.无法指定当前项目引用的第三方版本号. </strong> 你没办法处理 v1、v2、v3 等等不同版本的引用问题，因为 GOPATH 模式下的导入路径都是一样的，都是
+- <strong>C.无法指定当前项目引用的第三方版本号. </strong> 你没办法处理 v1、v2、v3 等等不同版本的引用问题，因为 GOPATH 模式下的导入路径都是一样的，都是 `github.com/foo/bar`。
 
-### <strong>Go Modules 模式</strong>
+### Go Modules 模式
 
-#### go mod 环境变量
+#### go mod 命令
+
+| 命令 | 作用 |
+| --- | --- |
+| `go mod init` | 生成 go.mod 文件 |
+| `go mod download` | 下载 go.mod 文件中指明的所有依赖 |
+| `go mod tidy` | 整理现有的依赖 |
+| `go mod graph` | 查看现有的依赖结构 |
+| `go mod edit` | 编辑 go.mod 文件 |
+| `go mod vendor` | 导出项目所有的依赖到 `vendor` 目录 |
+| `go mod verify` | 校验一个模块是否被篡改过 |
+| `go mod why` | 查看为什么需要依赖某模块 |
+
+<span id="go-mod-环境变量-1"></span>
 
 #### go mod 环境变量
 
@@ -4284,7 +4326,7 @@ GONOSUMDB=""
 GOPRIVATE=""
 ```
 
-##### <strong>GO111MODULE</strong>
+##### GO111MODULE
 
 Go 语言提供了 `GO111MODULE` 这个环境变量来作为 Go modules 的开关，其允许设置以下参数：
 
@@ -4294,7 +4336,7 @@ Go 语言提供了 `GO111MODULE` 这个环境变量来作为 Go modules 的开�
 
 设置：`go env -w GO111MODULE=on`
 
-##### <strong>GOPROXY</strong>
+##### GOPROXY
 
 这个环境变量主要是用于设置 Go 模块代理,其作用是用于使 Go 在后续拉取模块版本时直接通过镜像站点来快速拉取。
 
@@ -4313,7 +4355,7 @@ GOPROXY 的值是一个以英文逗号 `,` 分割的 Go 模块代理列表，允
 
 实际上 “direct” 是一个特殊指示符，用于指示 Go 回源到模块版本的源地址去抓取（比如 GitHub 等），场景如下：当值列表中上一个 Go 模块代理返回 404 或 410 错误时，Go 自动尝试列表中的下一个，遇见 “direct” 时回源，也就是回到源地址去抓取，而遇见 EOF 时终止并抛出类似 “invalid version: unknown revision...” 的错误。
 
-##### <strong>GOSUMDB</strong>
+##### GOSUMDB
 
 它的值是一个 Go checksum database，用于在拉取模块版本时（无论是从源站拉取还是通过 Go module proxy 拉取）保证拉取到的模块版本数据未经过篡改，若发现不一致，也就是可能存在篡改，将会立即中止。
 
@@ -4328,7 +4370,7 @@ GOSUMDB 的默认值为：`sum.golang.org`，在国内也是无法访问的，�
 
 也可以将其设置为“off”，也就是禁止 Go 在后续操作中校验模块版本。
 
-##### <strong>GONOPROXY/GONOSUMDB/GOPRIVATE</strong>
+##### GONOPROXY/GONOSUMDB/GOPRIVATE
 
 这三个环境变量都是用在当前项目依赖了私有模块，例如像是你公司的私有 git 仓库，又或是 github 中的私有库，都是属于私有模块，都是要进行设置的，否则会拉取失败。
 
@@ -4349,70 +4391,71 @@ GOSUMDB 的默认值为：`sum.golang.org`，在国内也是无法访问的，�
 #### 初始化项目
 
 1. 开启 go mod
-2. `$ go env -w GO111MODULE=on`
 
-又或是可以通过直接设置系统环境变量（写入对应的~/.bash_profile 文件亦可）来实现这个目的：
+   `$ go env -w GO111MODULE=on`
 
-`$ export GO111MODULE=on`
+   又或是可以通过直接设置系统环境变量（写入对应的~/.bash_profile 文件亦可）来实现这个目的：
 
-1. 初始化项目
+   `$ export GO111MODULE=on`
 
-`go mod init` 项目仓库地址
+2. 初始化项目
 
-1. 之后创建 `main.go`
+   `go mod init` 项目仓库地址
 
-```go
-package main
+3. 之后创建 `main.go`
 
-import (
-    "fmt"
-    "github.com/aceld/zinx/znet"
-    "github.com/aceld/zinx/ziface"
-)
+   ```go
+   package main
 
-func main(){
-    ...
-}
-```
+   import (
+       "fmt"
+       "github.com/aceld/zinx/znet"
+       "github.com/aceld/zinx/ziface"
+   )
 
-然后 `go get github.com/aceld/zinx/znet` 拉取依赖
+   func main(){
+       ...
+   }
+   ```
 
-项目目录下 `go.mod` 被修改，出现 `go.sum`
+   然后 `go get github.com/aceld/zinx/znet` 拉取依赖
 
-1. go.mod
+   项目目录下 `go.mod` 被修改，出现 `go.sum`
 
-```go
-module github.com/aceld/modules_test // 项目基本路径 如果你的版本已经大于等于2.0.0，按照Go的规范，你应该加上major的后缀(例：module github.com/panicthis/modfile/v2)
+4. go.mod
 
-go 1.14 // 标识最低支持go版本
+   ```go
+   module github.com/aceld/modules_test // 项目基本路径 如果你的版本已经大于等于2.0.0，按照Go的规范，你应该加上major的后缀(例：module github.com/panicthis/modfile/v2)
 
-require github.com/aceld/zinx v0.0.0-20200221135252-8a8954e75100 // indirect 间接依赖
-```
+   go 1.14 // 标识最低支持go版本
 
-```
-// 语义化版本
-// {MAJOR}.{MINOR}.{PATCH}
-// {不兼容更新}.{新增功能}.{bug修复}
-```
+   require github.com/aceld/zinx v0.0.0-20200221135252-8a8954e75100 // indirect 间接依赖
+   ```
 
-```
-// indirect 间接依赖
-// 当前项目依赖A,但是A的go.mod遗漏了B, 那么就会在当前项目的go.mod中补充B, 加indirect注释
-// 当前项目依赖A,但是A没有go.mod,同样就会在当前项目的go.mod中补充B, 加indirect注释
-// 当前项目依赖A,A又依赖B,当对A降级的时候，降级的A不再依赖B,这个时候B就标记indirect注释
-```
+   ```
+   // 语义化版本
+   // {MAJOR}.{MINOR}.{PATCH}
+   // {不兼容更新}.{新增功能}.{bug修复}
+   ```
 
-```
-// +incompatible 兼容一些没用mod管理的包或者版本>=2.0.0却没有加后缀的包
-```
+   ```
+   // indirect 间接依赖
+   // 当前项目依赖A,但是A的go.mod遗漏了B, 那么就会在当前项目的go.mod中补充B, 加indirect注释
+   // 当前项目依赖A,但是A没有go.mod,同样就会在当前项目的go.mod中补充B, 加indirect注释
+   // 当前项目依赖A,A又依赖B,当对A降级的时候，降级的A不再依赖B,这个时候B就标记indirect注释
+   ```
 
-1. go.sum
+   ```
+   // +incompatible 兼容一些没用mod管理的包或者版本>=2.0.0却没有加后缀的包
+   ```
 
-其详细罗列了当前项目直接或间接依赖的所有模块版本，并写明了那些模块版本的 SHA-256 哈希值以备 Go 在今后的操作中保证项目所依赖的那些模块版本不会被篡改。
+5. go.sum
+
+   其详细罗列了当前项目直接或间接依赖的所有模块版本，并写明了那些模块版本的 SHA-256 哈希值以备 Go 在今后的操作中保证项目所依赖的那些模块版本不会被篡改。
 
 #### 最小版本控制 MVS
 
-<u>原文</u>
+[原文：最小版本抉择（MVS）](https://learnku.com/docs/go-mod/1.17/minimal-version-selection/11441)
 
 MVS 在模块的有向图上运行，由 go.mod 文件 指定。 图中的每个顶点代表一个模块版本。 每条边代表依赖项的最低要求版本，使用 require 指令指定。 在主模块的 go.mod 文件中，使用 replace 和 exclude 指令修改图形。
 
@@ -4426,15 +4469,30 @@ MVS 访问并加载所有标蓝版本模块的 go.mod 文件。在图上遍历�
 
 #### go get 指令
 
-<u>原文</u>
+[原文：go get 命令详解](https://www.lsdcloud.com/go/middleware/go-get.html#go-get)
 
 下载导入路径指定的包及其依赖项，然后安装命名包，即执行 `go install` 命令。 用法如下：
 
-### <strong>go get</strong>
+### go get
 
-`go get [-d] [-f] [-t] [-u] [-fix] [-insecure] [build flags] [packages]`
+```shell
+go get [-d] [-f] [-t] [-u] [-fix] [-insecure] [build flags] [packages]
+```
 
-### <strong>go install</strong>
+以下参数来自当时的 Go 版本。
+
+| 参数 | 描述 |
+| --- | --- |
+| `-d` | 让命令程序只执行下载动作，而不执行安装动作。 |
+| `-f` | 仅在使用 `-u` 标记时才有效。该标记会让命令程序忽略掉对已下载代码包的导入路径的检查。如果下载并安装的代码包所属的项目是你从别人那里 Fork 过来的，那么这样做就尤为重要了。 |
+| `-fix` | 让命令程序在下载代码包后先执行修正动作，而后再进行编译和安装。 |
+| `-insecure` | 旧版命令允许通过非安全的协议（如 HTTP）下载指定代码包。 |
+| `-t` | 让命令程序同时下载并安装指定的代码包中的测试源码文件中依赖的代码包。 |
+| `-u` | 让命令利用网络来更新已有代码包及其依赖包。默认情况下，该命令只会从网络上下载本地不存在的代码包，而不会更新已有的代码包。 |
+| `-v` | 打印出被构建的代码包的名字 |
+| `-x` | 打印出用到的命令 |
+
+### go install
 
 和 `go build` 命令比较相似，`go build` 命令会编译包及其依赖，生成的文件存放在当前目录下。而且 `go build` 只对 `main` 包有效，其他包不起作用。
 
@@ -4446,9 +4504,9 @@ MVS 访问并加载所有标蓝版本模块的 go.mod 文件。在图上遍历�
 
 ## 拓展
 
-### <strong>Go 初始化顺序</strong>
+### Go 初始化顺序
 
-<u>init 初始化</u>，<u>变量初始化</u>
+> [init 初始化](https://zhuanlan.zhihu.com/p/34211611)、[变量初始化](https://studygolang.com/articles/13158)
 
 1. go 初始化顺序 <strong>包作用域变量->init()->main()</strong>
 2. runtime 需要解析包依赖关系，没有依赖的包最先初始化，没有依赖的变量先初始化
@@ -4545,7 +4603,7 @@ pack.Val # main
 test.Val
 ```
 
-### <strong>fmt 占位符</strong>
+### fmt 占位符
 
 ```go
 func main() {
@@ -4579,7 +4637,7 @@ func main() {
 2. `unsafe.Pointer`： 通用指针类型，用于转换不同类型的指针，不能进行指针运算，不能读取内存存储的值（必须转换到某一类型的普通指针）。
 3. `uintptr`： 用于指针运算，GC 不把 `uintptr` 当指针，`uintptr` 无法持有对象。`uintptr` 类型的目标会被回收。
 
-```
+```go
 // 接受任意类型的值 (表达式)，返回其占用的字节数
 func Sizeof(x ArbitraryType) uintptr
 // 返回类型 x 的对齐系数；若是结构体类型的字段的形式，它会返回字段 f 在该结构体中的对齐方式。

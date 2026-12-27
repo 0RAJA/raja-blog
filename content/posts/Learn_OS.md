@@ -39,7 +39,7 @@ hiddenFromHomePage: false # 私人
 
 #### CPU Cache
 
-CPU Cache 用的是一种叫 **SRAM（\*Static Random-Access\* Memory，静态随机存储器）** 的芯片。
+CPU Cache 用的是一种叫 **SRAM（*Static Random-Access* Memory，静态随机存储器）** 的芯片。
 
 ##### 分级
 
@@ -98,7 +98,7 @@ CPU每次优先从Cache读，没有就从内存读一个缓存块到Cache，然�
 
 ###### 写直达
 
-保持内存与 Cache 一致性最简单的方式是，**把数据同时写入内存和 Cache 中**，这种方法称为**写直达（\*Write Through\*）**。问题就是每次都会写入内存，性能会有影响。
+保持内存与 Cache 一致性最简单的方式是，**把数据同时写入内存和 Cache 中**，这种方法称为**写直达（*Write Through*）**。问题就是每次都会写入内存，性能会有影响。
 
 ![img](/images/operating-systems/figure-04.png)
 
@@ -115,7 +115,7 @@ CPU每次优先从Cache读，没有就从内存读一个缓存块到Cache，然�
 
 ##### 缓存一致性问题
 
-由于 L1/L2 Cache 是多个核心各自独有的，那么会带来多核心的**缓存一致性（\*Cache Coherence\*）** 的问题，如果不能保证缓存一致性的问题，就可能造成结果错误。
+由于 L1/L2 Cache 是多个核心各自独有的，那么会带来多核心的**缓存一致性（*Cache Coherence*）** 的问题，如果不能保证缓存一致性的问题，就可能造成结果错误。
 
 为了同步不同核心的缓存数据，需要保证：
 
@@ -137,7 +137,7 @@ MESI 协议，是已修改、独占、共享、已失效这四个状态的英文
 
 #### 内存
 
-内存使用的是一种叫作 **DRAM （\*Dynamic Random Access Memory\*，动态随机存取存储器）** 的芯片。
+内存使用的是一种叫作 **DRAM （*Dynamic Random Access Memory*，动态随机存取存储器）** 的芯片。
 
 ![img](/images/operating-systems/figure-06.png)
 
@@ -967,7 +967,7 @@ int main(void) {
 
 #### Java进程为什么不会崩溃呢
 
-**原因其实就是虚拟机内部定义了信号处理函数，而在信号处理函数中对这两者做了额外的处理以让 JVM 不崩溃，另一方面也可以看出如果 JVM 不对信号做额外的处理，最后会自己退出并产生 crash 文件 hs_err_pid_xxx.log（可以通过 -XX:ErrorFile=/var/\*log\*/hs_err.log 这样的方式指定），这个文件记录了虚拟机崩溃的重要原因**。
+**原因其实就是虚拟机内部定义了信号处理函数，而在信号处理函数中对这两者做了额外的处理以让 JVM 不崩溃，另一方面也可以看出如果 JVM 不对信号做额外的处理，最后会自己退出并产生 crash 文件 hs_err_pid_xxx.log（可以通过 `-XX:ErrorFile=/var/log/hs_err.log` 这样的方式指定），这个文件记录了虚拟机崩溃的重要原因**。
 
 ##  调度算法
 
@@ -1383,7 +1383,7 @@ DMA：**直接内存访问**
 
 ![img](/images/operating-systems/figure-54.png)
 
-这就是所谓的**零拷贝（\*Zero-copy\*）技术，因为我们没有在内存层面去拷贝数据，也就是说全程没有通过 CPU 来搬运数据，所有的数据都是通过 DMA 来进行传输的。**。
+这就是所谓的**零拷贝（*Zero-copy*）技术，因为我们没有在内存层面去拷贝数据，也就是说全程没有通过 CPU 来搬运数据，所有的数据都是通过 DMA 来进行传输的。**。
 
 ### 大文件传输
 

@@ -93,7 +93,8 @@ header.desktop { box-shadow: none; border-bottom: 1px solid var(--global-border-
 .single .content > :is(h4, h5, h6) { font-size: var(--blog-text-body); }
 .page.single > .post-meta, .page.single .post-footer, .toc .toc-content { font-size: var(--blog-text-small); }
 .single .content p, .single .content li { overflow-wrap: anywhere; }
-.single .content :not(pre) > code { border-radius: .2rem; }
+// Prefer spaces in commands over splitting an identifier in the middle.
+.single .content :not(pre) > code { border-radius: .2rem; line-break: auto; overflow-wrap: anywhere; }
 .single .content .highlight { margin: 1.5rem 0; border: 1px solid var(--global-border-color); border-radius: .5rem; }
 .single .content img { max-width: 100%; height: auto; }
 .single .content a.original-image { cursor: zoom-in; }
@@ -144,6 +145,7 @@ footer { margin-top: 3rem; color: var(--global-font-secondary-color); font-size:
   .reading-tools, #reading-toc-restore, .toc-dialog-close { display: none !important; }
 }
 @media screen and (max-width: 680px) {
+  .single .content :is(ol, ul) :is(ol, ul) { padding-inline-start: 1.5rem; }
   .page.home { padding-top: 4.75rem; }
   .home-intro { padding-bottom: 1.5rem; }
   .home[data-posts] .home-profile { grid-template-columns: minmax(0, 1fr) 3.5rem; column-gap: .75rem; }

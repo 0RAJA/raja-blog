@@ -30,11 +30,11 @@ hiddenFromHomePage: false # 私人
 
 ```python
 last_time = get_last_time()                    # 获取最近请求时间
-    if last_time + interval < now :            # 判断是否限流
-        sleep(last_time + interval - now)
-    else:
-        update_time()                          # 更新请求时间
-        func()
+if last_time + interval < now :            # 判断是否限流
+    sleep(last_time + interval - now)
+else:
+    update_time()                          # 更新请求时间
+    func()
 ```
 
 　　问题：效率低，无法并发请求，任意两个请求之间都需要等待一定周期

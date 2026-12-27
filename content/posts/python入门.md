@@ -1,7 +1,7 @@
 ---
 title: "Python入门" # 标题
 subtitle: "Python入门" # 副标题
-description: 学习python的总结" # 文章内容描述
+description: 学习python的总结 # 文章内容描述
 date: 2023-01-13T23:08:33+08:00 # 时间
 lastmod: 2023-01-13T23:08:33+08:00 # 上次修改时间
 tags: ["python","总结"] # 标签
@@ -596,7 +596,7 @@ dict: {'__module__': '__main__', '__doc__': '定义了向量及其加法', '__in
 
 def func(doing):
     data = [1, 3, 4]
-	@functools.wraps(doing)  # 记录并加入复制函数的名称,注释文档,参数列表,保证doing.__name__不被更改
+    @functools.wraps(doing)  # 记录并加入复制函数的名称,注释文档,参数列表,保证doing.__name__不被更改
     def inner():
         print("pre")
 
